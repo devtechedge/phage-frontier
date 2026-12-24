@@ -1,0 +1,49 @@
+{
+  "bacteriumCenterZ": -32.5,
+  "bacteriumRadius": 32.5,
+  "dockContact": [
+    -70.0,
+    -4.0,
+    -0.248
+  ],
+  "surfaceNormal": [
+    0.0,
+    -0.12307692307692308,
+    0.9923971337150854
+  ],
+  "dTailDock": [
+    -0.0,
+    0.12307692307692308,
+    -0.9923971337150854
+  ],
+  "nozzleTipLocalZUnits": 4.9484,
+  "pOriginDock": [
+    -70.0,
+    -4.609033846153846,
+    4.662777976475729
+  ],
+  "pOriginHover": [
+    -64.5,
+    -9.5,
+    24.252
+  ],
+  "dTailHover": [
+    -0.2207851835852316,
+    0.06021414097779044,
+    -0.9734619458076121
+  ],
+  "rotStartEuler": [
+    -3.0798156920294435,
+    -0.22261944748485948,
+    2.602181468839717
+  ],
+  "rotDockEuler": [
+    -3.018202866377123,
+    0.0,
+    0.0
+  ],
+  "langmuirK": 14.0,
+  "nonCompatibleReceptorFactor": 0.015,
+  "resistanceReceptorFactor": 0.18,
+  "defaultBiofilmDensity": 0.35
+}
