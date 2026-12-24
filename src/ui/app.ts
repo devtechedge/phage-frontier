@@ -74,6 +74,7 @@ interface UiRefs {
   statusAsset: HTMLElement;
   btnEvidence: HTMLButtonElement;
   btnNotes: HTMLButtonElement;
+  btnTheme: HTMLButtonElement;
   btnInspectMobile: HTMLButtonElement;
 
   cameraList: HTMLElement;
@@ -238,6 +239,7 @@ export class PhageFrontierApp {
   private inspectorCollapsed = false;
   private explodeManual = false;
   private assetNotice: string | null = null;
+  private theme: "dark" | "light" = "dark";
 
   private currentDock: DockingState = selectDockingState(this.store.getState());
   private currentLytic: LyticState = selectLyticState(this.store.getState());
@@ -269,6 +271,8 @@ export class PhageFrontierApp {
 
   async init(): Promise<void> {
     this.buildUi();
+    this.theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    this.syncTheme();
     this.els.app.dataset.pfReady = "false";
     this.showLoadingScreen();
 
@@ -478,7 +482,21 @@ export class PhageFrontierApp {
       el("span", { className: "btn__text btn__text--short", text: "Notes" }),
     ]) as HTMLButtonElement;
 
-    const topActions = el("div", { className: "top-actions" }, [btnInspectMobile, btnEvidence, btnNotes]);
+    const btnTheme = el("button", {
+      className: "icon-btn theme-toggle",
+      attrs: {
+        type: "button",
+        id: "btn-theme",
+        "data-testid": "theme-toggle",
+        "aria-label": "Switch to light mode",
+        title: "Switch to light mode",
+      },
+    }, [
+      el("span", { className: "theme-toggle__icon theme-toggle__icon--sun" }, [svgIcon("sun", 16)]),
+      el("span", { className: "theme-toggle__icon theme-toggle__icon--moon" }, [svgIcon("moon", 16)]),
+    ]) as HTMLButtonElement;
+
+    const topActions = el("div", { className: "top-actions" }, [btnInspectMobile, btnEvidence, btnNotes, btnTheme]);
 
     // ---- Camera rail ----
     const cameraList = el("div", { className: "rail__list", attrs: { id: "camera-list", role: "tablist", "aria-label": "Camera presets", "aria-orientation": "vertical" } });
@@ -882,6 +900,7 @@ export class PhageFrontierApp {
       statusAsset: byId("status-asset"),
       btnEvidence,
       btnNotes,
+      btnTheme,
       btnInspectMobile,
       cameraList,
       btnReturnStory,
@@ -1044,6 +1063,7 @@ export class PhageFrontierApp {
 
     els.btnEvidence.addEventListener("click", () => this.openEvidence("summary"));
     els.btnNotes.addEventListener("click", () => this.openNotes());
+    els.btnTheme.addEventListener("click", () => this.toggleTheme());
     els.btnCloseEvidence.addEventListener("click", () => this.closeEvidence());
     els.btnCloseNotes.addEventListener("click", () => this.closeNotes());
     els.backdrop.addEventListener("click", () => {
@@ -1284,6 +1304,26 @@ export class PhageFrontierApp {
     if (hint && !hint.suitableCameras.includes(state.activeCamera)) {
       await this.selectCamera(hint.preferredCamera);
     }
+  }
+
+  private syncTheme(): void {
+    document.documentElement.setAttribute("data-theme", this.theme);
+    document.documentElement.style.colorScheme = this.theme;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", this.theme === "light" ? "#e3e8ee" : "#0f181d");
+    const action = this.theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    this.els.btnTheme.setAttribute("aria-label", action);
+    this.els.btnTheme.setAttribute("title", action);
+  }
+
+  private toggleTheme(): void {
+    this.theme = this.theme === "dark" ? "light" : "dark";
+    try {
+      window.localStorage.setItem("phage-frontier-theme", this.theme);
+    } catch {
+      /* Storage can be disabled; the in-memory theme still applies. */
+    }
+    this.syncTheme();
   }
 
   toggleInspector(): void {
