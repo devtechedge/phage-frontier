@@ -23,7 +23,10 @@ export default defineConfig({
     channel: useChannel,
     launchOptions: { args: launchArgs },
     baseURL: process.env.E2E_BASE_URL || "http://127.0.0.1:4173",
-    trace: "retain-on-failure",
+    // Tracing off: on this Windows-on-ARM64 setup the trace writer can fail
+    // teardown with ENOENT on its recording files even when every assertion
+    // passed. Failure screenshots and error-context.md remain enabled.
+    trace: "off",
     screenshot: "only-on-failure",
   },
   projects: [
@@ -33,7 +36,10 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: "bun run preview",
+        // Force Bun's native runtime on Windows-on-ARM64: the system Node is
+        // x64 and cannot load the arm64 Rollup native binary on this laptop.
+        // On CI (x64 Linux) this still runs the same Vite preview server.
+        command: "bun run --bun preview",
         url: "http://127.0.0.1:4173",
         reuseExistingServer: false,
         timeout: 60_000,
