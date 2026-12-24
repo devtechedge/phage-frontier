@@ -1,0 +1,39 @@
+{
+  "name": "phage-frontier",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "THE PHAGE FRONTIER - a scientifically grounded Blender 5.3.1 and Three.js experience on bacteriophage therapy and LUZ19 structural attachment.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "pretest:e2e": "bun run build",
+    "test:e2e": "playwright test",
+    "validate:manifest": "node scripts/validate-manifest.mjs",
+    "blender:build": "python scripts/blender_task.py build",
+    "blender:validate": "python scripts/blender_task.py validate",
+    "blender:render": "python scripts/blender_task.py render",
+    "blender:export": "python scripts/blender_task.py export",
+    "film:capture": "node scripts/capture-web-film.mjs",
+    "film:encode": "python scripts/encode_film.py",
+    "qa:screenshots": "node scripts/capture-screenshots.mjs",
+    "qa:frames": "python scripts/validate_frames.py"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^22.15.0",
+    "@types/pngjs": "^6.0.5",
+    "@types/three": "0.186.0",
+    "pngjs": "^7.0.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.0",
+    "vitest": "^4.0.15"
+  }
+}
