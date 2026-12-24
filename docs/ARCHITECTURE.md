@@ -22,6 +22,8 @@ Vite 7 + strict TypeScript + Three.js 0.186
   src/scene/**  GLTFLoader, camera rig, inspection, docking, lytic, labels
   src/ui/**     observatory interface and clinical evidence drawer
   src/main.ts   entry point and WebGL fallback
+  dist/static/** content-hashed JS/CSS (immutable cache)
+  dist/assets/** unhashed GLBs + manifest.json (revalidated)
 ```
 
 ## 1. Blender production
@@ -146,6 +148,12 @@ The strict CSP in `vercel.json` allows `script-src 'self'`; the only inline
 style use is permitted through `style-src 'unsafe-inline'` for Three.js/HTML
 style attributes.
 
+Theme state lives in `localStorage["phage-frontier-theme"]`, is applied by the
+same-origin `public/theme-boot.js` before first paint, and is toggled from the
+top-right actions cluster. The light palette is cool titanium silver with dark
+ink text; the Three.js specimen remains the same studio scene in both themes.
+All inner overflow panes reveal their scrollbar thumb only on hover/focus.
+
 ### Responsive and fallback contract
 
 - Desktop: camera rail at left, inspection panel at right, control dock at bottom.
@@ -159,6 +167,11 @@ style attributes.
   placeholder marks every zone as a placeholder in the masthead and Lab notes.
 - WebGL unavailable: `renderWebGLFallback` shows a written plate and keeps the
   clinical evidence and notes drawers reachable.
+
+The production cache split is deliberate: Vite writes hashed bundles to
+`dist/static/` and `vercel.json` marks only `/static/*` immutable. The unhashed
+GLBs and `manifest.json` stay under `/assets/*` with a short revalidating
+cache, and missing files under `/static`, `/assets` or `/fonts` return 404.
 
 ## 4. Verification and reproducibility
 
