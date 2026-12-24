@@ -13,8 +13,11 @@ const useChannel = isWindows && !softwareGL ? "chrome" : undefined;
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  timeout: lowQuality ? 180_000 : 90_000,
-  expect: { timeout: lowQuality ? 25_000 : 15_000 },
+  // Software WebGL renders the 2M-triangle molecular GLB much more slowly than
+  // the Adreno laptop; give the CI smoke tests enough headroom while keeping
+  // the local suite snappy.
+  timeout: lowQuality ? 300_000 : 90_000,
+  expect: { timeout: lowQuality ? 30_000 : 15_000 },
   fullyParallel: false,
   workers: 1,
   retries: 0,

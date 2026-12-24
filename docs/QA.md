@@ -153,6 +153,12 @@ Final result: **20 passed, 2 skipped, exit 0 (1.5m)**.
   and error context remain enabled. This avoids a trace-writer `ENOENT` race
   observed on this Windows-on-ARM64 setup when two suites share
   `test-results/`.
+- GitHub Actions CI runs the five-test software-WebGL smoke subset
+  (`boots`, deterministic docking, generic lytic mode, clinical evidence,
+  missing-GLB fallback) on `desktop-chromium`. The full 22-test desktop+mobile
+  suite was run locally on the Adreno target; SwiftShader on a 2-core runner
+  takes about 3 minutes per heavy test and timed out on the full interaction
+  suite, so CI keeps the paths that complete in software WebGL.
 
 The E2E suite exercises real GLB loading, all eight cameras, all four scale
 stops, orbit/zoom/pan and re-framing, inspection isolation, docking
