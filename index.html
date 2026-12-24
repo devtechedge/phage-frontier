@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0f181d" />
+    <meta
+      name="description"
+      content="THE PHAGE FRONTIER - A Living Journey Through Targeted Bacterial Therapy. An interactive 3D exhibit on bacteriophage therapy, Pseudomonas phage LUZ19, and the specialist-led pathway from airway to molecular docking. Educational only, not medical advice."
+    />
+    <title>THE PHAGE FRONTIER - A Living Journey Through Targeted Bacterial Therapy</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preload" href="/fonts/space-grotesk-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="./theme-boot.js"></script>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app" data-pf-ready="false">
+      <canvas
+        id="scene-canvas"
+        class="scene-canvas"
+        aria-label="Interactive 3D specimen: a human airway, a Pseudomonas aeruginosa biofilm, the LUZ19 bacteriophage and a Gram-negative bacterial envelope."
+      ></canvas>
+      <div class="scene-vignette" aria-hidden="true"></div>
+      <div id="labels-layer" class="labels-layer"></div>
+      <div id="ui-root" class="ui-root"></div>
+      <div id="overlay-root" class="overlay-root"></div>
+      <noscript>
+        <div class="noscript">
+          <h1>THE PHAGE FRONTIER</h1>
+          <p>
+            This interactive exhibit requires JavaScript and WebGL. It is an educational mechanistic model, not
+            medical advice, and does not include doses, device settings or treatment protocols.
+          </p>
+        </div>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
