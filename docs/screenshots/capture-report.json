@@ -1,0 +1,302 @@
+{
+  "capturedAt": "2026-12-24T21:16:39.424Z",
+  "baseUrl": "https://phage-frontier.vercel.app",
+  "softwareGL": false,
+  "initialPhase": "ready",
+  "assetNotice": null,
+  "assetStatuses": {
+    "airway": {
+      "id": "airway",
+      "status": "loaded",
+      "source": "glb",
+      "file": "airway.glb",
+      "nodes": 27,
+      "meshes": 22,
+      "triangles": 404468,
+      "error": null,
+      "loadedBytes": 7311508,
+      "totalBytes": 7311508
+    },
+    "biofilm": {
+      "id": "biofilm",
+      "status": "loaded",
+      "source": "glb",
+      "file": "biofilm.glb",
+      "nodes": 12,
+      "meshes": 10,
+      "triangles": 184632,
+      "error": null,
+      "loadedBytes": 3587504,
+      "totalBytes": 3587504
+    },
+    "molecular": {
+      "id": "molecular",
+      "status": "loaded",
+      "source": "glb",
+      "file": "molecular.glb",
+      "nodes": 960,
+      "meshes": 930,
+      "triangles": 2018056,
+      "error": null,
+      "loadedBytes": 16861996,
+      "totalBytes": 16861996
+    },
+    "pathway": {
+      "id": "pathway",
+      "status": "loaded",
+      "source": "glb",
+      "file": "pathway.glb",
+      "nodes": 36,
+      "meshes": 34,
+      "triangles": 348768,
+      "error": null,
+      "loadedBytes": 8496932,
+      "totalBytes": 8496932
+    },
+    "teaching": {
+      "id": "teaching",
+      "status": "loaded",
+      "source": "glb",
+      "file": "teaching.glb",
+      "nodes": 84,
+      "meshes": 68,
+      "triangles": 18080,
+      "error": null,
+      "loadedBytes": 208056,
+      "totalBytes": 208056
+    }
+  },
+  "logs": [
+    "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision"
+  ],
+  "records": [
+    {
+      "name": "01-airway-overview",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\01-airway-overview.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 640607,
+      "sha256": "758a56491a754eb42e0acb393b2c2803c2bb7a4278e5d9f93654cdbe9e23bac5",
+      "state": {
+        "activeCamera": "airway_overview",
+        "activeZone": "airway",
+        "inspectId": null,
+        "dockingU": 0,
+        "lyticMode": false,
+        "lyticU": 0,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "02-biofilm-surface",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\02-biofilm-surface.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 758301,
+      "sha256": "c5685fac522ee4af910b5874a094e2f224a5c922575668eb5f4a36214c411ae3",
+      "state": {
+        "activeCamera": "biofilm_surface",
+        "activeZone": "biofilm",
+        "inspectId": null,
+        "dockingU": 0,
+        "lyticMode": false,
+        "lyticU": 0,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "03-phage-portrait",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\03-phage-portrait.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 756882,
+      "sha256": "35b323fbe657a8da4bafe59a4013ec1e9d3d223459d3f16edbef648a69a360c0",
+      "state": {
+        "activeCamera": "phage_portrait",
+        "activeZone": "molecular",
+        "inspectId": null,
+        "dockingU": 0.48,
+        "lyticMode": false,
+        "lyticU": 0,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "04-receptor-docking",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\04-receptor-docking.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 584944,
+      "sha256": "8bad063e1891796de922774c50d6da65a3b725e9c1eb0a59e57273986be5ed70",
+      "state": {
+        "activeCamera": "receptor_docking",
+        "activeZone": "molecular",
+        "inspectId": null,
+        "dockingU": 0.62,
+        "lyticMode": false,
+        "lyticU": 0,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "05-envelope-cross-section",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\05-envelope-cross-section.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 755420,
+      "sha256": "c287b745f1bb11999bf24da263153244d4cc17c42d2d95d36efa1f0a95ab70a4",
+      "state": {
+        "activeCamera": "envelope_cross_section",
+        "activeZone": "molecular",
+        "inspectId": null,
+        "dockingU": 0.86,
+        "lyticMode": false,
+        "lyticU": 0,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "06-exploded-molecular",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\06-exploded-molecular.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 514081,
+      "sha256": "b2d57842e2c4b8409594617ce91cf3536cfd4ccabce485a87b8b6e26548032fc",
+      "state": {
+        "activeCamera": "exploded_molecular",
+        "activeZone": "molecular",
+        "inspectId": null,
+        "dockingU": 0,
+        "lyticMode": false,
+        "lyticU": 0,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "07-therapeutic-pathway",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\07-therapeutic-pathway.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 512485,
+      "sha256": "15233458353b9dd77b50a08bc0b6bb7485fab2d4e3cf21eadf2e4efa3ad8b2fd",
+      "state": {
+        "activeCamera": "therapeutic_pathway",
+        "activeZone": "pathway",
+        "inspectId": null,
+        "dockingU": 0,
+        "lyticMode": false,
+        "lyticU": 0,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "08-teaching-lifecycle",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\08-teaching-lifecycle.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 540353,
+      "sha256": "7d9b13a819fdb9ea8f90c8540a3878440e6761aa39403b584d6256de61987f5f",
+      "state": {
+        "activeCamera": "teaching_lifecycle",
+        "activeZone": "molecular",
+        "inspectId": null,
+        "dockingU": 0,
+        "lyticMode": true,
+        "lyticU": 0.95,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "09-inspection-capsid",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\09-inspection-capsid.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 647871,
+      "sha256": "e8107f69913e5959313f701e5153e99cc9edab8a06f45adf47cf5647d24e5b93",
+      "state": {
+        "activeCamera": "phage_portrait",
+        "activeZone": "molecular",
+        "inspectId": "capsid",
+        "dockingU": 0.48,
+        "lyticMode": false,
+        "lyticU": 0.95,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "10-clinical-evidence",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\10-clinical-evidence.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 457065,
+      "sha256": "b3a8ebef03a2d1800c1d7caec0c2f514ecd4c52ea99c4ba20508336d4d58d0ca",
+      "state": {
+        "activeCamera": "phage_portrait",
+        "activeZone": "molecular",
+        "inspectId": null,
+        "dockingU": 0.48,
+        "lyticMode": false,
+        "lyticU": 0.95,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "11-mobile-airway",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\11-mobile-airway.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 228311,
+      "sha256": "3e03327116f4fcc33bf78271bfc9a58d9563ff56cfb3628f4e7abd2136e884f0",
+      "state": {
+        "activeCamera": "airway_overview",
+        "activeZone": "airway",
+        "inspectId": null,
+        "dockingU": 0.48,
+        "lyticMode": false,
+        "lyticU": 0.95,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    },
+    {
+      "name": "12-mobile-docking",
+      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\12-mobile-docking.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 207094,
+      "sha256": "1be021e398493083dcddbded91dd90fc28a56b6d523e3184c91829e810f8e3d2",
+      "state": {
+        "activeCamera": "receptor_docking",
+        "activeZone": "molecular",
+        "inspectId": null,
+        "dockingU": 0.62,
+        "lyticMode": false,
+        "lyticU": 0.95,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35
+      }
+    }
+  ]
+}

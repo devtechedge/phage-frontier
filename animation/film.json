@@ -1,0 +1,14 @@
+{
+  "frames": 19,
+  "fpsSource": 1,
+  "fpsOutput": 24,
+  "durationSeconds": 19,
+  "mp4": {
+    "file": "phage_frontier_film.mp4",
+    "bytes": 1282203
+  },
+  "webm": {
+    "file": "phage_frontier_film.webm",
+    "bytes": 1970907
+  }
+}
