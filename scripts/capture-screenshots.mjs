@@ -57,6 +57,17 @@ page.on("requestfailed", (req) => logs.push(`requestfailed: ${req.url()} ${req.f
 await page.goto(BASE, { waitUntil: "networkidle", timeout: 120_000 });
 await page.waitForFunction(() => Boolean(window.__PHAGE_FRONTIER__), null, { timeout: 60_000 });
 await page.waitForFunction(() => window.__PHAGE_FRONTIER__?.ready === true, null, { timeout: 120_000 });
+await page.waitForFunction(
+  () => {
+    const info = window.__PHAGE_FRONTIER__.sceneInfo();
+    if (!info) return false;
+    return ["airway", "biofilm", "molecular", "pathway", "teaching"].every(
+      (id) => info.assets[id]?.status === "loaded" && info.assets[id]?.source === "glb",
+    );
+  },
+  null,
+  { timeout: 120_000 },
+);
 await page.waitForTimeout(1800);
 
 const hookState = await page.evaluate(() => window.__PHAGE_FRONTIER__.getState());
