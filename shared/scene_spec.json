@@ -1,0 +1,272 @@
+{
+  "projectTitle": "THE PHAGE FRONTIER",
+  "subtitle": "A Living Journey Through Targeted Bacterial Therapy",
+  "seed": 20261219,
+  "axisConvention": "Cameras store pos_bl and target_bl in Blender local coordinates (Z up) relative to their zone origin. glTF positions use (x, z, -y) of Blender coordinates. Cameras in Blender use sensor_fit VERTICAL with sensor_height 24 mm so three.js fov = 2 * atan(12 / lens_mm) matches exactly.",
+  "zones": {
+    "airway": {
+      "id": "airway",
+      "label": "Airway environment",
+      "scaleUnitLabel": "0.1 mm per unit",
+      "nmPerUnit": 100000,
+      "worldOriginBl": [0, 0, 0],
+      "scaleStopNm": 1000000,
+      "scaleBarPhysicalNm": 500000,
+      "scaleBarLabel": "0.5 mm"
+    },
+    "biofilm": {
+      "id": "biofilm",
+      "label": "Biofilm neighbourhood",
+      "scaleUnitLabel": "100 nm per unit",
+      "nmPerUnit": 100,
+      "worldOriginBl": [600, 0, 0],
+      "scaleStopNm": 10000,
+      "scaleBarPhysicalNm": 5000,
+      "scaleBarLabel": "5 µm"
+    },
+    "molecular": {
+      "id": "molecular",
+      "label": "Molecular encounter",
+      "scaleUnitLabel": "10 nm per unit",
+      "nmPerUnit": 10,
+      "worldOriginBl": [2000, 0, 0],
+      "scaleStopNm": 65,
+      "scaleBarPhysicalNm": 20,
+      "scaleBarLabel": "20 nm"
+    },
+    "pathway": {
+      "id": "pathway",
+      "label": "Therapeutic pathway",
+      "scaleUnitLabel": "Conceptual schematic",
+      "nmPerUnit": null,
+      "worldOriginBl": [3400, 0, 0],
+      "scaleStopNm": null,
+      "scaleBarPhysicalNm": null,
+      "scaleBarLabel": "Conceptual - not to physical scale"
+    }
+  },
+  "bacterium": {
+    "species": "Pseudomonas aeruginosa",
+    "widthNm": 650,
+    "lengthNm": 2200,
+    "widthRangeNm": [500, 800],
+    "lengthRangeNm": [1500, 3000],
+    "outerMembraneThicknessNm": 7,
+    "periplasmThicknessNm": 14,
+    "peptidoglycanThicknessNm": 4,
+    "innerMembraneThicknessNm": 7
+  },
+  "luz19": {
+    "family": "Autoscriptoviridae",
+    "subfamily": "Krylovirinae",
+    "genus": "Phikmvvirus",
+    "species": "Phikmvvirus LUZ19",
+    "genomeBp": 43548,
+    "genomeAccession": "NC_010326.1",
+    "strictlyLytic": true,
+    "hasContractileSheath": false,
+    "tailArchitecture": "Short non-contractile tail with cylindrical core/nozzle/channel and six flexible fibres",
+    "fibresCount": 6,
+    "capsidOuterDiameterApproxNm": 63.6,
+    "tailAssemblyFromAdaptorStartToTipNm": 22.51
+  },
+  "cameras": [
+    {
+      "key": "airway_overview",
+      "shortcut": "1",
+      "label": "Airway Overview",
+      "zone": "airway",
+      "lensMm": 42,
+      "pos_bl": [11.5, -28.0, 13.5],
+      "target_bl": [-1.2, -1.0, -0.5],
+      "apertureFstop": 5.6,
+      "description": "Cutaway bronchial lumen with ciliated epithelium, mucus layer, localised P. aeruginosa biofilm plaque and nebulised micro-droplet delivery concept."
+    },
+    {
+      "key": "biofilm_surface",
+      "shortcut": "2",
+      "label": "Biofilm Surface",
+      "zone": "biofilm",
+      "lensMm": 50,
+      "pos_bl": [38, -78, 52],
+      "target_bl": [0, 0, 6],
+      "apertureFstop": 4.0,
+      "description": "Rod-shaped P. aeruginosa cells, pili, flagella and heterogeneous extracellular polymeric matrix with channels."
+    },
+    {
+      "key": "phage_portrait",
+      "shortcut": "3",
+      "label": "Phage Portrait",
+      "zone": "molecular",
+      "lensMm": 58,
+      "pos_bl": [-26, -64, 46],
+      "target_bl": [-8, 0, 15],
+      "apertureFstop": 4.0,
+      "description": "LUZ19 virion portrait beside the Gram-negative bacterial surface at true 1:1 scale relative to the bacterium."
+    },
+    {
+      "key": "receptor_docking",
+      "shortcut": "4",
+      "label": "Receptor Docking",
+      "zone": "molecular",
+      "lensMm": 62,
+      "pos_bl": [-54, -58, 28],
+      "target_bl": [-20, -4, 12],
+      "apertureFstop": 4.5,
+      "description": "Six flexible fibres engaging type IV pili and attachment near polar pilus-polymerisation sites."
+    },
+    {
+      "key": "envelope_cross_section",
+      "shortcut": "5",
+      "label": "Envelope Cross-section",
+      "zone": "molecular",
+      "lensMm": 68,
+      "pos_bl": [-8, -74, 8],
+      "target_bl": [-18, 0, 10],
+      "apertureFstop": 6.3,
+      "description": "Layered Gram-negative envelope (outer membrane, periplasm, peptidoglycan, inner membrane) and ejected core channel delivering genome."
+    },
+    {
+      "key": "exploded_molecular",
+      "shortcut": "6",
+      "label": "LUZ19 Exploded and Cutaway",
+      "zone": "molecular",
+      "lensMm": 50,
+      "pos_bl": [26, -96, 42],
+      "target_bl": [-6, 0, 30],
+      "apertureFstop": 5.6,
+      "description": "Exploded and section view of the LUZ19 capsid, portal, adaptor, internal ejection core, nozzle and genome."
+    },
+    {
+      "key": "therapeutic_pathway",
+      "shortcut": "7",
+      "label": "Therapeutic Pathway",
+      "zone": "pathway",
+      "lensMm": 45,
+      "pos_bl": [0, -78, 34],
+      "target_bl": [0, 0, 3],
+      "apertureFstop": 8.0,
+      "description": "Specialist-led phage therapy pathway and conceptual isolate-phage susceptibility field. Schematic, not a protocol."
+    }
+  ],
+  "inspectionItems": [
+    {
+      "id": "capsid",
+      "label": "Icosahedral capsid (gp32)",
+      "group": "luz19",
+      "provenance": "Observed structure",
+      "summary": "T=7 icosahedral shell of 420 major capsid protein gp32 subunits. Cryo-EM head assembly 780-meric including accessory proteins; measured outer diameter about 63.6-66.8 nm.",
+      "sourceKey": "luz19_cryoem"
+    },
+    {
+      "id": "decoration",
+      "label": "Head decoration / knob proteins (gp47, gp48)",
+      "group": "luz19",
+      "provenance": "Observed structure",
+      "summary": "240 gp48 and 120 gp47 accessory surface protein copies resolved in the head asymmetric unit. CrossRef abstract reports head knob and head decoration proteins; exact gene-to-knob role mapping is labelled conservatively by gene identity and position.",
+      "sourceKey": "luz19_cryoem"
+    },
+    {
+      "id": "portal",
+      "label": "Portal complex (gp30, dodecamer)",
+      "group": "luz19",
+      "provenance": "Observed structure",
+      "summary": "Dodecameric portal ring at the special five-fold vertex. Measured axial span 10.7 nm, outer radius about 9.4 nm, central channel inner radius about 1.9 nm.",
+      "sourceKey": "luz19_cryoem"
+    },
+    {
+      "id": "adaptor",
+      "label": "Adaptor ring (gp33, dodecamer)",
+      "group": "luz19",
+      "provenance": "Observed structure",
+      "summary": "Dodecamer of adaptor protein gp33 (PDB name tail tubular protein A) linking portal neck to the short tail nozzle complex.",
+      "sourceKey": "luz19_cryoem"
+    },
+    {
+      "id": "core",
+      "label": "Internal ejection core (gp35, gp36, gp37)",
+      "group": "luz19",
+      "provenance": "Observed structure",
+      "summary": "Pre-formed cylindrical core inside the head throat: octamers of middle core gp36 and core scaffold gp35 plus a tetramer of cap gp37. Ejected core proteins form the trans-envelope channel.",
+      "sourceKey": "luz19_paper_abstract"
+    },
+    {
+      "id": "nozzle",
+      "label": "Tail nozzle and crown (gp34, gp38)",
+      "group": "luz19",
+      "provenance": "Observed structure",
+      "summary": "Hexameric tail tubular protein B gp34 barrel tapering to a narrow distal tip, surrounded by an 18-subunit gp38 crown collar (six groups of three). Short tail remains attached to the cell surface.",
+      "sourceKey": "luz19_cryoem"
+    },
+    {
+      "id": "channel",
+      "label": "Tail channel (gp29)",
+      "group": "luz19",
+      "provenance": "Observed structure",
+      "summary": "Hexameric gp29 channel ring lining the tail bore (PDB label tail channel protein). Inner radius about 1.0 nm.",
+      "sourceKey": "luz19_cryoem"
+    },
+    {
+      "id": "fibres",
+      "label": "Six flexible tail fibres",
+      "group": "luz19",
+      "provenance": "Conceptual geometry on documented architecture",
+      "summary": "Six flexible fibres with distal fibre proteins that bind type IV pili. LUZ19 encodes three tail-fibre ORFs (gp39, gp40, gp41). Atomic fibre coordinates are not in the deposited sets used here, so fibre curve shape is a labelled conceptual reconstruction.",
+      "sourceKey": "luz19_paper_abstract"
+    },
+    {
+      "id": "dna",
+      "label": "Packaged dsDNA genome (43,548 bp)",
+      "group": "luz19",
+      "provenance": "Artistic biophysical visualisation",
+      "summary": "Linear double-stranded DNA genome of 43,548 bp (GenBank NC_010326.1). Packed conformation inside the capsid lumen is an artistic biophysical visualisation constrained outside the measured internal core.",
+      "sourceKey": "genbank_luz19"
+    },
+    {
+      "id": "pili",
+      "label": "Type IV pili (host receptor)",
+      "group": "bacterium",
+      "provenance": "Established biology plus paper attachment finding",
+      "summary": "Filamentous type IV pili used by LUZ19 for initial distal-fibre binding. Polar attachment occurs near type IV pili polymerisation sites; pili are dynamic filaments involved in twitching motility and biofilm formation.",
+      "sourceKey": "luz19_paper_abstract"
+    },
+    {
+      "id": "outer_membrane",
+      "label": "Outer membrane (LPS leaflet)",
+      "group": "bacterium",
+      "provenance": "Established biology",
+      "summary": "Outer leaflet enriched in lipopolysaccharide (LPS) and porins on a Gram-negative bacterium. Roughness and micro-relief represent protein and LPS headgroup packing.",
+      "sourceKey": "gram_neg_envelope"
+    },
+    {
+      "id": "peptidoglycan",
+      "label": "Peptidoglycan sacculus",
+      "group": "bacterium",
+      "provenance": "Established biology",
+      "summary": "Thin (~4 nm visualised) glycan-peptide mesh within the periplasmic space. Core proteins from LUZ19 must cross the cell envelope barrier to deliver dsDNA to cytoplasm.",
+      "sourceKey": "gram_neg_envelope"
+    },
+    {
+      "id": "inner_membrane",
+      "label": "Inner (cytoplasmic) membrane",
+      "group": "bacterium",
+      "provenance": "Established biology",
+      "summary": "Phospholipid bilayer bounding the bacterial cytoplasm. Genome delivery terminates in the cytoplasm, never in a human host cell.",
+      "sourceKey": "gram_neg_envelope"
+    },
+    {
+      "id": "matrix",
+      "label": "Biofilm matrix (EPS)",
+      "group": "biofilm",
+      "provenance": "Established biology and conceptual density model",
+      "summary": "Extracellular polymeric substances including Pel, Psl and alginate polysaccharides, proteins and extracellular DNA in real biofilms. Matrix here is an illustrative heterogeneous gel with channels; density slider is conceptual, not predictive.",
+      "sourceKey": "cf_biofilm_review"
+    }
+  ],
+  "scaleStops": [
+    { "id": "airway", "label": "Airway", "unitLabel": "mm", "physicalSpanNm": 2000000, "zone": "airway", "cameraKey": "airway_overview" },
+    { "id": "biofilm", "label": "Biofilm", "unitLabel": "10 µm", "physicalSpanNm": 10000, "zone": "biofilm", "cameraKey": "biofilm_surface" },
+    { "id": "bacterium", "label": "Bacterium", "unitLabel": "1 µm", "physicalSpanNm": 2000, "zone": "molecular", "cameraKey": "envelope_cross_section" },
+    { "id": "virion", "label": "Virion", "unitLabel": "100 nm", "physicalSpanNm": 100, "zone": "molecular", "cameraKey": "phage_portrait" }
+  ]
+}

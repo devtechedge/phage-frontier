@@ -1,0 +1,131 @@
+{
+  "headlineSeparation": "Structural model / clinical evidence: LUZ19 is used only as the molecular structural reference. It was NOT the phage cocktail used in the BX004-A trial or in the personalized inhaled studies summarised here.",
+  "disclaimer": "Educational mechanistic model, not medical advice and not a treatment recommendation. Phage therapy remains an investigational, compassionate-use or specially authorised approach in many settings; evidence, access and regulatory status vary by country and indication.",
+  "structuralModelCard": {
+    "title": "Structural model: Pseudomonas phage LUZ19",
+    "taxonLineage": "Class Caudoviricetes, order Autographivirales, family Autoscriptoviridae, subfamily Krylovirinae, genus Phikmvvirus",
+    "notes": [
+      "Short-tailed lytic phage infecting Pseudomonas aeruginosa; morphology family names Myoviridae, Podoviridae and Siphoviridae were abolished by ICTV in 2023, so Autoscriptoviridae is used formally and 'podophage' or 'phiKMV-like' only descriptively.",
+      "Icosahedral head about 63.6-66.8 nm outer diameter from cryo-EM coordinate geometry (780-meric assembly: 420 gp32, 240 gp48, 120 gp47), non-contractile short tail and six flexible fibres.",
+      "Genome is a 43,548 bp double-stranded DNA molecule (GenBank NC_010326.1). LUZ19 is strictly lytic and encodes holin gp44 and endolysin gp45 among its lysis genes.",
+      "Attachment described by cryo-EM tomography: distal fibre proteins bind type IV pili first; virion then attaches to outer membrane near type IV pili polymerisation sites at cell poles; tail stays attached and ejected core proteins form a channel across the bacterial cell wall for genome delivery."
+    ],
+    "citations": [
+      { "label": "Stefanik Sobotkova et al., Communications Biology, 18 Dec 2026", "doi": "10.1038/s42003-026-11479-z", "url": "https://www.nature.com/articles/s42003-026-11479-z" },
+      { "label": "RCSB PDB cryo-EM structures (CC0 1.0): 9S9B, 9SYS, 28SD, 9S5J, 9SFN, 9SFD, 9S0Y", "url": "https://www.rcsb.org/" }
+    ],
+    "accessNote": "Publisher HTML was not machine-accessible from this environment at build time (HTTP 503) and PubMed/PMC indexing had not completed by 24 Dec 2026. LUZ19 paper facts here are drawn from the official CrossRef record and abstract, cross-checked against CC0 RCSB PDB coordinates and UniProt/NCBI Taxonomy records."
+  },
+  "clinicalTrials": [
+    {
+      "id": "bx004a",
+      "title": "Inhaled three-phage cocktail BX004-A (early-stage randomised trial)",
+      "evidenceStage": "Phase 1b/2a Part 1, exploratory clinical evidence",
+      "citation": "Weiner et al., Nature Communications, 1 July 2025",
+      "doi": "10.1038/s41467-025-60598-4",
+      "url": "https://www.nature.com/articles/s41467-025-60598-4",
+      "pmcid": "PMC12216271",
+      "registry": "NCT05010577",
+      "population": "Adults with cystic fibrosis and chronic Pseudomonas aeruginosa pulmonary infection, aged 18 or older, also receiving standard inhaled antibiotics.",
+      "design": "Randomised, double-blind, placebo-controlled, multicentre first-in-human study; Part 1 of a phase 1b/2a trial.",
+      "sampleSize": "9 adults randomised: 7 received BX004-A and 2 received placebo vehicle.",
+      "phagesUsed": "BMX-P1 (genus Bruynoghevirus), BMX-P2 (genus Pbunavirus) and BMX-P3 (genus Pakpunavirus). None of these is LUZ19.",
+      "route": "Nebulised (inhaled), alongside standard-of-care inhaled antibiotics.",
+      "reportedFindings": [
+        "Met the primary endpoints of safety and tolerability in this small study.",
+        "Exploratory pharmacokinetics indicated phage delivery to the lower respiratory tract.",
+        "A potential reduction in sputum P. aeruginosa density was noted in the phage arm on exploratory endpoints, but changes varied across time points and the very small sample size (n=9) prevents definitive efficacy conclusions."
+      ],
+      "limitations": [
+        "Only 9 participants in Part 1 (7 active, 2 placebo), so efficacy is exploratory.",
+        "Conducted alongside background inhaled antibiotics.",
+        "Clinical context for this exhibit, not proof that phage therapy is routine standard of care."
+      ]
+    },
+    {
+      "id": "chan2025",
+      "title": "Personalized nebulised phage therapy in CF (compassionate-use series)",
+      "evidenceStage": "Compassionate-use case series (uncontrolled, early-stage / exploratory)",
+      "citation": "Chan et al., Nature Medicine, 29 April 2025",
+      "doi": "10.1038/s41591-025-03678-8",
+      "url": "https://www.nature.com/articles/s41591-025-03678-8",
+      "pmcid": "PMC12092284",
+      "registry": "Individual FDA emergency investigational new drug / single-patient applications and IRB approvals per case (not a single randomised registry trial)",
+      "population": "9 adults with CF (8 women, 1 man; median age 32 years, range 22-46 years) with multidrug-resistant (7 patients) or pandrug-resistant (2 patients) P. aeruginosa refractory to standard antibiotic courses.",
+      "design": "Retrospective/prospective compassionate-use case series of the first nine patients treated with a trade-off guided selection strategy. There was NO control group.",
+      "sampleSize": "9 adults (single cohort, no randomisation or placebo arm).",
+      "phagesUsed": "Tailored combinations: 2- or 3-phage cocktails in 6 patients and single-phage therapy in 3 patients (reported phages in this strategy included OMKO1, TIVP-H6 and LPS-5). LUZ19 was not reported as the therapeutic phage in this study.",
+      "route": "Nebulised (inhaled) phage(s), given concurrently with IV antibiotics in 6 patients and after recent antibiotics in 3 patients.",
+      "reportedFindings": [
+        "Sputum P. aeruginosa density fell in all participants after therapy (measured 5-18 days after completion): reported median decrease of 10^4 CFU/mL (mean difference 10^2 CFU/mL, P=0.006). These are clinical outcome measurements, not administration doses.",
+        "Percent-predicted FEV1 improved by a median of 6 percentage points (mean 8 percentage points) at 21-35 days (P=0.004).",
+        "Post-therapy isolates showed evidence of evolutionary trade-offs that decreased antibiotic resistance or bacterial virulence.",
+        "Authors reported nebulised phages were well tolerated in this cohort (no treatment-attributed severe adverse events reported)."
+      ],
+      "limitations": [
+        "Uncontrolled compassionate-use series of only 9 people with no placebo group.",
+        "Concurrent antibiotics, different phage combinations and varying treatment schedules prevent attributing outcomes to phages alone.",
+        "Sputum isolate sampling may not capture every bacterial lineage in the lung.",
+        "Authors state larger clinical trials are required to evaluate efficacy."
+      ]
+    }
+  ],
+  "guidelineCard": {
+    "title": "Consensus guideline for personalized bacteriophage therapy",
+    "citation": "Würstle et al., Nature Medicine, published online 21 September 2026",
+    "doi": "10.1038/s41591-026-04654-6",
+    "url": "https://www.nature.com/articles/s41591-026-04654-6",
+    "pmid": "42768217",
+    "summary": "Developed under the methodological framework of the Association of the Scientific Medical Societies in Germany (AWMF) and the German Society for Infectious Diseases (DGI), with collaboration of 20 professional societies, patient advocacy groups and regulatory authorities plus 18 international experts. Provides over 60 recommendations covering principles, infrastructure, quality-assured preparation and selection, administration and research. Access and regulatory implementation vary internationally."
+  },
+  "pkpdNote": {
+    "citation": "Clinical Microbiology Reviews PK/PD review (29 July 2024 online), DOI 10.1128/cmr.00044-24, PMID 39072666",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11391690/",
+    "summary": "Phage pharmacokinetics and pharmacodynamics differ from conventional antibiotics because phages self-replicate in the presence of susceptible bacteria, depend on adsorption rates and are cleared by host immunity. Immune neutralisation, route of administration, bacterial density and acquired bacterial resistance all affect translation."
+  },
+  "pathwaySteps": [
+    {
+      "step": 1,
+      "title": "Identify the infecting isolate",
+      "detail": "Clinical and microbiology teams identify the patient's bacterial pathogen and characterise the relevant infecting isolate(s).",
+      "caveat": "Mixed lineages in chronic CF lungs can respond differently; one colony may not represent every subpopulation."
+    },
+    {
+      "step": 2,
+      "title": "Match phage susceptibility",
+      "detail": "Candidate phages are tested against the patient's isolate(s) in specialist microbiology laboratories to assess productive lytic activity.",
+      "caveat": "Host range is strain-specific. Susceptibility in vitro does not guarantee clinical eradication."
+    },
+    {
+      "step": 3,
+      "title": "Select strictly lytic phage(s) and safety review",
+      "detail": "Select a suitable strictly lytic phage or cocktail and review genomic safety (absence of virulence, toxin or resistance-transmission concerns) and product quality under specialist and regulatory oversight.",
+      "caveat": "Temperate or unsafe profiles are excluded for therapy. Cocktails broaden potential coverage but have their own trade-offs."
+    },
+    {
+      "step": 4,
+      "title": "Assess formulation and delivery route",
+      "detail": "Formulation, quality review and route of delivery (such as inhaled delivery for airway infection in trial settings) are assessed by clinical, pharmacy and regulatory teams.",
+      "caveat": "This exhibit deliberately omits doses, device settings and preparation protocols. It is not a clinical manual."
+    },
+    {
+      "step": 5,
+      "title": "Monitor response and resistance",
+      "detail": "Specialist teams monitor bacterial burden, phage susceptibility and emerging resistance, host immune response and clinical response, and adjust care under medical supervision.",
+      "caveat": "Resistance can emerge during treatment. Trade-offs such as reduced virulence or antibiotic resensitisation are possible in some strains but are not guaranteed."
+    }
+  ],
+  "resistanceCaveat": "Illustrative scenario: altered or reduced type IV pilus receptor availability lowers LUZ19 adsorption in this model. Loss or modification of pili can reduce twitching motility and biofilm formation in some strains, but fitness trade-offs are strain- and environment-dependent. Phage resistance does NOT universally make bacteria weaker or more sensitive to antibiotics.",
+  "biofilmCaveat": "Conceptual illustration only. Raising matrix density reduces modelled contact accessibility between fibres and surface receptors, visualising how extracellular matrix, bacterial physiology and receptor availability can limit access. This is not a predictive diffusion or biofilm simulation.",
+  "cocktailCaveats": [
+    "A cocktail can broaden potential host-range coverage across strains, while a single phage targets a narrower susceptible set. Benefit is indication- and isolate-dependent.",
+    "Chan et al. (2025) note that cocktails are often assumed superior but this has not been established in humans: co-infecting phages may compete intracellularly, cocktails may select unanticipated or cross-resistance mutations, and broader antigen exposure may alter adaptive immune responses.",
+    "Composition of clinical cocktails in BX004-A (BMX-P1, BMX-P2, BMX-P3) is distinct from LUZ19 and from the phages used in the personalized series."
+  ],
+  "compatibilityExplanation": {
+    "compatible": "Compatible isolate model: type IV pili present and accessible for distal-fibre binding, allowing transition from reversible fibre contact to polar outer-membrane docking.",
+    "nonCompatible": "Non-compatible isolate model: receptor presentation for LUZ19 is altered or absent. Fibres search but fail to establish productive adsorption; the virion does not dock its nozzle or deliver its genome. One phage does not infect every strain of P. aeruginosa."
+  },
+  "lyticTeachingDisclaimer": "Generic lytic-cycle teaching sequence: conceptual model showing adsorption, genome entry, intracellular synthesis, virion assembly and lysis/release on a separate schematic host bacterium. Not a time-resolved LUZ19 movie. Intracellular timing and progeny numbers are illustrative and not presented as measured values.",
+  "luizedVsGenericNote": "LUZ19 structural attachment sequence follows cryo-ET observations (fibre-pilus binding, polar docking, ejected core channel, genome delivery). The generic intracellular lytic-cycle stages are general phage biology teaching concepts and are shown separately."
+}
