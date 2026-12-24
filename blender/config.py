@@ -70,6 +70,8 @@ COLLS = {
     "mol_bacterium": "PF_C_Bacterium_Envelope",
     "mol_pili": "PF_C_TypeIV_Pili",
     "mol_capsid": "PF_C_LUZ19_Capsid",
+    "mol_capsid_section": "PF_C_LUZ19_Capsid_SectionWedge",
+    "pili_short": "PF_C_TypeIV_Pili_Reduced",
     "mol_portal": "PF_C_LUZ19_Portal_Adaptor",
     "mol_core": "PF_C_LUZ19_Internal_Core",
     "mol_tail": "PF_C_LUZ19_Tail_Nozzle_Channel",
@@ -108,6 +110,10 @@ def init_collections() -> dict:
             parent = ensure_collection(COLLS["pathway"])
         elif key == "controller":
             parent = ensure_collection(COLLS["controller"])
+        elif key == "mol_capsid_section":
+            parent = ensure_collection(COLLS["molecular"])
+        elif key == "pili_short":
+            parent = ensure_collection(COLLS["molecular"])
         out[key] = ensure_collection(name, parent)
     # Hide template collection from render & view layer (keeps non-destructive source meshes out of renders)
     tmpl_col = out["templates"]
