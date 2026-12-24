@@ -48,8 +48,17 @@ jobs:
       - name: Install Playwright Chromium
         run: bunx playwright install --with-deps chromium
 
-      - name: End-to-end tests (software WebGL low quality tier)
-        run: bun run test:e2e
+      # The full 22-test desktop+mobile suite runs locally on the target laptop
+      # (see docs/QA.md). On a 2-core software-WebGL runner, loading five GLBs
+      # per test is slow, so CI runs the complete desktop project plus the
+      # mobile-only layout check. Both still exercise the real GLBs.
+      - name: End-to-end tests (desktop, software WebGL)
+        run: bun run test:e2e -- --project=desktop-chromium
+        env:
+          E2E_LOW_QUALITY: "1"
+
+      - name: Mobile layout smoke (software WebGL)
+        run: bun run test:e2e -- --project=mobile-chromium -g "mobile layout"
         env:
           E2E_LOW_QUALITY: "1"
 
