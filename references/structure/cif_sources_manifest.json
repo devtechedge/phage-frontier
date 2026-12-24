@@ -1,0 +1,98 @@
+[
+  {
+    "pdb_id": "9S9B",
+    "file": "9S9B.cif.gz",
+    "url": "https://files.rcsb.org/download/9S9B.cif.gz",
+    "sha256": "a128fa036deae87b635016df6e9998fe39108317b46466ab77e45fa0bf78073d",
+    "bytes": 1004579,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9SYS",
+    "file": "9SYS.cif.gz",
+    "url": "https://files.rcsb.org/download/9SYS.cif.gz",
+    "sha256": "fa8071377d4ff7720e0dad894f62d2f7c22f5b758de40e29a40e637289b317fc",
+    "bytes": 2092214,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9SYS",
+    "file": "9SYS_asm1.cif.gz",
+    "url": "https://files.rcsb.org/download/9SYS-assembly1.cif.gz",
+    "sha256": "2ad11a1ea24d103e44ef0be43f82f387a4938a78c5eaaeb6e9b7becd133431b1",
+    "bytes": 2103285,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "28SD",
+    "file": "28SD_asm1.cif.gz",
+    "url": "https://files.rcsb.org/download/28SD-assembly1.cif.gz",
+    "sha256": "18338a8a985b21edf349ba916cd6626e1dc1a2a9fe53ec9468666e46d38bf64d",
+    "bytes": 4161542,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9S5J",
+    "file": "9S5J.cif.gz",
+    "url": "https://files.rcsb.org/download/9S5J.cif.gz",
+    "sha256": "7e7d870a34b9ba1fc1c9c2831a4bd4673519ea9295c8f829dfbeb09a2b7984d5",
+    "bytes": 222047,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9S5J",
+    "file": "9S5J_asm1.cif.gz",
+    "url": "https://files.rcsb.org/download/9S5J-assembly1.cif.gz",
+    "sha256": "c1bb8131cf14d3646b4975fec7a2899827795d5aadad09722be63ff4af9119a9",
+    "bytes": 2504647,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9SFN",
+    "file": "9SFN.cif.gz",
+    "url": "https://files.rcsb.org/download/9SFN.cif.gz",
+    "sha256": "f4b3f2aec39d1847003c611b6f01e0b79d43989c279387018d4abd339829f5e7",
+    "bytes": 488359,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9SFN",
+    "file": "9SFN_asm1.cif.gz",
+    "url": "https://files.rcsb.org/download/9SFN-assembly1.cif.gz",
+    "sha256": "aca97ac702133c46ff4c87444ad374aa71253e47d617f57adba987a2146577b6",
+    "bytes": 1889230,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9SFD",
+    "file": "9SFD.cif.gz",
+    "url": "https://files.rcsb.org/download/9SFD.cif.gz",
+    "sha256": "5b0619053aff6730cdeeecdceb81996d840fc27a49843e226ed749388b6fb0f5",
+    "bytes": 288175,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9SFD",
+    "file": "9SFD_asm1.cif.gz",
+    "url": "https://files.rcsb.org/download/9SFD-assembly1.cif.gz",
+    "sha256": "92116c53d2bd504afd9f33d370ee223e0ed230caacc1b13c940a5385763b7f47",
+    "bytes": 2224204,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9S0Y",
+    "file": "9S0Y.cif.gz",
+    "url": "https://files.rcsb.org/download/9S0Y.cif.gz",
+    "sha256": "93fa4952a587bd18b4ea7af6dbe205493a6fdd2b8e741aef8b0612596a1949e0",
+    "bytes": 227028,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  },
+  {
+    "pdb_id": "9S0Y",
+    "file": "9S0Y_asm1.cif.gz",
+    "url": "https://files.rcsb.org/download/9S0Y-assembly1.cif.gz",
+    "sha256": "16c328e68a2fe6ce03023d727ad2322046ff473f974b21f92d88d94725b7c960",
+    "bytes": 1280010,
+    "license": "CC0 1.0 (wwPDB data policy)"
+  }
+]

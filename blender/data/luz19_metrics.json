@@ -1,0 +1,127 @@
+{
+  "capsid": {
+    "mcp_count": 420,
+    "gp48_count": 240,
+    "gp47_count": 120,
+    "total_capsid_protein_subunits": 780,
+    "mcp_radial_dist_from_center_nm": {
+      "min": 25.94,
+      "p05": 26.97,
+      "median": 28.42,
+      "p95": 30.83,
+      "max": 33.4
+    },
+    "approx_outer_diameter_nm_p98": 63.6,
+    "approx_outer_diameter_nm_max": 66.8,
+    "gp48_radial_bounds_nm": {
+      "min": 27.89,
+      "mean": 30.43,
+      "max": 34.08
+    },
+    "gp47_radial_bounds_nm": {
+      "min": 28.58,
+      "mean": 29.87,
+      "max": 31.36
+    },
+    "pdb_source": "9S9B (I4 ASU expanded by 60 proper rotations to 780-meric biological assembly) aligned to special vertex 9SYS"
+  },
+  "portal_gp30": {
+    "z_min_nm": 20.533,
+    "z_max_nm": 31.225,
+    "z_span_nm": 10.692,
+    "r_axis_min_nm": 1.866,
+    "r_axis_max_nm": 9.382,
+    "r_center_max_nm": 31.391
+  },
+  "adaptor_gp33": {
+    "z_min_nm": 26.979,
+    "z_max_nm": 34.727,
+    "z_span_nm": 7.749,
+    "r_axis_min_nm": 1.855,
+    "r_axis_max_nm": 7.433,
+    "r_center_max_nm": 35.002
+  },
+  "core_scaffold_gp35": {
+    "z_min_nm": 15.087,
+    "z_max_nm": 21.951,
+    "z_span_nm": 6.864,
+    "r_axis_min_nm": 1.416,
+    "r_axis_max_nm": 8.003,
+    "r_center_max_nm": 22.506
+  },
+  "core_middle_gp36": {
+    "z_min_nm": 10.864,
+    "z_max_nm": 21.85,
+    "z_span_nm": 10.986,
+    "r_axis_min_nm": 1.251,
+    "r_axis_max_nm": 11.089,
+    "r_center_max_nm": 23.076
+  },
+  "core_cap_gp37": {
+    "z_min_nm": 5.297,
+    "z_max_nm": 12.767,
+    "z_span_nm": 7.47,
+    "r_axis_min_nm": 1.148,
+    "r_axis_max_nm": 10.247,
+    "r_center_max_nm": 15.846
+  },
+  "nozzle_gp34": {
+    "z_min_nm": 34.944,
+    "z_max_nm": 49.484,
+    "z_span_nm": 14.54,
+    "r_axis_min_nm": 0.335,
+    "r_axis_max_nm": 7.39,
+    "r_center_max_nm": 49.504
+  },
+  "crown_gp38": {
+    "z_min_nm": 31.014,
+    "z_max_nm": 37.378,
+    "z_span_nm": 6.364,
+    "r_axis_min_nm": 4.601,
+    "r_axis_max_nm": 11.647,
+    "r_center_max_nm": 38.488
+  },
+  "channel_gp29": {
+    "z_min_nm": 37.117,
+    "z_max_nm": 38.592,
+    "z_span_nm": 1.475,
+    "r_axis_min_nm": 1.042,
+    "r_axis_max_nm": 2.549,
+    "r_center_max_nm": 38.64
+  },
+  "summary": {
+    "capsid_center_nm": [
+      0,
+      0,
+      0
+    ],
+    "portal_ring_z_nm": {
+      "z_min_nm": 20.533,
+      "z_max_nm": 31.225,
+      "z_span_nm": 10.692,
+      "r_axis_min_nm": 1.866,
+      "r_axis_max_nm": 9.382,
+      "r_center_max_nm": 31.391
+    },
+    "adaptor_z_nm": {
+      "z_min_nm": 26.979,
+      "z_max_nm": 34.727,
+      "z_span_nm": 7.749,
+      "r_axis_min_nm": 1.855,
+      "r_axis_max_nm": 7.433,
+      "r_center_max_nm": 35.002
+    },
+    "nozzle_tip_z_from_center_nm": 49.484,
+    "tail_external_length_from_adaptor_start_to_nozzle_tip_nm": 22.51,
+    "nozzle_protrusion_beyond_capsid_median_surface_nm": 21.06,
+    "core_preinjection_location_note": "Core scaffold gp35 (octamer), middle core gp36 (octamer) and cap gp37 (tetramer) form the internal cylindrical ejection core inside the portal/head lumen along Z.",
+    "alignment_rmsds_A": {
+      "9SYS_to_9S9B_capsid_CA_RMSD_15chains": 0.919,
+      "28SD_portal_to_9SYS_portal_fit_inside_fraction": 1.0,
+      "9SFN_to_28SD_gp36_CA_RMSD": 0.905,
+      "9SFD_to_28SD_gp36_CA_RMSD": 0.414,
+      "nozzle_interface_min_CA_dist_A": 4.828
+    },
+    "nozzle_placement_note": "No deposited cryo-EM map bridges gp33 adaptor and gp34 nozzle directly. Placed coaxially along measured portal Z axis with interface CA-CA separation ~4.5-7 A (non-interpenetrating); narrow gp34 distal taper oriented +Z toward host."
+  }
+}
