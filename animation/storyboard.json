@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-12-24T21:18:18.614Z",
+  "capturedAt": "2026-12-24T23:33:27.487Z",
   "baseUrl": "https://phage-frontier.vercel.app",
-  "frameCount": 19,
+  "frameCount": 20,
   "frames": [
     {
       "index": 1,
@@ -278,28 +278,45 @@
     {
       "index": 17,
       "file": "frame_017.png",
-      "label": "Clinical evidence",
+      "label": "Light theme - LUZ19 portrait",
       "state": {
-        "activeCamera": "therapeutic_pathway",
-        "activeZone": "pathway",
-        "dockingU": 0,
+        "activeCamera": "phage_portrait",
+        "activeZone": "molecular",
+        "dockingU": 0.48,
         "lyticMode": false,
         "lyticU": 0,
         "compatible": true,
         "resistance": false,
         "biofilmDensity": 0.35,
         "inspectId": null,
-        "activeStageLabel": "Fibre search and type IV pilus binding"
+        "activeStageLabel": "Docking near polar pilus-polymerisation site"
       }
     },
     {
       "index": 18,
       "file": "frame_018.png",
+      "label": "Dark theme restored - clinical evidence",
+      "state": {
+        "activeCamera": "phage_portrait",
+        "activeZone": "molecular",
+        "dockingU": 0.48,
+        "lyticMode": false,
+        "lyticU": 0,
+        "compatible": true,
+        "resistance": false,
+        "biofilmDensity": 0.35,
+        "inspectId": null,
+        "activeStageLabel": "Docking near polar pilus-polymerisation site"
+      }
+    },
+    {
+      "index": 19,
+      "file": "frame_019.png",
       "label": "Generic lytic-cycle teaching sequence",
       "state": {
         "activeCamera": "teaching_lifecycle",
         "activeZone": "molecular",
-        "dockingU": 0,
+        "dockingU": 0.48,
         "lyticMode": true,
         "lyticU": 0.52,
         "compatible": true,
@@ -310,13 +327,13 @@
       }
     },
     {
-      "index": 19,
-      "file": "frame_019.png",
+      "index": 20,
+      "file": "frame_020.png",
       "label": "Lysis and progeny release",
       "state": {
         "activeCamera": "teaching_lifecycle",
         "activeZone": "molecular",
-        "dockingU": 0,
+        "dockingU": 0.48,
         "lyticMode": true,
         "lyticU": 0.95,
         "compatible": true,
