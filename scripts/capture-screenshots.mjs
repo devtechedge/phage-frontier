@@ -3,11 +3,11 @@
  * Capture the web exhibit's QA screenshots from a running preview server.
  *
  * Usage:
- *   bun run preview            # in one terminal (http://127.0.0.1:4173)
+ *   bun run preview            # in one terminal (http://localhost:4173)
  *   node scripts/capture-screenshots.mjs
  *
  * Optional env:
- *   E2E_BASE_URL   default http://127.0.0.1:4173
+ *   E2E_BASE_URL   default http://localhost:4173
  *   E2E_SOFTWARE_GL=1  force SwiftShader instead of local Chrome/Adreno
  *   CAPTURE_ONLY=airway_overview,phage_portrait   subset of named states
  *
@@ -23,7 +23,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "docs", "screenshots");
 mkdirSync(OUT, { recursive: true });
 
-const BASE = process.env.E2E_BASE_URL || "http://127.0.0.1:4173";
+const BASE = process.env.E2E_BASE_URL || "http://localhost:4173";
 const SOFTWARE = process.env.E2E_SOFTWARE_GL === "1";
 const only = new Set(
   (process.env.CAPTURE_ONLY || "")
@@ -92,6 +92,7 @@ async function shot(name, prepare, { viewport = { width: 1440, height: 900 }, se
     state: await page.evaluate(() => {
       const s = window.__PHAGE_FRONTIER__.getState();
       return {
+        theme: document.documentElement.dataset.theme ?? "dark",
         activeCamera: s.activeCamera,
         activeZone: s.activeZone,
         inspectId: s.inspectId,
@@ -165,6 +166,21 @@ await shot("12-mobile-docking", async () => {
     await window.__PHAGE_FRONTIER__.actions.selectCamera("receptor_docking");
     window.__PHAGE_FRONTIER__.actions.setDockU(0.62);
   });
+}, { viewport: mobile });
+await shot("13-light-phage-portrait", async () => {
+  await page.setViewportSize(desktop);
+  await page.getByTestId("theme-toggle").click();
+  await page.evaluate(async () => {
+    await window.__PHAGE_FRONTIER__.actions.selectCamera("phage_portrait");
+    await window.__PHAGE_FRONTIER__.actions.clearInspection();
+  });
+}, { viewport: desktop });
+await shot("14-light-clinical-evidence", async () => {
+  await page.evaluate(() => window.__PHAGE_FRONTIER__.actions.openEvidence("summary"));
+});
+await shot("15-mobile-light-airway", async () => {
+  await page.evaluate(() => window.__PHAGE_FRONTIER__.actions.closeEvidence());
+  await page.evaluate(() => window.__PHAGE_FRONTIER__.actions.selectCamera("airway_overview"));
 }, { viewport: mobile });
 
 const report = {

@@ -2,7 +2,7 @@
 /**
  * Capture a deterministic storyboard film from the running web exhibit.
  *
- * Prerequisites: preview server on http://127.0.0.1:4173 (or E2E_BASE_URL).
+ * Prerequisites: preview server on http://localhost:4173 (or E2E_BASE_URL).
  * Outputs 20 PNG keyframes to animation/keyframes/ plus animation/storyboard.json.
  * Encode with: python scripts/encode_film.py
  */
@@ -15,7 +15,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "animation", "keyframes");
 mkdirSync(OUT, { recursive: true });
 
-const BASE = process.env.E2E_BASE_URL || "http://127.0.0.1:4173";
+const BASE = process.env.E2E_BASE_URL || "http://localhost:4173";
 const SOFTWARE = process.env.E2E_SOFTWARE_GL === "1";
 const args = SOFTWARE
   ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
@@ -101,7 +101,12 @@ await capture("Therapeutic pathway", async () => {
   await call(() => window.__PHAGE_FRONTIER__.actions.setExploded(false));
   await call(() => window.__PHAGE_FRONTIER__.actions.selectCamera("therapeutic_pathway"));
 });
-await capture("Clinical evidence", async () => {
+await capture("Light theme - LUZ19 portrait", async () => {
+  await page.getByTestId("theme-toggle").click();
+  await call(() => window.__PHAGE_FRONTIER__.actions.selectCamera("phage_portrait"));
+});
+await capture("Dark theme restored - clinical evidence", async () => {
+  await page.getByTestId("theme-toggle").click();
   await call(() => window.__PHAGE_FRONTIER__.actions.openEvidence("summary"));
 });
 await capture("Generic lytic-cycle teaching sequence", async () => {
