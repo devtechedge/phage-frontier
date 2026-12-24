@@ -1,0 +1,128 @@
+{
+  "engine_ok": [
+    "CYCLES",
+    "BLENDER_EEVEE",
+    "BLENDER_WORKBENCH"
+  ],
+  "engine_err": {
+    "BLENDER_EEVEE_NEXT": "bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')"
+  },
+  "view_transform_ok": [
+    "AgX",
+    "Filmic",
+    "Standard",
+    "Khronos PBR Neutral",
+    "Raw"
+  ],
+  "view_transform_err": {},
+  "look_ok": [
+    "None",
+    "AgX - Medium High Contrast",
+    "AgX - High Contrast",
+    "AgX - Base Contrast"
+  ],
+  "look_err": {
+    "Medium High Contrast": "bpy_struct: item.attr = val: enum \"Medium High Contrast\" not found in ('None', 'AgX - Punchy', 'AgX - Greyscale', 'AgX - Very High Contrast', 'AgX - High Contrast', 'AgX - Medium High Contrast', 'AgX - Base Contrast', 'A",
+    "High Contrast": "bpy_struct: item.attr = val: enum \"High Contrast\" not found in ('None', 'AgX - Punchy', 'AgX - Greyscale', 'AgX - Very High Contrast', 'AgX - High Contrast', 'AgX - Medium High Contrast', 'AgX - Base Contrast', 'AgX - Me"
+  },
+  "cycles_ctype_ok": [
+    "NONE",
+    "CUDA",
+    "OPTIX"
+  ],
+  "cycles_ctype_err": {
+    "HIP": "bpy_struct: item.attr = val: enum \"HIP\" not found in ('NONE', 'CUDA', 'OPTIX')",
+    "ONEAPI": "bpy_struct: item.attr = val: enum \"ONEAPI\" not found in ('NONE', 'CUDA', 'OPTIX')",
+    "METAL": "bpy_struct: item.attr = val: enum \"METAL\" not found in ('NONE', 'CUDA', 'OPTIX')"
+  },
+  "cycles_none_devices": [
+    {
+      "name": "Snapdragon(R) X - X126100 - Qualcomm(R) Oryon(TM) CPU",
+      "type": "CPU"
+    }
+  ],
+  "cycles_denoiser_ok": [
+    "OPENIMAGEDENOISE"
+  ],
+  "cycles_denoiser_err": {
+    "OPTIX": "bpy_struct: item.attr = val: enum \"OPTIX\" not found in ('OPENIMAGEDENOISE')"
+  },
+  "default_mat_use_nodes": true,
+  "bsdf_found_without_use_nodes": true,
+  "bsdf_defaults": {
+    "Subsurface Scale": 0.004999999888241291,
+    "Transmission Weight": 0.0,
+    "Thin Film Thickness": 0.0,
+    "Coat Weight": 0.0
+  },
+  "glare_props": [
+    "type",
+    "location",
+    "location_absolute",
+    "width",
+    "height",
+    "dimensions",
+    "name",
+    "label",
+    "inputs",
+    "outputs",
+    "panel_states",
+    "internal_links",
+    "parent",
+    "warning_propagation",
+    "use_custom_color",
+    "color",
+    "color_tag",
+    "select",
+    "show_options",
+    "show_preview",
+    "hide",
+    "mute",
+    "show_texture",
+    "bl_idname",
+    "bl_label",
+    "bl_description",
+    "bl_icon",
+    "bl_static_type",
+    "bl_width_default",
+    "bl_width_min",
+    "bl_width_max",
+    "bl_height_default",
+    "bl_height_min",
+    "bl_height_max"
+  ],
+  "glare_inputs": [
+    "Image",
+    "Type",
+    "Quality",
+    "Threshold",
+    "Smoothness",
+    "Clamp",
+    "Maximum",
+    "Strength",
+    "Saturation",
+    "Tint",
+    "Size",
+    "Streaks",
+    "Streaks Angle",
+    "Iterations",
+    "Fade",
+    "Color Modulation",
+    "Diagonal",
+    "Sun Position",
+    "Jitter",
+    "Kernel Data Type",
+    "Kernel",
+    "Kernel"
+  ],
+  "rl_outputs": [
+    "Image",
+    "Alpha"
+  ],
+  "compositor_setup_ok": true,
+  "use_nodes_before_set": true,
+  "gn_set_err": "'IDPropertyGroup' object has no attribute 'value' and no __dict__ for setting new attributes",
+  "gn_socket_identifier": "Socket_1",
+  "gn_direct_id_set_err": "bpy_struct[key] = val: id properties not supported for this type",
+  "gpu_backend_current": "OPENGL"
+}

@@ -1,0 +1,70 @@
+{
+  "devices_NONE": [
+    {
+      "name": "Snapdragon(R) X - X126100 - Qualcomm(R) Oryon(TM) CPU",
+      "type": "CPU",
+      "use": false
+    }
+  ],
+  "devices_CUDA": [
+    {
+      "name": "Snapdragon(R) X - X126100 - Qualcomm(R) Oryon(TM) CPU",
+      "type": "CPU",
+      "use": false
+    }
+  ],
+  "devices_OPTIX": [
+    {
+      "name": "Snapdragon(R) X - X126100 - Qualcomm(R) Oryon(TM) CPU",
+      "type": "CPU",
+      "use": false
+    }
+  ],
+  "scene_comp_attrs": [
+    "compositing_node_group",
+    "compositor_effects",
+    "use_nodes"
+  ],
+  "scene_use_nodes_doc": "Enable the compositing node group.",
+  "comp_group_desc": "Returns and sets the node group of the active scene compositor effect. Creates a new effect if none exists",
+  "has_compositor_node_group": false,
+  "has_node_group": false,
+  "has_compositing_node_group": true,
+  "glare_type_socket_blid": "NodeSocketMenu",
+  "glare_type_default": "Streaks",
+  "glare_type_valid": [
+    "Bloom",
+    "Fog Glow",
+    "Simple Star",
+    "Ghosts",
+    "Streaks"
+  ],
+  "glare_type_errs": {
+    "BLOOM": "bpy_struct: item.attr = val: enum \"BLOOM\" not found in ('Bloom', 'Ghosts', 'Streaks', 'Fog Glow', 'Simple Star', 'Sun Beams', 'Kernel')",
+    "FOG_GLOW": "bpy_struct: item.attr = val: enum \"FOG_GLOW\" not found in ('Bloom', 'Ghosts', 'Streaks', 'Fog Glow', 'Simple Star', 'Sun Beams', 'Kernel')"
+  },
+  "gn_entry_type": "<class 'IDPropertyGroup'>",
+  "gn_entry_dir": [
+    "clear",
+    "get",
+    "items",
+    "keys",
+    "name",
+    "pop",
+    "to_dict",
+    "update",
+    "values"
+  ],
+  "gn_entry_keys": [
+    "value",
+    "type",
+    "attribute_name"
+  ],
+  "gn_entry_dict": {
+    "value": "0.0",
+    "type": "1",
+    "attribute_name": ""
+  },
+  "gn_entry_value_set_ok": 2.75,
+  "gn_getattr_test": "<bpy_struct, Socket_1(\"\") at 0x000001E5D98EDE00>"
+}

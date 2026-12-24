@@ -1,0 +1,152 @@
+[
+  {
+    "suite": "cycles",
+    "backend_arg": "default",
+    "exit_code": 0,
+    "timed_out": false,
+    "total_wall_s": 219.49,
+    "peak_working_set_mb": 2070.3,
+    "results": [
+      {
+        "tag": "cycles_32_540p_denoise",
+        "backend": "default",
+        "engine": "CYCLES",
+        "w": 960,
+        "h": 540,
+        "samples": 32,
+        "denoise": true,
+        "raytracing": false,
+        "render_seconds": 26.06,
+        "scene_tris": 104644,
+        "pixel_mean": 0.3765,
+        "pixel_std": 0.1862,
+        "png_bytes": 821991
+      },
+      {
+        "tag": "cycles_64_1080p_denoise",
+        "backend": "default",
+        "engine": "CYCLES",
+        "w": 1920,
+        "h": 1080,
+        "samples": 64,
+        "denoise": true,
+        "raytracing": false,
+        "render_seconds": 190.273,
+        "scene_tris": 104644,
+        "pixel_mean": 0.3756,
+        "pixel_std": 0.1864,
+        "png_bytes": 2908009
+      }
+    ]
+  },
+  {
+    "suite": "eevee",
+    "backend_arg": "opengl",
+    "exit_code": 0,
+    "timed_out": false,
+    "total_wall_s": 59.33,
+    "peak_working_set_mb": 3215.6,
+    "results": [
+      {
+        "tag": "eevee_32_540p_run1",
+        "backend": "opengl",
+        "engine": "BLENDER_EEVEE",
+        "w": 960,
+        "h": 540,
+        "samples": 32,
+        "denoise": false,
+        "raytracing": false,
+        "render_seconds": 25.792,
+        "scene_tris": 104644,
+        "pixel_mean": 0.2967,
+        "pixel_std": 0.1727,
+        "png_bytes": 805045
+      },
+      {
+        "tag": "eevee_32_540p_run2",
+        "backend": "opengl",
+        "engine": "BLENDER_EEVEE",
+        "w": 960,
+        "h": 540,
+        "samples": 32,
+        "denoise": false,
+        "raytracing": false,
+        "render_seconds": 11.012,
+        "scene_tris": 104644,
+        "pixel_mean": 0.2967,
+        "pixel_std": 0.1727,
+        "png_bytes": 805045
+      },
+      {
+        "tag": "eevee_rt_32_540p",
+        "backend": "opengl",
+        "engine": "BLENDER_EEVEE",
+        "w": 960,
+        "h": 540,
+        "samples": 32,
+        "denoise": false,
+        "raytracing": true,
+        "render_seconds": 18.868,
+        "scene_tris": 104644,
+        "pixel_mean": 0.3008,
+        "pixel_std": 0.172,
+        "png_bytes": 804648
+      }
+    ]
+  },
+  {
+    "suite": "eevee",
+    "backend_arg": "vulkan",
+    "exit_code": 0,
+    "timed_out": false,
+    "total_wall_s": 27.84,
+    "peak_working_set_mb": 1984.0,
+    "results": [
+      {
+        "tag": "eevee_32_540p_run1",
+        "backend": "vulkan",
+        "engine": "BLENDER_EEVEE",
+        "w": 960,
+        "h": 540,
+        "samples": 32,
+        "denoise": false,
+        "raytracing": false,
+        "render_seconds": 17.005,
+        "scene_tris": 104644,
+        "pixel_mean": 0.2862,
+        "pixel_std": 0.1976,
+        "png_bytes": 743832
+      },
+      {
+        "tag": "eevee_32_540p_run2",
+        "backend": "vulkan",
+        "engine": "BLENDER_EEVEE",
+        "w": 960,
+        "h": 540,
+        "samples": 32,
+        "denoise": false,
+        "raytracing": false,
+        "render_seconds": 2.735,
+        "scene_tris": 104644,
+        "pixel_mean": 0.6837,
+        "pixel_std": 0.1361,
+        "png_bytes": 663922
+      },
+      {
+        "tag": "eevee_rt_32_540p",
+        "backend": "vulkan",
+        "engine": "BLENDER_EEVEE",
+        "w": 960,
+        "h": 540,
+        "samples": 32,
+        "denoise": false,
+        "raytracing": true,
+        "render_seconds": 5.339,
+        "scene_tris": 104644,
+        "pixel_mean": 0.6798,
+        "pixel_std": 0.1306,
+        "png_bytes": 667690
+      }
+    ]
+  }
+]

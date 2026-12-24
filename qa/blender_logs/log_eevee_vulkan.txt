@@ -1,0 +1,109 @@
+Global Value @fullLiteral33_c100 = internal  __constant constant float 0x3FC99999A0000000, align 4
+
+Global Value @fullLiteral10_c75 = internal  __constant constant float 0x3F77E8B200000000, align 4
+
+Global Value @fullLiteral11_c76 = internal  __constant constant float 0x3FB12E2860000000, align 4
+
+Global Value @fullLiteral12_c77 = internal  __constant constant float 0x404A7DD040000000, align 4
+
+Global Value @fullLiteral20_c85 = internal  __constant constant float 0x3FB739E720000000, align 4
+
+Global Value @fullLiteral21_c86 = internal  __constant constant float 0x3FC745D180000000, align 4
+
+Global Value @fullLiteral28_c95 = internal  __constant constant float 0x3FD5555560000000, align 4
+
+Global Value @fullLiteral6_c71 = internal  __constant constant float 0x3F77E8B200000000, align 4
+
+Global Value @fullLiteral7_c72 = internal  __constant constant float 0x3FB12E2860000000, align 4
+
+Global Value @fullLiteral8_c73 = internal  __constant constant float 0x404A7DD040000000, align 4
+
+Global Value @fullLiteral14_c79 = internal  __constant constant float 0x3FC23FC7E0000000, align 4
+
+Global Value @fullLiteral15_c80 = internal  __constant constant float 0x3FD24924A0000000, align 4
+
+Global Value @fullLiteral18_c83 = internal  __constant constant float 0x3FD3333340000000, align 4
+
+Global Value @fullLiteral27_c93 = internal  __constant constant float 0x3FC99999A0000000, align 4
+
+Global Value @fullLiteral7_c71 = internal  __constant constant float 0x3F77E8B200000000, align 4
+
+Global Value @fullLiteral8_c72 = internal  __constant constant float 0x3FB12E2860000000, align 4
+
+Global Value @fullLiteral9_c73 = internal  __constant constant float 0x404A7DD040000000, align 4
+
+Global Value @fullLiteral17_c81 = internal  __constant constant float 0x3FB739E720000000, align 4
+
+Global Value @fullLiteral18_c82 = internal  __constant constant float 0x3FC745D180000000, align 4
+
+Global Value @fullLiteral15_c79 = internal  __constant constant float 0x3FD3333340000000, align 4
+
+Global Value @fullLiteral12_c76 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral20_c479 = internal  __constant constant float -1.500000e+00, align 4
+
+Global Value @fullLiteral17_c476 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral21_c480 = internal  __constant constant float 2.500000e+00, align 4
+
+Global Value @fullLiteral63_c704 = internal  __constant constant float -1.500000e+00, align 4
+
+Global Value @fullLiteral32_c662 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral64_c705 = internal  __constant constant float 2.500000e+00, align 4
+
+Global Value @fullLiteral6_c214 = internal  __constant constant float 6.250000e-02, align 4
+
+00:18.953  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_32_540p_run1_vulkan.png'
+BENCH_STEP eevee_32_540p_run1 17.005 s mean 0.2862 std 0.1976
+00:21.797  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_32_540p_run2_vulkan.png'
+BENCH_STEP eevee_32_540p_run2 2.735 s mean 0.6837 std 0.1361
+Global Value @fullLiteral15_c1429 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral18_c1240 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral18_c1496 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral1_c1476 = internal  __constant constant float -1.000000e+00, align 4
+
+Global Value @fullLiteral15_c1493 = internal  __constant constant float 0xBEBC2F8B80000000, align 4
+
+Global Value @fullLiteral0_c1475 = internal  __constant constant float 2.000000e+00, align 4
+
+Global Value @fullLiteral24_c1502 = internal  __constant constant float 0x3FA99999A0000000, align 4
+
+Global Value @fullLiteral18_c1496 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral1_c1476 = internal  __constant constant float -1.000000e+00, align 4
+
+Global Value @fullLiteral15_c1493 = internal  __constant constant float 0xBEBC2F8B80000000, align 4
+
+Global Value @fullLiteral0_c1475 = internal  __constant constant float 2.000000e+00, align 4
+
+Global Value @fullLiteral25_c1503 = internal  __constant constant float 0x3FA99999A0000000, align 4
+
+Global Value @fullLiteral17_c1494 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral1_c1476 = internal  __constant constant float -1.000000e+00, align 4
+
+Global Value @fullLiteral14_c1491 = internal  __constant constant float 0xBEBC2F8B80000000, align 4
+
+Global Value @fullLiteral0_c1475 = internal  __constant constant float 2.000000e+00, align 4
+
+Global Value @fullLiteral24_c1501 = internal  __constant constant float 0x3FA99999A0000000, align 4
+
+Global Value @fullLiteral17_c1494 = internal  __constant constant float 5.000000e-01, align 4
+
+Global Value @fullLiteral1_c1476 = internal  __constant constant float -1.000000e+00, align 4
+
+Global Value @fullLiteral14_c1491 = internal  __constant constant float 0xBEBC2F8B80000000, align 4
+
+Global Value @fullLiteral0_c1475 = internal  __constant constant float 2.000000e+00, align 4
+
+Global Value @fullLiteral24_c1501 = internal  __constant constant float 0x3FA99999A0000000, align 4
+
+00:27.250  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_rt_32_540p_vulkan.png'
+BENCH_STEP eevee_rt_32_540p 5.339 s mean 0.6798 std 0.1306
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+
+Blender quit

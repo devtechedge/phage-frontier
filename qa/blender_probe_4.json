@@ -1,0 +1,59 @@
+{
+  "ce_type": "<class 'bpy_prop_collection'>",
+  "ce_dir": [
+    "active",
+    "bl_rna",
+    "clear",
+    "clear",
+    "find",
+    "foreach_get",
+    "foreach_set",
+    "get",
+    "items",
+    "keys",
+    "new",
+    "new",
+    "remove",
+    "remove",
+    "rna_type",
+    "values"
+  ],
+  "ce_bl_rna_methods": [
+    "new",
+    "remove",
+    "clear"
+  ],
+  "ce_bl_rna_props": [
+    "rna_type",
+    "active"
+  ],
+  "new_rna": "<bpy_func SceneCompositorEffects.new()>",
+  "new('Compositor', 'BenchFX')_err": "SceneCompositorEffects.new(): takes at most 1 arguments, got 2",
+  "new('BenchFX',)_ok": "<bpy_struct, SceneCompositorEffect(\"BenchFX\") at 0x0000021E834BDFC0>",
+  "new_ret_dir": [
+    "bl_rna",
+    "enable_for_preview",
+    "enable_for_render",
+    "is_active",
+    "name",
+    "node_group",
+    "properties",
+    "rna_type",
+    "show_expanded",
+    "show_node_group_selector"
+  ],
+  "new_ret_props": [
+    "rna_type",
+    "name",
+    "enable_for_render",
+    "enable_for_preview",
+    "is_active",
+    "show_expanded",
+    "show_node_group_selector",
+    "node_group",
+    "properties"
+  ],
+  "res_node_group": "None",
+  "assigned_ng_ok": true,
+  "scene_use_nodes_after": true
+}
