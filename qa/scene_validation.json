@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "command": "validate",
+  "generatedAt": "2026-12-24T20:03:52Z",
+  "ok": true,
+  "blenderVersion": "5.3.1",
+  "blenderBinary": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
+  "blend": {
+    "path": "project/phage_frontier.blend",
+    "absolutePath": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend",
+    "bytes": 35130522,
+    "sha256": "fd6480ee659e2364965ad19841e4ef367c5c05efda2a28a3115d2e4fea7de8f6"
+  },
+  "summary": {
+    "checks": 52,
+    "passed": 52,
+    "failed": 0,
+    "warnings": 0
+  },
+  "counts": {
+    "objects": 1149,
+    "meshObjects": 1066,
+    "empties": 28,
+    "cameras": 8,
+    "lights": 17,
+    "metaballTemplates": 28,
+    "curves": 2,
+    "collections": 29,
+    "materials": 49,
+    "uniqueMeshes": 165,
+    "uniqueMeshTriangles": 1997640,
+    "instancedPolygons": 2685558,
+    "drivers": 3370,
+    "objectsWithDrivers": 937
+  },
+  "checks": [
+    {
+      "id": "blend.filepath",
+      "ok": true,
+      "detail": "loaded=C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend expected=C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend"
+    },
+    {
+      "id": "blend.sha256",
+      "ok": true,
+      "detail": "fd6480ee659e2364965ad19841e4ef367c5c05efda2a28a3115d2e4fea7de8f6"
+    },
+    {
+      "id": "blend.size",
+      "ok": true,
+      "detail": "35130522 bytes"
+    },
+    {
+      "id": "blender.version",
+      "ok": true,
+      "detail": "5.3.1 (C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe)"
+    },
+    {
+      "id": "scene.name",
+      "ok": true,
+      "detail": "Phage_Frontier"
+    },
+    {
+      "id": "scene.engine",
+      "ok": true,
+      "detail": "engine=CYCLES device=CPU"
+    },
+    {
+      "id": "scene.device_cpu",
+      "ok": true,
+      "detail": "cycles.device=CPU"
+    },
+    {
+      "id": "scene.resolution",
+      "ok": true,
+      "detail": "1280x720 @ 100%"
+    },
+    {
+      "id": "scene.color_management",
+      "ok": true,
+      "detail": "view=AgX look=AgX - Medium High Contrast exposure=0.0"
+    },
+    {
+      "id": "scene.frame_range",
+      "ok": true,
+      "detail": "1-288 @ 24 fps"
+    },
+    {
+      "id": "scene.default_camera",
+      "ok": true,
+      "detail": "Cam_airway_overview"
+    },
+    {
+      "id": "scene.compositor",
+      "ok": true,
+      "detail": "effects=['PF_RestrainedFinish']"
+    },
+    {
+      "id": "scene.world",
+      "ok": true,
+      "detail": "PF_World"
+    },
+    {
+      "id": "scene.embedded_texts",
+      "ok": true,
+      "detail": "texts=['CLINICAL_EVIDENCE.json', 'README_PHAGE_FRONTIER', 'SCENE_SPEC.json', 'SOURCES.md']"
+    },
+    {
+      "id": "scene.no_external_libraries",
+      "ok": true,
+      "detail": "libraries=0"
+    },
+    {
+      "id": "scene.no_image_textures",
+      "ok": true,
+      "detail": "file_images=[]"
+    },
+    {
+      "id": "scene.timeline_markers",
+      "ok": true,
+      "detail": "markers=[('Airway context', 1, 'Cam_airway_overview'), ('Biofilm neighbourhood', 49, 'Cam_biofilm_surface'), ('LUZ19 portrait', 97, 'Cam_phage_portrait'), ('Fibre and pili docking', 129, 'Cam_receptor_docking'), ('Envelope channel and genome', 177, 'Cam_envelope_cross_section'), ('Therapeutic pathway', 241, 'Cam_therapeutic_pathway')]"
+    },
+    {
+      "id": "collections.required",
+      "ok": true,
+      "detail": "29 required, missing=[]"
+    },
+    {
+      "id": "collections.expected_counts",
+      "ok": true,
+      "detail": "mismatches={}"
+    },
+    {
+      "id": "collections.hierarchy",
+      "ok": true,
+      "detail": "bad=[]"
+    },
+    {
+      "id": "collections.templates_hidden",
+      "ok": true,
+      "detail": "hide_render=True excluded=True"
+    },
+    {
+      "id": "collections.teaching_gated_by_drivers",
+      "ok": true,
+      "detail": "collection.hide_render=False; every Teach_* object is gated on PF_Controller.lytic_mode"
+    },
+    {
+      "id": "objects.total",
+      "ok": true,
+      "detail": "objects=1149 types={'MESH': 1066, 'EMPTY': 28, 'CAMERA': 8, 'LIGHT': 17, 'CURVE': 2, 'META': 28}"
+    },
+    {
+      "id": "objects.mesh_count",
+      "ok": true,
+      "detail": "mesh=1066"
+    },
+    {
+      "id": "objects.camera_count",
+      "ok": true,
+      "detail": "cameras=8"
+    },
+    {
+      "id": "objects.light_count",
+      "ok": true,
+      "detail": "lights=17"
+    },
+    {
+      "id": "objects.template_count",
+      "ok": true,
+      "detail": "metaballs=28"
+    },
+    {
+      "id": "cameras.8_presets",
+      "ok": true,
+      "detail": "keys=['airway_overview', 'biofilm_surface', 'phage_portrait', 'receptor_docking', 'envelope_cross_section', 'exploded_molecular', 'therapeutic_pathway', 'teaching_lifecycle']; errors=[]"
+    },
+    {
+      "id": "cameras.scale_bars",
+      "ok": true,
+      "detail": "scale bar objects=28"
+    },
+    {
+      "id": "zones.roots",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "id": "controller.properties",
+      "ok": true,
+      "detail": "defaults={'dock_u': 0.0, 'lytic_u': 0.0, 'compatible': 1, 'resistance': 0, 'biofilm_density': 0.35, 'explode_luz19': 0.0, 'cutaway_luz19': 1, 'envelope_cutaway': 1, 'show_labels': 1, 'comparison_mode': 0, 'lytic_mode': 0, 'quality_tier': 1}; errors=[]"
+    },
+    {
+      "id": "drivers.dag_stages",
+      "ok": true,
+      "detail": "stages=['PF_S1', 'PF_S2', 'PF_S3', 'PF_S4', 'PF_S5', 'PF_Derived']; errors=[]"
+    },
+    {
+      "id": "drivers.simple_expressions_only",
+      "ok": true,
+      "detail": "non_simple=[] total_drivers=3370"
+    },
+    {
+      "id": "drivers.no_object_self_dependencies",
+      "ok": true,
+      "detail": "self_deps=[]"
+    },
+    {
+      "id": "drivers.count",
+      "ok": true,
+      "detail": "total_drivers=3370 objects_with_drivers=937"
+    },
+    {
+      "id": "drivers.functional_propagation",
+      "ok": true,
+      "detail": "hover=-64.50,-8.85,24.25 -> docked=-69.85,-4.78,5.28; u=0.7 g_dock=0.969 s_bind=1.000 s_channel=0.884 s_genome=0.000; u=0.9 s_genome=0.670; non-compatible g_dock=0.000; lytic u=0.95 ads=1.000 lysis=0.768; errors=[]"
+    },
+    {
+      "id": "materials.required",
+      "ok": true,
+      "detail": "required=47 present=49 missing=[]"
+    },
+    {
+      "id": "materials.all_renderable_objects_have_materials",
+      "ok": true,
+      "detail": "no_material=[] none_slots=[]"
+    },
+    {
+      "id": "materials.procedural_only",
+      "ok": true,
+      "detail": "materials=49 procedural (no image textures), uniform vertex-tint base via Col"
+    },
+    {
+      "id": "transforms.finite",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "id": "geometry.finite_vertices",
+      "ok": true,
+      "detail": "unique_meshes=165 errors=[]"
+    },
+    {
+      "id": "geometry.populated",
+      "ok": true,
+      "detail": "unique_meshes=165 unique_tris=1997640 instanced_polys=2685558"
+    },
+    {
+      "id": "objects.key_objects",
+      "ok": true,
+      "detail": "checked=69 missing=[]"
+    },
+    {
+      "id": "objects.luz19_root_parent",
+      "ok": true,
+      "detail": "parent=ZoneRoot_molecular"
+    },
+    {
+      "id": "objects.fibres_six_shapekeyed",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "id": "scientific.guardrail_texts",
+      "ok": true,
+      "detail": "errors=[]"
+    },
+    {
+      "id": "scientific.luz19_invariants",
+      "ok": true,
+      "detail": "hasContractileSheath=False fibres=6 genomeBp=43548"
+    },
+    {
+      "id": "scientific.no_contractile_sheath_geometry",
+      "ok": true,
+      "detail": "bad_names=[] (EPS sheath is biofilm matrix, allowed)"
+    },
+    {
+      "id": "scientific.viewport_labels_hidden_from_render",
+      "ok": true,
+      "detail": "labels=11 all hide_render=True"
+    },
+    {
+      "id": "objects.teaching_cell_in_molecular_zone",
+      "ok": true,
+      "detail": "errors=[] (world = ZoneRoot_molecular (2000,0,0) + local (165,95,-32.5))"
+    },
+    {
+      "id": "lighting.17_lights_positive",
+      "ok": true,
+      "detail": "lights=17 errors=[]"
+    },
+    {
+      "id": "lighting.haze_excluded_from_glb",
+      "ok": true,
+      "detail": "Airway_Lumen_Atmospheric_Haze present in .blend for render; export excludes it (volume material is not glTF-representable)"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,19 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- export
+STARTED: 2026-12-24T19:17:53Z
+00:01.968  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+BlenderMCP addon registered
+[export] teaching cell posed at {'lytic_mode': 1, 'lytic_u': 0.95}
+Traceback (most recent call last):
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 2071, in main
+    return main_blender(our)
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 2056, in main_blender
+    rc = cmd_export(args)
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 1713, in cmd_export
+    new_o = bpy.data.objects.get(o.name)  # type: ignore[name-defined]
+                                 ^^^^^^
+ReferenceError: StructRNA of type Object has been removed
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 1
+ELAPSED_SECONDS: 4.051
+FINISHED: 2026-12-24T19:17:57Z

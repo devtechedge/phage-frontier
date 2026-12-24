@@ -1,0 +1,18 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --views airway_overview,phage_portrait --profile hero
+STARTED: 2026-12-24T20:13:15Z
+00:03.422  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- airway_overview [hero] 1920x1080 64 spp state={} zone=airway -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\airway_overview.png
+00:05.688  cycles           | WARNING CUEW initialization failed: Error opening the library
+24:15.156  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\airway_overview.tmp_render.png'
+[render] airway_overview: ok=True seconds=1449.522 peakMb=1948.3 mean=0.3792 std=0.231 bytes=1883696 exposure=0.0
+[render] --- phage_portrait [hero] 1920x1080 64 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\phage_portrait.png
+30:43.313  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\phage_portrait.tmp_render.png'
+[render] phage_portrait: ok=True seconds=387.095 peakMb=2054.9 mean=0.4544 std=0.302 bytes=1869304 exposure=0.0
+[render] DONE views=2 failed=0 manifest=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 1840.186}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 1844.863
+FINISHED: 2026-12-24T20:44:02Z

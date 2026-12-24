@@ -1,0 +1,10 @@
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --views biofilm_surface,receptor_docking,envelope_cross_section,exploded_molecular,therapeutic_pathway,teaching_lifecycle --profile standard
+00:02.312  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- biofilm_surface [standard] 1280x720 36 spp state={} zone=biofilm -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\biofilm_surface.png
+00:03.687  cycles           | WARNING CUEW initialization failed: Error opening the library
+03:14.984  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\biofilm_surface.tmp_render.png'
+[render] biofilm_surface: ok=True seconds=191.325 peakMb=1298.7 mean=0.2754 std=0.153 bytes=1015586 exposure=0.0
+[render] --- receptor_docking [standard] 1280x720 36 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\receptor_docking.png
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+[blender_task] exit=3221225786 elapsed=229.7s log=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\blender_logs\task_render_20261225_021402.log

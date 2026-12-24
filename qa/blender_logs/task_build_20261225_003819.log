@@ -1,0 +1,17 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py" --
+STARTED: 2026-12-24T19:08:19Z
+00:01.719  cycles           | WARNING CUEW initialization failed: Error opening the library
+[build] controller + materials done (0.1s)
+[build] airway done (0.5s)
+[build] biofilm done (0.8s)
+[build] molecular bacterium done (1.6s)
+[build] LUZ19 done (3.4s, est virion tris 1215968)
+[build] pathway done (7.1s)
+Info: Saved as "phage_frontier.tmp.blend"
+[build] SUCCESS {"blend_path": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend", "size_mb": 30.933, "build_seconds": 11.22, "peak_rss_mb": 477.7, "objects_total": 1148, "mesh_objects": 1066, "materials": 50, "cameras": ["Cam_airway_overview", "Cam_biofilm_surface", "Cam_phage_portrait", "Cam_receptor_docking", "Cam_envelope_cross_section", "Cam_exploded_molecular", "Cam_therapeutic_pathway", "Cam_teaching_lifecycle"], "luz19_total_estimated_tris": 1215968, "luz19_unique_prototypes": 28, "base_mesh_faces_sum": 2554526}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+
+Blender quit
+EXIT_CODE: 0
+ELAPSED_SECONDS: 13.201
+FINISHED: 2026-12-24T19:08:33Z

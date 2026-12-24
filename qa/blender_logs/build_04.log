@@ -1,0 +1,18 @@
+00:01.593  cycles           | WARNING CUEW initialization failed: Error opening the library
+[build] controller + materials done (0.1s)
+[build] airway done (0.5s)
+[build] biofilm done (0.8s)
+Traceback (most recent call last):
+[build] molecular bacterium done (1.6s)
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 325, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 253, in main
+    luz_info = build_luz19(mats, cols)
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\model_luz19.py", line 143, in build_luz19
+    assert pi not in proto_group, f"prototype {pi} reused across groups"
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: prototype 0 reused across groups
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+
+Blender quit

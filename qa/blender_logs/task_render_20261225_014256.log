@@ -1,0 +1,30 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --help
+STARTED: 2026-12-24T20:12:56Z
+00:03.219  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon registered
+usage: blender_task.py render [-h] [--blend BLEND] [--views VIEWS]
+                              [--profile {draft,standard,hero}]
+                              [--out-dir OUT_DIR] [--manifest MANIFEST]
+                              [--tag TAG] [--width WIDTH] [--height HEIGHT]
+                              [--samples SAMPLES] [--no-zone-isolation]
+                              [--no-log]
+
+options:
+  -h, --help            show this help message and exit
+  --blend BLEND
+  --views VIEWS         all or comma-separated camera keys
+  --profile {draft,standard,hero}
+  --out-dir OUT_DIR
+  --manifest MANIFEST
+  --tag TAG
+  --width WIDTH
+  --height HEIGHT
+  --samples SAMPLES
+  --no-zone-isolation   render with every zone visible (slower; cross-zone
+                        lights included)
+  --no-log
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 4.250
+FINISHED: 2026-12-24T20:13:00Z

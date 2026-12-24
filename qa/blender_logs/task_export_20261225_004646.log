@@ -1,0 +1,143 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- export --zones airway,pathway
+STARTED: 2026-12-24T19:16:46Z
+00:02.141  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+BlenderMCP addon registered
+[export] flattened 47 materials
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+00:46:51 | INFO: Starting glTF 2.0 export
+00:46:51 | INFO: Extracting primitive: Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Mesh.001
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Airway_Biofilm_TrueScale_Rods_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Airway_Epithelium_Inner_Mesh
+00:46:52 | INFO: Primitives created: 2
+00:46:52 | INFO: Extracting primitive: Goblet_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Mucus_Blanket_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Neutrophil_0_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Neutrophil_1_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Airway_SmoothMuscle_Band_Mesh
+00:46:52 | INFO: Primitives created: 2
+00:46:52 | INFO: Extracting primitive: Airway_Submucosa_Layer_Mesh
+00:46:52 | INFO: Primitives created: 2
+00:46:52 | INFO: Extracting primitive: Cilia_Band_0_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cilia_Band_1_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cilia_Band_2_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cilia_Band_3_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cilia_Band_4_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cilia_Band_5_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cilia_Band_6_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cilia_Band_7_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Nebulised_Aerosol_Microdroplets_Mesh_ExportBaked
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: ScaleBarMesh_airway_overview
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: ScaleBar_Label_airway_overview_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: tick
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: tick.001
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Finished glTF 2.0 export in 0.5910475254058838 s
+
+[export] airway: ok=True 6368104 bytes nodes=24 meshes=23 tris=360936 mats=13 ext=['KHR_materials_clearcoat'] hidden=0 morph=0 t=1.9s problems=[]
+00:46:52 | INFO: Starting glTF 2.0 export
+00:46:52 | INFO: Extracting primitive: AgarDisc_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: ModelEvidenceCard_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Model_vs_Evidence_Text_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Pathway_Plinth_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Pathway_Disclaimer_Text_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Pathway_BackBoard_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Pathway_Header_Text_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: BadgeMesh_0
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: BadgeMesh_1
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: BadgeMesh_2
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: BadgeMesh_3
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: BadgeMesh_4
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: StepTile_0_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: StepTile_1_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: StepTile_2_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: StepTile_3_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: StepTile_4_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Pathway_Sub_Header_Text_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Step_Label_Text_0_Mesh
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Step_Label_Text_1_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Step_Label_Text_2_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Step_Label_Text_3_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Step_Label_Text_4_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Step_Num_Text_0_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Step_Num_Text_1_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Step_Num_Text_2_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Step_Num_Text_3_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Step_Num_Text_4_Mesh
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Susceptibility_Caption_Mesh.001
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: SpotMesh_0
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: SpotMesh_1
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: SpotMesh_2
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: SpotMesh_3
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: SpotMesh_4
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Finished glTF 2.0 export in 0.44085073471069336 s
+
+[export] pathway: ok=True 8497696 bytes nodes=35 meshes=34 tris=348768 mats=8 ext=['KHR_materials_clearcoat'] hidden=0 morph=0 t=0.5s problems=[]
+Traceback (most recent call last):
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 2062, in main
+    return main_blender(our)
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 2047, in main_blender
+    rc = cmd_export(args)
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 1865, in cmd_export
+    from render_utils import process_peak_mb  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'render_utils'
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 1
+ELAPSED_SECONDS: 6.781
+FINISHED: 2026-12-24T19:16:53Z

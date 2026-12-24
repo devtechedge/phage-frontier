@@ -1,0 +1,20 @@
+00:02.047  cycles           | WARNING CUEW initialization failed: Error opening the library
+[build] controller + materials done (0.1s)
+[build] airway done (0.7s)
+[build] biofilm done (1.1s)
+[build] molecular bacterium done (2.0s)
+[build] LUZ19 done (4.0s, est virion tris 1215968)
+[build] pathway done (8.0s)
+Traceback (most recent call last):
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 325, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 257, in main
+    companions = _build_companion_virions(mats, cols)
+  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 127, in _build_companion_virions
+    ff_all.extend([[b + idx for idx in f] for f in f1])
+                    ^
+NameError: name 'b' is not defined
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+
+Blender quit
