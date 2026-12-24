@@ -15,5 +15,8 @@ test-results/
 blender/textures/baked/
 animation/frames_*/
 animation/capture_tmp/
+qa/last_known_good/
 *.log.tmp
 .DS_Store
+
+.vercel
