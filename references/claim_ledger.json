@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-24",
+  "provenanceClasses": [
+    "observed_structure",
+    "established_biology",
+    "clinical_observation",
+    "consensus_guidance",
+    "biophysical_model",
+    "conceptual_visualisation",
+    "artistic_visualisation"
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "category": "established_biology",
+      "statement": "Bacteriophages infect bacteria and use bacterial cells for replication; human airway epithelial cells, cilia, mucus and immune cells are surrounding tissue/environment, never phage hosts in this model.",
+      "source": "phage_review_pseudomonas",
+      "visual_rule": "No phage fibre binding, nozzle penetration, genome delivery or lysis is ever applied to human tissue or immune cell meshes."
+    },
+    {
+      "id": "C02",
+      "category": "observed_structure",
+      "statement": "LUZ19 belongs to family Autoscriptoviridae, subfamily Krylovirinae, genus Phikmvvirus (class Caudoviricetes, order Autographivirales). Myoviridae/Podoviridae/Siphoviridae family labels were abolished by ICTV in 2023.",
+      "source": "ncbi_taxonomy_luz19 and phage_review_pseudomonas",
+      "visual_rule": "Formal taxon label Autoscriptoviridae shown; 'podophage' or 'phiKMV-like' only used descriptively."
+    },
+    {
+      "id": "C03",
+      "category": "observed_structure",
+      "statement": "LUZ19 has an icosahedral capsid with 420 gp32 major capsid subunits plus 240 (81 aa, gp48) and 120 (104 aa, gp47) accessory surface protein copies = 780 subunits total.",
+      "source": "luz19_cryoem (9S9B 780-meric assembly and UniProt lengths)",
+      "visual_rule": "Capsid built procedurally from cryo-EM CA-derived protein envelopes at exact symmetry positions; counts 420/240/120."
+    },
+    {
+      "id": "C04",
+      "category": "observed_structure",
+      "statement": "Measured capsid outer diameter from cryo-EM heavy atom positions is about 63.6 nm (98th percentile diameter) to 66.8 nm (maximum atom extent), median gp32 radius 28.42 nm.",
+      "source": "luz19_cryoem (computed from 9S9B coordinates)",
+      "visual_rule": "True 1:1 phage-to-bacterium ratio in Zone C; bacterium width 0.65 µm = 650 nm (~10x virion head diameter)."
+    },
+    {
+      "id": "C05",
+      "category": "observed_structure",
+      "statement": "LUZ19 has a short non-contractile tail and NO T4-style contractile sheath. Tail complex comprises a dodecamer of adaptor gp33, hexameric gp34 nozzle barrel, gp38 18-subunit crown collar and hexameric gp29 channel, plus six flexible fibres.",
+      "source": "luz19_paper_abstract, luz19_cryoem (9S5J, 9SYS, 9S0Y), phage_review_pseudomonas",
+      "visual_rule": "Explicitly zero contractile tail sheath rings; short tail length 22.5 nm measured from adaptor start to nozzle tip."
+    },
+    {
+      "id": "C06",
+      "category": "observed_structure",
+      "statement": "LUZ19 portal is a dodecamer of gp30 (510 aa) and sits at a five-fold capsid vertex; gp33 adaptor forms a dodecamer ring attached below the portal.",
+      "source": "luz19_cryoem (9SYS, 9S5J) and UniProt A9J7B4 comment",
+      "visual_rule": "12 portal and 12 adaptor instances placed at exact measured ring positions and orientations."
+    },
+    {
+      "id": "C07",
+      "category": "observed_structure",
+      "statement": "Pre-formed internal cylindrical core inside the head lumen consists of octamers of middle core gp36 and core scaffold gp35 plus a tetramer of cap gp37. Measured Z spans (from capsid center along tail axis +Z): cap gp37 5.30-12.77 nm, gp36 10.86-21.85 nm, gp35 15.09-21.95 nm; portal ring 20.53-31.23 nm.",
+      "source": "luz19_paper_abstract and luz19_cryoem (28SD, 9SFN, 9SFD, 9SYS)",
+      "visual_rule": "Core proteins built inside capsid throat at measured positions; during delivery they move axially to form the envelope channel."
+    },
+    {
+      "id": "C08",
+      "category": "observed_structure",
+      "statement": "Initial attachment of LUZ19 uses distal fibre proteins to bind type IV pili; virion then attaches to outer bacterial membrane near type IV pili polymerisation sites at cell poles.",
+      "source": "luz19_paper_abstract",
+      "visual_rule": "Docking Phase 1 binds fibres to pili filaments, Phase 2 moves virion to surface near polar pilus secretin/pore sites."
+    },
+    {
+      "id": "C09",
+      "category": "observed_structure",
+      "statement": "The LUZ19 tail remains attached to the bacterial cell surface while ejected core proteins form a channel across the bacterial cell wall to deliver the genome.",
+      "source": "luz19_paper_abstract",
+      "visual_rule": "Docked virion stays fixed at polar docking site during Phase 3-4 while core subunit instances extend to form envelope-spanning channel and dsDNA traverses it."
+    },
+    {
+      "id": "C10",
+      "category": "conceptual_visualisation",
+      "statement": "Exact atomic geometry and segmentation of the six flexible LUZ19 fibres are not in the 7 deposited PDB sets used; LUZ19 encodes three tail fibre ORFs (gp39 152 aa, gp40 301 aa, gp41 201 aa).",
+      "source": "luz19_paper_abstract (six fibres, distal fibre binding) and UniProt proteome (gp39/gp40/gp41)",
+      "visual_rule": "Six curved tapered flexible fibres anchored at the gp38 crown collar with three visually distinct domain segments and globular distal tips, labelled conceptual geometry in inspection text. Fibre bundle thickness modelled ~4-5 nm."
+    },
+    {
+      "id": "C11",
+      "category": "artistic_visualisation",
+      "statement": "LUZ19 genome length is exactly 43,548 bp dsDNA (NC_010326.1). Its internal packed 3D trajectory is not resolved atomistically in our sources.",
+      "source": "genbank_luz19 (43,548 bp) and luz19_paper_abstract",
+      "visual_rule": "Irregular packed polymer coil in capsid lumen outside measured core cylinder (Z below +4.5 nm, radius under 23 nm), labelled artistic biophysical visual, not a resolved spring."
+    },
+    {
+      "id": "C12",
+      "category": "conceptual_visualisation",
+      "statement": "Intracellular lytic cycle stages (genome entry, intracellular replication/synthesis, virion assembly, lysis/release) are general biology teaching stages and were not time-resolved for LUZ19 in the structural paper.",
+      "source": "luz19_paper_abstract (attachment scope) and phage_review_pseudomonas (general lytic replication)",
+      "visual_rule": "Shown separately on a dedicated teaching cell with explicit disclaimer and no invented timing minutes or burst-size numbers for LUZ19."
+    },
+    {
+      "id": "C13",
+      "category": "established_biology",
+      "statement": "P. aeruginosa is a Gram-negative rod ~0.5-0.8 µm wide and 1.5-3.0 µm long with layered envelope (outer membrane with LPS, periplasm with peptidoglycan, inner membrane). Biofilm EPS includes Pel, Psl and alginate plus proteins and eDNA, forming heterogeneous matrix with channels.",
+      "source": "gram_neg_envelope and cf_biofilm_review",
+      "visual_rule": "Hero bacterium 0.65 µm x 2.2 µm; separate outer membrane, periplasm, peptidoglycan mesh and inner membrane layers; biofilm matrix has geometric voids/channels and translucent gel material."
+    },
+    {
+      "id": "C14",
+      "category": "conceptual_visualisation",
+      "statement": "Host range is isolate-specific. Compatibility toggle, biofilm matrix density slider and resistance receptor-change view use a deterministic mass-action-inspired adsorption model to gate productive contact.",
+      "source": "luz19_paper_abstract (specific receptor), cf_biofilm_review (host range, matrix access, resistance trade-offs), bacteriophage_kinetics_biophys (mass-action adsorption)",
+      "visual_rule": "Non-compatible isolate yields near-zero productive adsorption so virion fails to dock and never delivers genome. Biofilm density reduces modelled accessibility; all sliders labelled conceptual, not predictive."
+    },
+    {
+      "id": "C15",
+      "category": "established_biology",
+      "statement": "Receptor changes (such as type IV pilus loss) can reduce phage adsorption and may carry fitness costs (motility/colonisation), but antibiotic resensitisation is not universal and phage resistance does not always make bacteria weaker.",
+      "source": "cf_biofilm_review",
+      "visual_rule": "Resistance view explicitly states trade-offs are strain- and environment-dependent and never claims universal weakening or antibiotic resensitisation."
+    },
+    {
+      "id": "C16",
+      "category": "clinical_observation",
+      "statement": "BX004-A trial (Weiner et al., 1 Jul 2025, NCT05010577) enrolled 9 adults with CF (7 BX004-A, 2 placebo) in Part 1 of a randomised double-blind placebo-controlled phase 1b/2a study. Cocktail contained BMX-P1, BMX-P2 and BMX-P3 (not LUZ19). Primary safety/tolerability endpoints met; exploratory PK and sputum signals limited by sample size.",
+      "source": "bx004a (PMC12216271 full text verified)",
+      "visual_rule": "Shown only in separate clinical evidence card with design, n, phage names and limitations. No PFU doses or nebuliser settings displayed."
+    },
+    {
+      "id": "C17",
+      "category": "clinical_observation",
+      "statement": "Chan et al. personalized nebulised phage study (Nat Med, 29 Apr 2025) treated 9 adults with CF (8 women, 1 man, median age 32, range 22-46) compassionately for MDR/PDR infection without a control group. 6 received 2-3 phage cocktails and 3 single phage (not LUZ19). Reported median sputum bacterial load difference 10^4 CFU/mL (P=0.006) and median ppFEV1 change +6 percentage points (P=0.004).",
+      "source": "chan2025 (PMC12092284 full text verified)",
+      "visual_rule": "Shown in separate clinical evidence card labelled uncontrolled compassionate-use series with explicit author limitations and regulatory context (FDA emergency/single-patient IND, IRB). CFU/mL is labelled as clinical outcome measurement, not dose."
+    },
+    {
+      "id": "C18",
+      "category": "consensus_guidance",
+      "statement": "Personalized phage therapy requires specialist identification of isolate, susceptibility matching, quality-assured selection/preparation, clinical/regulatory review, administration and ongoing monitoring. Würstle et al. consensus guideline (Nat Med online 21 Sep 2026) provides over 60 recommendations with 20 societies/authorities and 18 international experts.",
+      "source": "guideline2026 and pkpd2024",
+      "visual_rule": "Five-step therapeutic pathway panel and pathway zone label specialist-led process, variable regulatory access, and include non-medical-advice disclaimer. Never a self-service treatment recommender."
+    }
+  ]
+}
