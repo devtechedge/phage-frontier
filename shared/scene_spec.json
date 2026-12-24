@@ -9,7 +9,11 @@
       "label": "Airway environment",
       "scaleUnitLabel": "0.1 mm per unit",
       "nmPerUnit": 100000,
-      "worldOriginBl": [0, 0, 0],
+      "worldOriginBl": [
+        0,
+        0,
+        0
+      ],
       "scaleStopNm": 1000000,
       "scaleBarPhysicalNm": 500000,
       "scaleBarLabel": "0.5 mm"
@@ -19,17 +23,25 @@
       "label": "Biofilm neighbourhood",
       "scaleUnitLabel": "100 nm per unit",
       "nmPerUnit": 100,
-      "worldOriginBl": [600, 0, 0],
+      "worldOriginBl": [
+        600,
+        0,
+        0
+      ],
       "scaleStopNm": 10000,
-      "scaleBarPhysicalNm": 5000,
-      "scaleBarLabel": "5 µm"
+      "scaleBarPhysicalNm": 2000,
+      "scaleBarLabel": "2 µm"
     },
     "molecular": {
       "id": "molecular",
       "label": "Molecular encounter",
       "scaleUnitLabel": "10 nm per unit",
       "nmPerUnit": 10,
-      "worldOriginBl": [2000, 0, 0],
+      "worldOriginBl": [
+        2000,
+        0,
+        0
+      ],
       "scaleStopNm": 65,
       "scaleBarPhysicalNm": 20,
       "scaleBarLabel": "20 nm"
@@ -39,7 +51,11 @@
       "label": "Therapeutic pathway",
       "scaleUnitLabel": "Conceptual schematic",
       "nmPerUnit": null,
-      "worldOriginBl": [3400, 0, 0],
+      "worldOriginBl": [
+        3400,
+        0,
+        0
+      ],
       "scaleStopNm": null,
       "scaleBarPhysicalNm": null,
       "scaleBarLabel": "Conceptual - not to physical scale"
@@ -49,8 +65,14 @@
     "species": "Pseudomonas aeruginosa",
     "widthNm": 650,
     "lengthNm": 2200,
-    "widthRangeNm": [500, 800],
-    "lengthRangeNm": [1500, 3000],
+    "widthRangeNm": [
+      500,
+      800
+    ],
+    "lengthRangeNm": [
+      1500,
+      3000
+    ],
     "outerMembraneThicknessNm": 7,
     "periplasmThicknessNm": 14,
     "peptidoglycanThicknessNm": 4,
@@ -76,9 +98,17 @@
       "shortcut": "1",
       "label": "Airway Overview",
       "zone": "airway",
-      "lensMm": 42,
-      "pos_bl": [11.5, -28.0, 13.5],
-      "target_bl": [-1.2, -1.0, -0.5],
+      "lensMm": 36,
+      "pos_bl": [
+        13.5,
+        -27.0,
+        13.0
+      ],
+      "target_bl": [
+        -1.0,
+        0.5,
+        -2.5
+      ],
       "apertureFstop": 5.6,
       "description": "Cutaway bronchial lumen with ciliated epithelium, mucus layer, localised P. aeruginosa biofilm plaque and nebulised micro-droplet delivery concept."
     },
@@ -87,10 +117,18 @@
       "shortcut": "2",
       "label": "Biofilm Surface",
       "zone": "biofilm",
-      "lensMm": 50,
-      "pos_bl": [38, -78, 52],
-      "target_bl": [0, 0, 6],
-      "apertureFstop": 4.0,
+      "lensMm": 46,
+      "pos_bl": [
+        34,
+        -66,
+        38
+      ],
+      "target_bl": [
+        0,
+        2,
+        9
+      ],
+      "apertureFstop": 4.5,
       "description": "Rod-shaped P. aeruginosa cells, pili, flagella and heterogeneous extracellular polymeric matrix with channels."
     },
     {
@@ -98,10 +136,18 @@
       "shortcut": "3",
       "label": "Phage Portrait",
       "zone": "molecular",
-      "lensMm": 58,
-      "pos_bl": [-26, -64, 46],
-      "target_bl": [-8, 0, 15],
-      "apertureFstop": 4.0,
+      "lensMm": 56,
+      "pos_bl": [
+        -54,
+        -38,
+        20
+      ],
+      "target_bl": [
+        -69,
+        -3.5,
+        4.8
+      ],
+      "apertureFstop": 5.6,
       "description": "LUZ19 virion portrait beside the Gram-negative bacterial surface at true 1:1 scale relative to the bacterium."
     },
     {
@@ -109,10 +155,18 @@
       "shortcut": "4",
       "label": "Receptor Docking",
       "zone": "molecular",
-      "lensMm": 62,
-      "pos_bl": [-54, -58, 28],
-      "target_bl": [-20, -4, 12],
-      "apertureFstop": 4.5,
+      "lensMm": 48,
+      "pos_bl": [
+        -40,
+        -76,
+        40
+      ],
+      "target_bl": [
+        -67,
+        -5,
+        10
+      ],
+      "apertureFstop": 5.6,
       "description": "Six flexible fibres engaging type IV pili and attachment near polar pilus-polymerisation sites."
     },
     {
@@ -120,10 +174,18 @@
       "shortcut": "5",
       "label": "Envelope Cross-section",
       "zone": "molecular",
-      "lensMm": 68,
-      "pos_bl": [-8, -74, 8],
-      "target_bl": [-18, 0, 10],
-      "apertureFstop": 6.3,
+      "lensMm": 52,
+      "pos_bl": [
+        -44,
+        -34,
+        10
+      ],
+      "target_bl": [
+        -68,
+        -3,
+        0.5
+      ],
+      "apertureFstop": 8.0,
       "description": "Layered Gram-negative envelope (outer membrane, periplasm, peptidoglycan, inner membrane) and ejected core channel delivering genome."
     },
     {
@@ -131,10 +193,18 @@
       "shortcut": "6",
       "label": "LUZ19 Exploded and Cutaway",
       "zone": "molecular",
-      "lensMm": 50,
-      "pos_bl": [26, -96, 42],
-      "target_bl": [-6, 0, 30],
-      "apertureFstop": 5.6,
+      "lensMm": 48,
+      "pos_bl": [
+        -32,
+        -66,
+        40
+      ],
+      "target_bl": [
+        -66,
+        -4,
+        26
+      ],
+      "apertureFstop": 8.0,
       "description": "Exploded and section view of the LUZ19 capsid, portal, adaptor, internal ejection core, nozzle and genome."
     },
     {
@@ -142,9 +212,17 @@
       "shortcut": "7",
       "label": "Therapeutic Pathway",
       "zone": "pathway",
-      "lensMm": 45,
-      "pos_bl": [0, -78, 34],
-      "target_bl": [0, 0, 3],
+      "lensMm": 42,
+      "pos_bl": [
+        0,
+        -88,
+        38
+      ],
+      "target_bl": [
+        0,
+        2,
+        3
+      ],
       "apertureFstop": 8.0,
       "description": "Specialist-led phage therapy pathway and conceptual isolate-phage susceptibility field. Schematic, not a protocol."
     }
@@ -264,9 +342,89 @@
     }
   ],
   "scaleStops": [
-    { "id": "airway", "label": "Airway", "unitLabel": "mm", "physicalSpanNm": 2000000, "zone": "airway", "cameraKey": "airway_overview" },
-    { "id": "biofilm", "label": "Biofilm", "unitLabel": "10 µm", "physicalSpanNm": 10000, "zone": "biofilm", "cameraKey": "biofilm_surface" },
-    { "id": "bacterium", "label": "Bacterium", "unitLabel": "1 µm", "physicalSpanNm": 2000, "zone": "molecular", "cameraKey": "envelope_cross_section" },
-    { "id": "virion", "label": "Virion", "unitLabel": "100 nm", "physicalSpanNm": 100, "zone": "molecular", "cameraKey": "phage_portrait" }
-  ]
+    {
+      "id": "airway",
+      "label": "Airway",
+      "unitLabel": "mm",
+      "physicalSpanNm": 2000000,
+      "zone": "airway",
+      "cameraKey": "airway_overview"
+    },
+    {
+      "id": "biofilm",
+      "label": "Biofilm",
+      "unitLabel": "10 µm",
+      "physicalSpanNm": 10000,
+      "zone": "biofilm",
+      "cameraKey": "biofilm_surface"
+    },
+    {
+      "id": "bacterium",
+      "label": "Bacterium",
+      "unitLabel": "1 µm",
+      "physicalSpanNm": 2000,
+      "zone": "molecular",
+      "cameraKey": "envelope_cross_section"
+    },
+    {
+      "id": "virion",
+      "label": "Virion",
+      "unitLabel": "100 nm",
+      "physicalSpanNm": 100,
+      "zone": "molecular",
+      "cameraKey": "phage_portrait"
+    }
+  ],
+  "anchors": {
+    "airway": {
+      "biofilmPlaque": [
+        -2.6,
+        -1.6,
+        -8.6
+      ],
+      "mucusSurface": [
+        -1.0,
+        -1.0,
+        -8.4
+      ],
+      "aerosolStreamCenter": [
+        3.0,
+        1.5,
+        5.5
+      ]
+    },
+    "molecular": {
+      "bacteriumCenterlineZ": -32.5,
+      "bacteriumRadius": 32.5,
+      "bacteriumHalfLength": 110.0,
+      "dockingSurfaceContact": [
+        -70.0,
+        -4.0,
+        -0.248
+      ],
+      "polarPilusPores": [
+        [
+          -80.0,
+          -7.5
+        ],
+        [
+          -61.0,
+          -10.0
+        ],
+        [
+          -86.0,
+          5.0
+        ],
+        [
+          -53.0,
+          -3.5
+        ]
+      ],
+      "teachingBacteriumCenter": [
+        135.0,
+        85.0,
+        -34.0
+      ]
+    }
+  }
 }
