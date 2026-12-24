@@ -1,0 +1,104 @@
+{
+  "auditedAt": "2026-12-24T23:36:37Z",
+  "github": {
+    "repo": "devtechedge/phage-frontier",
+    "visibility": "public",
+    "homepage": "https://phage-frontier.vercel.app",
+    "description": "THE PHAGE FRONTIER: an interactive 3D exhibit on bacteriophage therapy against Pseudomonas aeruginosa. Travel from a human airway to a cryo-EM-derived LUZ19 model, inspect 14 structures, run deterministic docking and explore the specialist-led clinical pathway. Blender 5.3.1, Three.js, TypeScript. Educational model, not medical advice.",
+    "descriptionLength": 337,
+    "topics": 12,
+    "license": "MIT",
+    "release": "v1.0.0",
+    "openPrs": 0
+  },
+  "vercel": {
+    "team": "devtechedge1",
+    "project": "phage-frontier",
+    "projectId": "prj_Ofxe5jRRjumKOr2rA7HbHjIImlQN",
+    "productionAlias": "https://phage-frontier.vercel.app",
+    "framework": "vite",
+    "nodeVersion": "22.x",
+    "installCommand": "bun install --frozen-lockfile",
+    "buildCommand": "bun run --bun build",
+    "outputDirectory": "dist",
+    "ssoProtection": null,
+    "gitProviderOptions": {
+      "createDeployments": "enabled",
+      "disableRepositoryDispatchEvents": false
+    },
+    "gitLink": {
+      "type": "github",
+      "org": "devtechedge",
+      "repo": "phage-frontier",
+      "productionBranch": "main"
+    }
+  },
+  "liveChecks": {
+    "root": {
+      "status": 200,
+      "cacheControl": "public, must-revalidate, max-age=0"
+    },
+    "hashedJs": {
+      "path": "/static/index-CQ7glyJ7.js",
+      "status": 200,
+      "bytes": 168217,
+      "cacheControl": "public, max-age=31536000, immutable"
+    },
+    "airwayGlb": {
+      "path": "/assets/airway.glb",
+      "status": 200,
+      "bytes": 7311508,
+      "cacheControl": "public, max-age=3600, stale-while-revalidate=86400"
+    },
+    "manifest": {
+      "path": "/assets/manifest.json",
+      "status": 200,
+      "bytes": 44827,
+      "cacheControl": "public, max-age=3600, stale-while-revalidate=86400"
+    },
+    "themeBoot": {
+      "path": "/theme-boot.js",
+      "status": 200,
+      "bytes": 544,
+      "cacheControl": "public, must-revalidate, max-age=0"
+    },
+    "robots": {
+      "path": "/robots.txt",
+      "status": 200,
+      "bytes": 79
+    },
+    "missingAssets": {
+      "status": 404,
+      "paths": [
+        "/assets/does-not-exist.glb",
+        "/static/does-not-exist.js",
+        "/fonts/does-not-exist.woff2"
+      ]
+    }
+  },
+  "socialPreview": {
+    "file": "docs/screenshots/social-preview.png",
+    "publicMirror": "public/social-preview.png",
+    "width": 1280,
+    "height": 640,
+    "bytes": 549942,
+    "sha256": "2a2b67c02cdb9ee7d0eb372995ff1ed5f3ba70250da41430d071039799317e5f",
+    "publicSha256": "2a2b67c02cdb9ee7d0eb372995ff1ed5f3ba70250da41430d071039799317e5f",
+    "liveSha256": "2a2b67c02cdb9ee7d0eb372995ff1ed5f3ba70250da41430d071039799317e5f"
+  },
+  "repositoryPresentation": {
+    "readmeBadgeOrder": [
+      "Live Demo",
+      "CI",
+      "Blender",
+      "Three.js",
+      "TypeScript",
+      "License"
+    ],
+    "readmeScreenshots": 4,
+    "themeToggle": true,
+    "lightTheme": true,
+    "overlayScrollbars": true,
+    "aboutCharacters": 337
+  }
+}

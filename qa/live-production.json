@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-24T21:22:18.398Z",
+  "verifiedAt": "2026-12-24T23:34:31.196Z",
   "url": "https://phage-frontier.vercel.app",
   "ok": true,
-  "readyMs": 3059,
+  "readyMs": 1328,
   "failures": [],
   "result": {
     "title": "THE PHAGE FRONTIER - A Living Journey Through Targeted Bacterial Therapy",
@@ -79,8 +79,8 @@
       "piliReduced": true,
       "exploded": false
     },
-    "frames": 68,
-    "fps": 30,
+    "frames": 118,
+    "fps": 60,
     "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },
   "consoleErrors": [],
