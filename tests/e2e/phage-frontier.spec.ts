@@ -291,6 +291,62 @@ test.describe("THE PHAGE FRONTIER exhibit", () => {
     await expect.poll(async () => (await state(page)).activeCamera).toBe("receptor_docking");
   });
 
+  test("theme toggle switches to the silver light palette and persists before app boot", async ({ page }, testInfo) => {
+    await waitReady(page);
+    const root = page.locator("html");
+    const toggle = page.getByTestId("theme-toggle");
+
+    await expect(root).toHaveAttribute("data-theme", "dark");
+    await expect(toggle).toHaveAttribute("aria-label", "Switch to light mode");
+    if (testInfo.project.name === "desktop-chromium") {
+      const scrollbarAtRest = () =>
+        page.evaluate(() => getComputedStyle(document.querySelector(".inspector__body") as HTMLElement).scrollbarColor);
+      expect(await scrollbarAtRest()).toBe("rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)");
+      await page.hover(".inspector__body");
+      await expect.poll(scrollbarAtRest).toContain("240, 233, 219");
+      await page.mouse.move(10, 10);
+      await expect.poll(scrollbarAtRest).toBe("rgba(0, 0, 0, 0) rgba(0, 0, 0, 0)");
+    }
+    await toggle.click();
+    await expect(root).toHaveAttribute("data-theme", "light");
+    await expect(toggle).toHaveAttribute("aria-label", "Switch to dark mode");
+    expect(await page.evaluate(() => localStorage.getItem("phage-frontier-theme"))).toBe("light");
+    expect(
+      await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--ivory").trim().toLowerCase()),
+    ).toBe("#0b1a1e");
+    expect(
+      await page.evaluate(() => getComputedStyle(document.querySelector(".masthead") as HTMLElement).backgroundImage),
+    ).not.toBe("none");
+    if (testInfo.project.name === "desktop-chromium") {
+      await page.hover(".inspector__body");
+      await expect
+        .poll(() =>
+          page.evaluate(() => getComputedStyle(document.querySelector(".inspector__body") as HTMLElement).scrollbarColor),
+        )
+        .toContain("12, 38, 43, 0.32");
+      await page.mouse.move(10, 10);
+    }
+
+    if (testInfo.project.name === "mobile-chromium") {
+      const widths = await page.evaluate(() => ({
+        doc: document.documentElement.scrollWidth,
+        body: document.body.scrollWidth,
+        inner: window.innerWidth,
+      }));
+      expect(widths.doc).toBeLessThanOrEqual(widths.inner + 1);
+      expect(widths.body).toBeLessThanOrEqual(widths.inner + 1);
+    }
+
+    // The same-origin boot script must apply the stored theme before any app work.
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe("light");
+    await page.waitForFunction(() => window.__PHAGE_FRONTIER__?.ready === true, null, { timeout: 120_000 });
+    await expect(toggle).toHaveAttribute("aria-label", "Switch to dark mode");
+    await toggle.click();
+    await expect(root).toHaveAttribute("data-theme", "dark");
+    await expect(toggle).toHaveAttribute("aria-label", "Switch to light mode");
+  });
+
   test("inspection isolates one glTF component and shows its provenance note", async ({ page }, testInfo) => {
     await waitReady(page);
     await page.getByTestId("camera-phage_portrait").click();
