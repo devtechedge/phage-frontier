@@ -12,6 +12,9 @@ export default defineConfig({
   preview: { host: "127.0.0.1", port: 4173 },
   build: {
     target: "es2022",
+    // Hashed JS/CSS lives under /static so Vercel can cache it immutably
+    // without caching the unhashed GLBs and manifest under /assets.
+    assetsDir: "static",
     chunkSizeWarningLimit: 1200,
     assetsInlineLimit: 4096,
     rollupOptions: {
