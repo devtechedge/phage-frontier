@@ -1,0 +1,43 @@
+$ bun run build
+$ tsc --noEmit && vite build
+vite v7.3.8 building client environment for production...
+<script src="./theme-boot.js"> in "/index.html" can't be bundled without type="module" attribute
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         3.57 kB │ gzip:   1.20 kB
+dist/assets/index-CujFk04b.css         46.89 kB │ gzip:   9.40 kB
+dist/assets/index-CDPh39mE.js         166.55 kB │ gzip:  50.49 kB
+dist/assets/three-vendor-Dk2WNJOY.js  664.57 kB │ gzip: 169.58 kB
+✓ built in 4.99s
+$ playwright test
+[WebServer] $ vite preview --host 127.0.0.1 --port 4173 --strictPort
+
+Running 22 tests using 1 worker
+
+  ok  1 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:177:3 › THE PHAGE FRONTIER exhibit › boots with real Blender-exported GLBs and the evidence separation statement (5.3s)
+  ok  2 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:212:3 › THE PHAGE FRONTIER exhibit › all eight camera presets and four scale stops drive the real scene (1.6s)
+  ok  3 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:239:3 › THE PHAGE FRONTIER exhibit › orbit drag, wheel zoom and Return to Story work on the WebGL canvas (3.0s)
+  ok  4 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:294:3 › THE PHAGE FRONTIER exhibit › inspection isolates one glTF component and shows its provenance note (3.1s)
+  ok  5 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:317:3 › THE PHAGE FRONTIER exhibit › docking timeline is deterministic across compatible, incompatible and resistance states (3.1s)
+  ok  6 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:356:3 › THE PHAGE FRONTIER exhibit › biofilm barrier lowers modeled contact and transport controls play, pause, step and reset (5.2s)
+  ok  7 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:393:3 › THE PHAGE FRONTIER exhibit › generic lytic-cycle mode is separate, labelled conceptual and animates the teaching GLB (3.1s)
+  ok  8 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:422:3 › THE PHAGE FRONTIER exhibit › biofilm matrix, comparison, labels and exploded controls update the GLB scene (3.1s)
+  ok  9 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:452:3 › THE PHAGE FRONTIER exhibit › clinical evidence drawer separates LUZ19 from both human studies and names their limits (3.4s)
+  -  10 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:474:3 › THE PHAGE FRONTIER exhibit › mobile layout fits the viewport and its drawer, evidence and timeline stay usable
+  ok 11 [desktop-chromium] › tests\e2e\phage-frontier.spec.ts:508:3 › THE PHAGE FRONTIER exhibit › missing GLBs produce an explicit error with a working schematic fallback (2.6s)
+  ok 12 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:177:3 › THE PHAGE FRONTIER exhibit › boots with real Blender-exported GLBs and the evidence separation statement (7.6s)
+  ok 13 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:212:3 › THE PHAGE FRONTIER exhibit › all eight camera presets and four scale stops drive the real scene (5.0s)
+  -  14 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:239:3 › THE PHAGE FRONTIER exhibit › orbit drag, wheel zoom and Return to Story work on the WebGL canvas
+  ok 15 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:294:3 › THE PHAGE FRONTIER exhibit › inspection isolates one glTF component and shows its provenance note (4.4s)
+  ok 16 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:317:3 › THE PHAGE FRONTIER exhibit › docking timeline is deterministic across compatible, incompatible and resistance states (3.8s)
+  ok 17 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:356:3 › THE PHAGE FRONTIER exhibit › biofilm barrier lowers modeled contact and transport controls play, pause, step and reset (5.2s)
+  ok 18 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:393:3 › THE PHAGE FRONTIER exhibit › generic lytic-cycle mode is separate, labelled conceptual and animates the teaching GLB (4.0s)
+  ok 19 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:422:3 › THE PHAGE FRONTIER exhibit › biofilm matrix, comparison, labels and exploded controls update the GLB scene (4.9s)
+  ok 20 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:452:3 › THE PHAGE FRONTIER exhibit › clinical evidence drawer separates LUZ19 from both human studies and names their limits (5.6s)
+  ok 21 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:474:3 › THE PHAGE FRONTIER exhibit › mobile layout fits the viewport and its drawer, evidence and timeline stay usable (5.3s)
+  ok 22 [mobile-chromium] › tests\e2e\phage-frontier.spec.ts:508:3 › THE PHAGE FRONTIER exhibit › missing GLBs produce an explicit error with a working schematic fallback (2.9s)
+
+  2 skipped
+  20 passed (1.5m)

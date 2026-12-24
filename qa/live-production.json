@@ -1,0 +1,91 @@
+{
+  "verifiedAt": "2026-12-24T21:22:18.398Z",
+  "url": "https://phage-frontier.vercel.app",
+  "ok": true,
+  "readyMs": 3059,
+  "failures": [],
+  "result": {
+    "title": "THE PHAGE FRONTIER - A Living Journey Through Targeted Bacterial Therapy",
+    "ready": true,
+    "fallback": false,
+    "phase": "ready",
+    "error": null,
+    "activeCamera": "airway_overview",
+    "activeZone": "airway",
+    "separationVisible": true,
+    "separationText": "Structural model / clinical evidence: LUZ19 is used only as the molecular structural reference. It was NOT the phage cocktail used in the BX004-A trial or in the personalized inhaled studies summarised here.Educational mechanistic model, not medical advice and not a treatment recommendation. Phage therapy remains an investigational, compassionate-use or specially authorised approach in many settings; evidence, access and regulatory status vary by country and indication.",
+    "assetStatus": "AIRWAY.GLB · 404,468 TRIS",
+    "assets": {
+      "airway": {
+        "status": "loaded",
+        "source": "glb",
+        "file": "airway.glb",
+        "nodes": 27,
+        "triangles": 404468
+      },
+      "biofilm": {
+        "status": "loaded",
+        "source": "glb",
+        "file": "biofilm.glb",
+        "nodes": 12,
+        "triangles": 184632
+      },
+      "molecular": {
+        "status": "loaded",
+        "source": "glb",
+        "file": "molecular.glb",
+        "nodes": 960,
+        "triangles": 2018056
+      },
+      "pathway": {
+        "status": "loaded",
+        "source": "glb",
+        "file": "pathway.glb",
+        "nodes": 36,
+        "triangles": 348768
+      },
+      "teaching": {
+        "status": "loaded",
+        "source": "glb",
+        "file": "teaching.glb",
+        "nodes": 84,
+        "triangles": 18080
+      }
+    },
+    "luz19": {
+      "rootFound": true,
+      "rootSource": "glb",
+      "position": [
+        -64.5,
+        24.252,
+        8.85
+      ],
+      "quaternion": [
+        0.2674967646042966,
+        -0.04338677454511103,
+        0.9616997065334367,
+        0.04119154250944067
+      ],
+      "fibres": 6,
+      "morphTargets": [
+        "Bind_Pilus",
+        "Miss_Unbound"
+      ],
+      "dnaPacked": true,
+      "dnaDelivery": true,
+      "coreChannel": true,
+      "cocktailNodes": 2,
+      "piliFull": true,
+      "piliReduced": true,
+      "exploded": false
+    },
+    "frames": 68,
+    "fps": 30,
+    "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "outsideRequests": [],
+  "requestCount": 17
+}
