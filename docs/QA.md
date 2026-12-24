@@ -32,8 +32,8 @@ python scripts/blender_task.py validate
 - Build output: `project/phage_frontier.blend`, **35,130,522 bytes**, SHA-256
   `fd6480ee659e2364965ad19841e4ef367c5c05efda2a28a3115d2e4fea7de8f6`;
   `qa/last_known_good/phage_frontier_last_good.blend` has the same digest.
-- Scene census: **1,149 objects** (1,066 meshes, 27 empties, 8 cameras, 17 lights,
-  28 template metaballs, 2 curves), 29 collections, 51 materials, 3370 driver
+- Scene census: **1,149 objects** (1,066 meshes, 28 empties, 8 cameras, 17 lights,
+  28 template metaballs, 2 curves), 29 collections, 49 materials, 3370 driver
   functions across 937 objects, 288-frame timeline at 24 fps.
 - `qa/scene_validation.json`: **52/52 checks passed, 0 failed, 0 warnings**
   (`ok: true`, generated 2026-12-24T20:03:52Z).

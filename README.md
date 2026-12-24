@@ -140,7 +140,7 @@ Full measurements are in [qa/hardware_benchmark.md](qa/hardware_benchmark.md) an
 [qa/hardware_benchmark.json](qa/hardware_benchmark.json).
 
 **Final scene:** 1,149 objects, 1,066 mesh objects, 28 non-destructive
-metaball/protein templates, 8 cameras, 17 lights, 51 materials, 3370 driver
+metaball/protein templates, 8 cameras, 17 lights, 49 materials, 3370 driver
 functions; 52/52 scene validation checks pass. The saved `.blend` is
 `project/phage_frontier.blend`; a last-known-good copy is kept under
 `qa/last_known_good/`.
