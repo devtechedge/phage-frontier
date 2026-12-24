@@ -23,8 +23,8 @@ Chan et al. personalised inhaled-therapy series.
 | Context | What was actually studied | Phages named |
 |---|---|---|
 | LUZ19 structure and host attachment | Cryo-EM/cryo-ET of a short-tailed *P. aeruginosa* lytic phage | LUZ19 (family *Autoscriptoviridae*, genus *Phikmvvirus*) |
-| BX004-A Part 1 | Randomised, double-blind, placebo-controlled first-in-human study, phase 1b/2a; 9 adults with CF (7 active, 2 placebo) | BMX-P1, BMX-P2, BMX-P3 — none is LUZ19 |
-| Personalised nebulised therapy | Compassionate-use series of 9 adults with CF, no control group | 2-3 phage cocktails in 6 patients and single phage in 3; reported phages include OMKO1, TIVP-H6 and LPS-5 — LUZ19 was not reported |
+| BX004-A Part 1 | Randomised, double-blind, placebo-controlled first-in-human study, phase 1b/2a; 9 adults with CF (7 active, 2 placebo) | BMX-P1, BMX-P2, BMX-P3 - none is LUZ19 |
+| Personalised nebulised therapy | Compassionate-use series of 9 adults with CF, no control group | 2-3 phage cocktails in 6 patients and single phage in 3; reported phages include OMKO1, TIVP-H6 and LPS-5 - LUZ19 was not reported |
 
 The same sentence appears in the interface's structural-model card and in
 `shared/clinical_evidence.json`, so it cannot be lost when the UI changes.

@@ -134,7 +134,7 @@ path-traced stills. In the representative 104,644-triangle benchmark:
 | Cycles CPU 960x540, 32 spp, OIDN | 26.06 s, 2,070.3 MB peak |
 | Cycles CPU 1920x1080, 64 spp, OIDN | 190.27 s (3 min 10 s) |
 | EEVEE OpenGL 960x540, 32 TAA | 25.79 s cold / 11.01 s warm, consistent |
-| EEVEE Vulkan 960x540, 32 TAA | 17.0 s (mean 0.2862) then 2.74 s (mean 0.6837, bleached) — rejected |
+| EEVEE Vulkan 960x540, 32 TAA | 17.0 s (mean 0.2862) then 2.74 s (mean 0.6837, bleached) - rejected |
 
 Full measurements are in [qa/hardware_benchmark.md](qa/hardware_benchmark.md) and
 [qa/hardware_benchmark.json](qa/hardware_benchmark.json).
@@ -189,6 +189,10 @@ transmission and compositor halation. The browser receives flattened glTF
 materials because glTF cannot carry those Blender shaders; the web viewer adds
 its own physically motivated lights and environment. Native Blender and
 web-runtime outputs are therefore deliberately separate deliverables.
+
+A 19-second storyboard film captured from the live web exhibit is available as
+`animation/phage_frontier_film.mp4` (H.264) and `.webm` (VP9), with all 19
+source keyframes in `animation/keyframes/` and metadata in `animation/film.json`.
 
 ## Web exhibition: run locally
 
@@ -266,8 +270,8 @@ Detailed evidence is in [docs/QA.md](docs/QA.md) and the `qa/` directory.
   is available on the Adreno device.
 - Clinical evidence is early-stage and heterogeneous. The exhibit shows the
   limitations of each study and does not recommend therapy for any individual.
-- Those are not the only potential limitations: see `docs/QA.md` for any
-  view-specific visual notes and test-environment notes.
+- View-specific visual notes and additional limitations are recorded in
+  `docs/QA.md` and `qa/render_notes.md`.
 
 ## Licensing and credits
 
