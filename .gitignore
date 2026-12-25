@@ -16,6 +16,7 @@ blender/textures/baked/
 animation/frames_*/
 animation/capture_tmp/
 qa/last_known_good/
+renders/refinement_probe/
 *.log.tmp
 .DS_Store
 

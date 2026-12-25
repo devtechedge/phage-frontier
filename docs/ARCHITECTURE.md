@@ -37,7 +37,7 @@ NumPy 2.3.4. The modules are:
 | `blender/config.py` | Paths, quality profiles, named collections, zone origins, unit conversion |
 | `blender/materials.py` | Reusable `PF_BioMicroSurface` shader node group and the PBR material library |
 | `blender/geometry_utils.py` | Vectorised mesh creation, tube sweeping, revolved shells, instancing matrices |
-| `blender/model_luz19.py` | Cryo-EM-derived LUZ19 proteins, 780-subunit capsid, portal, adaptor, core, short tail, six morph-target fibres, DNA curves and simple-expression drivers |
+| `blender/model_luz19.py` | LUZ19 proteins as heavy-atom-derived visual molecular surfaces (from `blender/data/luz19_heavy_atoms.json`, written by `references/structure/extract_heavy_atoms.py`), 780-subunit capsid, portal, adaptor, core, short tail, six morph-target fibres, DNA curves and simple-expression drivers |
 | `blender/model_bacteria.py` | Layered Gram-negative envelope, porins, secretins, type IV pili, biofilm neighbourhood and the separate generic lytic teaching cell |
 | `blender/model_airway.py` | Cutaway bronchial wall, ciliated bands, goblet cells, mucus blanket, biofilm plaque, aerosol carriers and immune sentinels |
 | `blender/model_pathway.py` | Five-step therapeutic pathway display and conceptual susceptibility plate |
@@ -75,7 +75,11 @@ prototypes. The saved timeline has camera markers at frames 1, 49, 97, 129,
 `ZoneRoot_<zone>` to the origin in memory only, flattens procedural materials to
 glTF Principled values, bakes modifiers/curves on a temporary copy, and exports
 per-zone binary glTF with `export_extras=True`. It never saves the modified
-session back over the source file.
+session back over the source file. Skin and clone vertex colours are exported as
+`COLOR_0` (`--vertex-color ACTIVE`, the default), which is what carries the
+per-rod biofilm tints into Three.js; a material that reads the `Col` attribute
+is written with a white `baseColorFactor` so `baseColorFactor * COLOR_0` is the
+authored tint.
 
 The GLBs are zone-local with glTF's +Y up convention:
 
@@ -91,11 +95,14 @@ records bytes, SHA-256, node/mesh/triangle counts and material names for each
 file; `scripts/validate-manifest.mjs` re-hashes every file against it.
 
 The browser substitutes what glTF cannot carry: procedural shaders, subsurface
-scattering, volume haze, depth of field and Blender's driver graph. The live
-web materials use the exported base colour/roughness/emission plus runtime
-lighting, and `src/sim/**` drives the same deterministic attachment equations
-as `blender/docking_kinematics.py`. The **Lab notes** drawer in the exhibit
-lists these reductions so the visitor can see what is native Blender-only.
+scattering, volume haze, depth of field and Blender's driver graph. Inside the
+viewer, `src/scene/materialLibrary.ts` upgrades every loaded GLB material to a
+shared `THREE.MeshPhysicalMaterial` (per-family roughness, clearcoat, sheen,
+IOR and alpha) so the flattened export still reads as wet tissue, protein and
+gel; a `reduced` tier drops the expensive lobes on software WebGL or low-memory
+devices. `src/sim/**` drives the same deterministic attachment equations as
+`blender/docking_kinematics.py`. The **Lab notes** drawer in the exhibit lists
+these reductions so the visitor can see what is native Blender-only.
 
 ## 3. Web runtime
 
@@ -123,6 +130,7 @@ Vitest checks every gate, origin, Euler and tail direction at 1e-9 tolerance.
 | Module | Responsibility |
 |---|---|
 | `types.ts` | Shared runtime types (`AssetEntry`, `ZoneRuntime`, `SceneInfo`, visual states) |
+| `materialLibrary.ts` | Central Blender-material to `MeshPhysicalMaterial` upgrade table and quality tier (`high` / `reduced`) |
 | `AssetManager` | Manifest-aware GLTFLoader with progress, error classification, retry and fallback marking |
 | `fallback.ts` | Clearly labelled procedural placeholder used only when a GLB is unavailable; never silently substituted |
 | `CameraRig` | Perspective camera, damped orbit/zoom/pan via OrbitControls, smooth preset flights with `fov = 2*atan(12/lensMm)` |
