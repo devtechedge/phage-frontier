@@ -54,29 +54,43 @@ page.on("console", (msg) => {
 page.on("pageerror", (err) => logs.push(`pageerror: ${err.message}`));
 page.on("requestfailed", (req) => logs.push(`requestfailed: ${req.url()} ${req.failure()?.errorText}`));
 
+async function waitForExhibit() {
+  await page.waitForFunction(() => Boolean(window.__PHAGE_FRONTIER__), null, { timeout: 60_000 });
+  await page.waitForFunction(() => window.__PHAGE_FRONTIER__?.ready === true, null, { timeout: 120_000 });
+  await page.waitForFunction(
+    () => {
+      const info = window.__PHAGE_FRONTIER__.sceneInfo();
+      if (!info) return false;
+      return ["airway", "biofilm", "molecular", "pathway", "teaching"].every(
+        (id) => info.assets[id]?.status === "loaded" && info.assets[id]?.source === "glb",
+      );
+    },
+    null,
+    { timeout: 120_000 },
+  );
+  await page.waitForTimeout(1500);
+}
+
 await page.goto(BASE, { waitUntil: "networkidle", timeout: 120_000 });
-await page.waitForFunction(() => Boolean(window.__PHAGE_FRONTIER__), null, { timeout: 60_000 });
-await page.waitForFunction(() => window.__PHAGE_FRONTIER__?.ready === true, null, { timeout: 120_000 });
-await page.waitForFunction(
-  () => {
-    const info = window.__PHAGE_FRONTIER__.sceneInfo();
-    if (!info) return false;
-    return ["airway", "biofilm", "molecular", "pathway", "teaching"].every(
-      (id) => info.assets[id]?.status === "loaded" && info.assets[id]?.source === "glb",
-    );
-  },
-  null,
-  { timeout: 120_000 },
-);
-await page.waitForTimeout(1800);
+await waitForExhibit();
+
+// Viewport-specific UI (mobile off-canvas inspector, collapsed controls) is decided at
+// boot, so switching between desktop and mobile reloads the page instead of resizing.
+let currentViewport = { width: 1440, height: 900 };
+async function ensureViewport(viewport) {
+  if (viewport.width === currentViewport.width && viewport.height === currentViewport.height) return;
+  await page.setViewportSize(viewport);
+  await page.reload({ waitUntil: "networkidle", timeout: 120_000 });
+  await waitForExhibit();
+  currentViewport = viewport;
+}
 
 const hookState = await page.evaluate(() => window.__PHAGE_FRONTIER__.getState());
 const sceneInfo = await page.evaluate(() => window.__PHAGE_FRONTIER__.sceneInfo());
 
 async function shot(name, prepare, { viewport = { width: 1440, height: 900 }, settle = 1500 } = {}) {
   if (!wanted(name)) return;
-  await page.setViewportSize(viewport);
-  await page.waitForTimeout(250);
+  await ensureViewport(viewport);
   if (prepare) await prepare();
   await page.waitForTimeout(settle);
   const file = resolve(OUT, `${name}.png`);
@@ -158,9 +172,8 @@ await shot("10-clinical-evidence", async () => {
   });
 });
 await shot("11-mobile-airway", async () => {
-  await page.evaluate(() => window.__PHAGE_FRONTIER__.actions.closeEvidence());
   await page.evaluate(() => window.__PHAGE_FRONTIER__.actions.selectCamera("airway_overview"));
-}, { viewport: mobile });
+}, { viewport: mobile, settle: 1800 });
 await shot("12-mobile-docking", async () => {
   await page.evaluate(async () => {
     await window.__PHAGE_FRONTIER__.actions.selectCamera("receptor_docking");
@@ -168,7 +181,6 @@ await shot("12-mobile-docking", async () => {
   });
 }, { viewport: mobile });
 await shot("13-light-phage-portrait", async () => {
-  await page.setViewportSize(desktop);
   await page.getByTestId("theme-toggle").click();
   await page.evaluate(async () => {
     await window.__PHAGE_FRONTIER__.actions.selectCamera("phage_portrait");

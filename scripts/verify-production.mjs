@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TARGET = process.argv[2] || process.env.VERIFY_URL || "https://phage-frontier.vercel.app";
-const OUT = resolve(ROOT, "qa", "live-production.json");
+const OUT = process.env.VERIFY_OUT ? resolve(process.env.VERIFY_OUT) : resolve(ROOT, "qa", "live-production.json");
 mkdirSync(resolve(ROOT, "qa"), { recursive: true });
 
 const software = process.env.E2E_SOFTWARE_GL === "1";
@@ -70,12 +70,17 @@ const result = await page.evaluate(() => {
   const hook = window.__PHAGE_FRONTIER__;
   const state = hook.getState();
   const info = hook.sceneInfo();
+  const extra = hook.getExtraInfo?.() ?? null;
   return {
     title: document.title,
     ready: hook.ready,
     fallback: hook.fallback,
     phase: state.phase,
     error: state.error,
+    theme: document.documentElement.dataset.theme ?? "dark",
+    themeToggle: Boolean(document.querySelector('[data-testid="theme-toggle"]')),
+    materialTier: extra?.materials?.tier ?? null,
+    renderer: extra?.renderer ?? null,
     activeCamera: state.activeCamera,
     activeZone: state.activeZone,
     separationVisible: Boolean(document.querySelector('[data-testid="separation-statement"]')),
@@ -99,6 +104,7 @@ if (result.error) failures.push(`state.error: ${result.error}`);
 if (!result.ready) failures.push("hook not ready");
 if (!result.separationVisible) failures.push("separation statement missing");
 if (!/not the phage cocktail/i.test(result.separationText)) failures.push("separation text not visible");
+if (!result.themeToggle) failures.push("theme toggle missing");
 for (const id of ["airway", "biofilm", "molecular", "pathway", "teaching"]) {
   const a = result.assets[id];
   if (!a) failures.push(`missing asset entry: ${id}`);

@@ -385,18 +385,22 @@ function buildPathway(): THREE.Group {
   plinth.userData.pf_role = "therapeutic_pathway_display_plinth";
   group.add(plinth);
   const tileMat = std("#c7bfae", { roughness: 0.4 });
+  const cardMat = std("#c7bfae", { roughness: 0.4 });
   for (let i = 0; i < 5; i += 1) {
     const tile = mesh(`Pathway_Step_Tile_${i + 1}`, new THREE.BoxGeometry(13.2, 1.4, 12.5), tileMat);
     tile.position.set(-30 + i * 15, 0.7, 9 - 0.00625 * (-30 + i * 15) ** 2);
     group.add(tile);
-    const badge = mesh(
-      `Pathway_Step_Badge_${i + 1}`,
-      new THREE.SphereGeometry(1.65, 18, 10),
+    // standing label card mirrors the Blender step cards (base on the tile top)
+    const card = mesh(`Pathway_Step_Card_${i + 1}`, new THREE.BoxGeometry(11.6, 4.8, 0.8), cardMat);
+    card.position.set(-30 + i * 15, 3.8, 9 - 0.00625 * (-30 + i * 15) ** 2 + 2.2);
+    group.add(card);
+    const strip = mesh(
+      `Pathway_Step_Accent_${i + 1}`,
+      new THREE.BoxGeometry(11.0, 0.55, 0.26),
       std(i < 4 ? "#5d9a97" : "#c98e70", { roughness: 0.32 }),
     );
-    badge.position.set(-30 + i * 15, 1.85, 9 - 0.00625 * (-30 + i * 15) ** 2 + 3.6);
-    badge.scale.y = 0.25;
-    group.add(badge);
+    strip.position.set(-30 + i * 15, 5.9, 9 - 0.00625 * (-30 + i * 15) ** 2 + 1.66);
+    group.add(strip);
   }
   return group;
 }

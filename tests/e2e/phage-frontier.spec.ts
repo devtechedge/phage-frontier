@@ -173,6 +173,15 @@ async function closeInspectorOnMobile(page: Page, testInfo: TestInfo): Promise<v
   }
 }
 
+async function openControlsOnMobile(page: Page, testInfo: TestInfo): Promise<void> {
+  if (testInfo.project.name !== "mobile-chromium") return;
+  const toggle = page.getByTestId("controls-toggle");
+  if ((await toggle.getAttribute("aria-expanded")) === "false") {
+    await toggle.click();
+  }
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+}
+
 test.describe("THE PHAGE FRONTIER exhibit", () => {
   test("boots with real Blender-exported GLBs and the evidence separation statement", async ({ page }) => {
     const { consoleErrors, pageErrors } = await waitReady(page);
@@ -370,8 +379,9 @@ test.describe("THE PHAGE FRONTIER exhibit", () => {
     await closeInspectorOnMobile(page, testInfo);
   });
 
-  test("docking timeline is deterministic across compatible, incompatible and resistance states", async ({ page }) => {
+  test("docking timeline is deterministic across compatible, incompatible and resistance states", async ({ page }, testInfo) => {
     await waitReady(page);
+    await openControlsOnMobile(page, testInfo);
     await page.getByTestId("camera-receptor_docking").click();
     await expect.poll(async () => (await state(page)).activeCamera).toBe("receptor_docking");
 
@@ -409,8 +419,9 @@ test.describe("THE PHAGE FRONTIER exhibit", () => {
     await page.getByTestId("resistance-toggle").uncheck({ force: true });
   });
 
-  test("biofilm barrier lowers modeled contact and transport controls play, pause, step and reset", async ({ page }) => {
+  test("biofilm barrier lowers modeled contact and transport controls play, pause, step and reset", async ({ page }, testInfo) => {
     await waitReady(page);
+    await openControlsOnMobile(page, testInfo);
     await page.getByTestId("camera-receptor_docking").click();
     await page.getByTestId("timeline-scrub").fill("1");
     await expect.poll(async () => (await state(page)).dockingU).toBe(1);
@@ -475,8 +486,9 @@ test.describe("THE PHAGE FRONTIER exhibit", () => {
     await expect.poll(async () => (await state(page)).lyticMode).toBe(false);
   });
 
-  test("biofilm matrix, comparison, labels and exploded controls update the GLB scene", async ({ page }) => {
+  test("biofilm matrix, comparison, labels and exploded controls update the GLB scene", async ({ page }, testInfo) => {
     await waitReady(page);
+    await openControlsOnMobile(page, testInfo);
     await page.getByTestId("camera-receptor_docking").click();
     await expect.poll(async () => (await state(page)).activeCamera).toBe("receptor_docking");
 

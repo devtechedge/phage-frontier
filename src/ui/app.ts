@@ -255,7 +255,7 @@ export class PhageFrontierApp {
   private lastCaveat = "";
   private lastComparison = false;
   private lastResistance = false;
-  private lastShowLabels = true;
+  private lastShowLabels = false;
   private lastBiofilm = 0.35;
   private lastExploded = false;
   private lastEvidenceSection: string | null = null;
@@ -285,7 +285,7 @@ export class PhageFrontierApp {
         void this.selectInspect(inspectId);
       },
     });
-    this.scene.setShowLabels(true);
+    this.scene.setShowLabels(false);
 
     this.observeDockHeight();
     this.bindEvents();
@@ -730,7 +730,7 @@ export class PhageFrontierApp {
     const biofilmReadout = el("output", { className: "slider-field__readout", attrs: { id: "biofilm-readout", for: "biofilm-slider" }, text: "0.35" });
     const btnSingle = el("button", { className: "seg", attrs: { type: "button", id: "btn-single", "data-testid": "single-toggle", "aria-pressed": "true" }, text: "Single" }) as HTMLButtonElement;
     const btnCocktail = el("button", { className: "seg", attrs: { type: "button", id: "btn-cocktail", "data-testid": "cocktail-toggle", "aria-pressed": "false" }, text: "Cocktail" }) as HTMLButtonElement;
-    const toggleLabels = el("input", { attrs: { type: "checkbox", id: "toggle-labels", "data-testid": "labels-toggle", checked: true } }) as HTMLInputElement;
+    const toggleLabels = el("input", { attrs: { type: "checkbox", id: "toggle-labels", "data-testid": "labels-toggle" } }) as HTMLInputElement;
     const toggleExplode = el("input", { attrs: { type: "checkbox", id: "toggle-explode", "data-testid": "explode-toggle" } }) as HTMLInputElement;
 
     const controlsGrid = el("div", { className: "dock__controls", attrs: { id: "dock-controls" } }, [
@@ -769,6 +769,12 @@ export class PhageFrontierApp {
       attrs: { type: "button", id: "btn-controls-toggle", "data-testid": "controls-toggle", "aria-expanded": "true", "aria-controls": "dock-controls" },
     }, [svgIcon("chevronDown", 14), el("span", { text: "Controls" })]) as HTMLButtonElement;
     const controlsDetails = el("div", { className: "dock__controls-wrap" }, [btnControlsToggle, controlsGrid]) as unknown as HTMLDetailsElement;
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      // Give the specimen the larger part of the phone viewport; all six control
+      // groups remain one tap away under Controls.
+      controlsDetails.classList.add("dock__controls-wrap--collapsed");
+      btnControlsToggle.setAttribute("aria-expanded", "false");
+    }
 
     const terminal = el("div", { className: "terminal", attrs: { "aria-hidden": "true" } }, [
       el("span", { className: "terminal__dot" }),

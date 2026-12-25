@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T20:04:00Z",
+  "generatedAt": "2026-12-25T16:45:27Z",
   "sourceBlend": "project/phage_frontier.blend",
-  "sourceSha256": "fd6480ee659e2364965ad19841e4ef367c5c05efda2a28a3115d2e4fea7de8f6",
-  "sourceBytes": 35130522,
+  "sourceSha256": "57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43",
+  "sourceBytes": 53079050,
   "blenderVersion": "5.3.1",
   "coordinateSystem": {
     "space": "zone-local Blender coordinates (each ZoneRoot_<zone> moved to (0,0,0) in the export session only)",
@@ -37,23 +37,27 @@
     {
       "id": "airway",
       "file": "airway.glb",
-      "bytes": 7311508,
-      "sha256": "bde5543b68983fde39bc5a33515f9a6ce973b9468f7c057d717bc6df28fb97aa",
+      "bytes": 13249908,
+      "sha256": "4979d31d7c7f4c1d5ea432c0429b919db2e1d667e2b57dd4c7e7ad19bbe2d244",
       "nodes": 20,
       "meshes": 19,
-      "triangles": 404468,
-      "uniqueTriangles": 404468,
+      "triangles": 749388,
+      "uniqueTriangles": 749388,
       "materials": [
         "M_Airway_Biofilm_Plaque",
-        "M_Biofilm_Matrix",
+        "M_Airway_Biofilm_EPS_Gel",
         "M_OuterMembrane_Porin",
         "M_Epithelium_Wet",
         "M_Epithelium_CutEdge",
         "M_Goblet_Cell",
         "M_Mucus_Gel",
+        "M_Mucus_Ridge_Gel",
         "M_Neutrophil_Bg",
         "M_SmoothMuscle",
+        "M_SmoothMuscle_CutEdge",
         "M_Submucosa",
+        "M_Submucosa_CutEdge",
+        "M_Cilia_Macro_Illustrative",
         "M_Cilia",
         "M_Aerosol_Droplet"
       ],
@@ -69,24 +73,24 @@
       "morphMeshes": [],
       "bounds": {
         "min": [
-          -19.0,
-          -11.613,
-          -11.584
+          -52.0,
+          -12.428,
+          -11.897
         ],
         "max": [
           19.0,
-          10.994,
-          10.591
+          11.17,
+          10.651
         ],
         "center": [
-          0.0,
-          -0.309,
-          -0.497
+          -16.5,
+          -0.629,
+          -0.623
         ],
         "size": [
-          38.0,
-          22.607,
-          22.175
+          71.0,
+          23.597,
+          22.548
         ]
       },
       "nodeNames": [
@@ -116,16 +120,20 @@
     {
       "id": "biofilm",
       "file": "biofilm.glb",
-      "bytes": 3587504,
-      "sha256": "6bed54c991fe604d8c2a4adb828b78e445f56e2b0e5e57814715285cdc6eedd5",
+      "bytes": 10702952,
+      "sha256": "e46b77ed19d10496b5611313673ea24e5f04b1e6f31c3792b4287f783522b4e5",
       "nodes": 11,
       "meshes": 10,
-      "triangles": 184632,
-      "uniqueTriangles": 184632,
+      "triangles": 532272,
+      "uniqueTriangles": 532272,
       "materials": [
         "M_Biofilm_Matrix",
+        "M_Biofilm_EPS_Sheet",
+        "M_Biofilm_EPS_Socket",
+        "M_Biofilm_EPS_Strand",
+        "M_Biofilm_EPS_Fibril",
         "M_Flagellum",
-        "M_Mucus_Gel",
+        "M_Biofilm_Substratum_Hydrated",
         "M_Bacteria_Rod",
         "M_TypeIV_Pilus"
       ],
@@ -141,24 +149,24 @@
       "morphMeshes": [],
       "bounds": {
         "min": [
-          -116.543,
-          -28.196,
-          -108.31
+          -230.0,
+          -32.462,
+          -220.0
         ],
         "max": [
-          128.265,
-          49.951,
-          100.0
+          230.0,
+          23.503,
+          220.0
         ],
         "center": [
-          5.861,
-          10.877,
-          -4.155
+          0.0,
+          -4.479,
+          0.0
         ],
         "size": [
-          244.807,
-          78.147,
-          208.31
+          460.0,
+          55.965,
+          440.0
         ]
       },
       "nodeNames": [
@@ -179,12 +187,12 @@
     {
       "id": "molecular",
       "file": "molecular.glb",
-      "bytes": 16861996,
-      "sha256": "1075f1fe828c39d868b86dfacc96d5740f29b5d191cfbc624c0e2ecdbedf3952",
+      "bytes": 17271320,
+      "sha256": "235f9ec7856981d698e7e2a659de7b234620cebf44f73d4b12994376e368ca02",
       "nodes": 927,
       "meshes": 57,
-      "triangles": 2018056,
-      "uniqueTriangles": 777628,
+      "triangles": 2741812,
+      "uniqueTriangles": 799614,
       "materials": [
         "M_Cytoplasm",
         "M_LUZ19_Decor_gp48",
@@ -476,24 +484,24 @@
       ],
       "bounds": {
         "min": [
-          -126.498,
+          -110.0,
           -70.447,
           -153.357
         ],
         "max": [
           176.062,
           41.346,
-          36.654
+          32.597
         ],
         "center": [
-          24.782,
+          33.031,
           -14.551,
-          -58.351
+          -60.38
         ],
         "size": [
-          302.56,
+          286.062,
           111.793,
-          190.011
+          185.954
         ]
       },
       "nodeNames": [
@@ -1430,12 +1438,12 @@
     {
       "id": "pathway",
       "file": "pathway.glb",
-      "bytes": 8496932,
-      "sha256": "0b86a275ec269484b080f4d7cc51b338c70602eec75ce8ea52318d885260093c",
+      "bytes": 8539520,
+      "sha256": "ee2d068207ca3df692717e6b575d55992ab822527aabbcca8d3649dad8166cf3",
       "nodes": 35,
       "meshes": 34,
-      "triangles": 348768,
-      "uniqueTriangles": 348768,
+      "triangles": 347908,
+      "uniqueTriangles": 347908,
       "materials": [
         "M_Agar_Schematic",
         "M_Plaque_Alabaster",
@@ -1465,17 +1473,17 @@
         "max": [
           42.0,
           13.0,
-          26.984
+          25.052
         ],
         "center": [
           0.0,
           5.3,
-          0.992
+          0.026
         ],
         "size": [
           84.0,
           15.4,
-          51.984
+          50.052
         ]
       },
       "nodeNames": [
@@ -1486,27 +1494,27 @@
         "Pathway_Disclaimer_Text",
         "Pathway_Header_Board",
         "Pathway_Header_Text",
-        "Pathway_Step_Badge_1",
-        "Pathway_Step_Badge_2",
-        "Pathway_Step_Badge_3",
-        "Pathway_Step_Badge_4",
-        "Pathway_Step_Badge_5",
+        "Pathway_Step_Accent_1",
+        "Pathway_Step_Accent_2",
+        "Pathway_Step_Accent_3",
+        "Pathway_Step_Accent_4",
+        "Pathway_Step_Accent_5",
+        "Pathway_Step_Card_1",
+        "Pathway_Step_Card_2",
+        "Pathway_Step_Card_3",
+        "Pathway_Step_Card_4",
+        "Pathway_Step_Card_5",
+        "Pathway_Step_Card_Text_0",
+        "Pathway_Step_Card_Text_1",
+        "Pathway_Step_Card_Text_2",
+        "Pathway_Step_Card_Text_3",
+        "Pathway_Step_Card_Text_4",
         "Pathway_Step_Tile_1",
         "Pathway_Step_Tile_2",
         "Pathway_Step_Tile_3",
         "Pathway_Step_Tile_4",
         "Pathway_Step_Tile_5",
         "Pathway_Sub_Header_Text",
-        "Step_Label_Text_0",
-        "Step_Label_Text_1",
-        "Step_Label_Text_2",
-        "Step_Label_Text_3",
-        "Step_Label_Text_4",
-        "Step_Num_Text_0",
-        "Step_Num_Text_1",
-        "Step_Num_Text_2",
-        "Step_Num_Text_3",
-        "Step_Num_Text_4",
         "Susceptibility_Caption",
         "Susceptibility_Zone_0",
         "Susceptibility_Zone_1",
@@ -1520,11 +1528,11 @@
     {
       "id": "teaching",
       "file": "teaching.glb",
-      "bytes": 208056,
-      "sha256": "9ae95eb50ac3ea2db216fb422fe6c6aaa075929b9d1d65ebc11b702e64101228",
-      "nodes": 55,
+      "bytes": 212728,
+      "sha256": "933d13924e6ca3cbc2dc24b0a70cafbd6a5eede29517278d57ed6a6d1bb21f97",
+      "nodes": 61,
       "meshes": 7,
-      "triangles": 18080,
+      "triangles": 19232,
       "uniqueTriangles": 12864,
       "materials": [
         "M_Teaching_Phage_Schematic",
@@ -1544,24 +1552,24 @@
       "morphMeshes": [],
       "bounds": {
         "min": [
-          62.004,
-          -89.569,
-          -160.894
+          60.501,
+          -92.023,
+          -162.474
         ],
         "max": [
-          275.877,
-          13.632,
-          -35.364
+          277.38,
+          46.117,
+          -33.784
         ],
         "center": [
           168.94,
-          -37.969,
+          -22.953,
           -98.129
         ],
         "size": [
-          213.873,
-          103.201,
-          125.53
+          216.878,
+          138.14,
+          128.69
         ]
       },
       "nodeNames": [
@@ -1591,6 +1599,12 @@
         "Teach_Progeny_Virion_11",
         "Teach_Progeny_Virion_12",
         "Teach_Progeny_Virion_13",
+        "Teach_Progeny_Virion_14",
+        "Teach_Progeny_Virion_15",
+        "Teach_Progeny_Virion_16",
+        "Teach_Progeny_Virion_17",
+        "Teach_Progeny_Virion_18",
+        "Teach_Progeny_Virion_19",
         "Teach_Synth_Unit_0",
         "Teach_Synth_Unit_1",
         "Teach_Synth_Unit_2",
@@ -1621,10 +1635,10 @@
         "Teach_Synth_Unit_27",
         "Teaching_Cell_Root"
       ],
-      "notes": "Separate generic lytic-cycle teaching bacterium (PF_C_Lytic_Teaching_Cell, 54 Teach_* objects) in MOLECULAR zone-local coordinates so it overlays molecular.glb and Cam_teaching_lifecycle works directly."
+      "notes": "Separate generic lytic-cycle teaching bacterium (PF_C_Lytic_Teaching_Cell, 60 Teach_* objects) in MOLECULAR zone-local coordinates so it overlays molecular.glb and Cam_teaching_lifecycle works directly."
     }
   ],
-  "notes": "All GLBs are exported from project/phage_frontier.blend in zone-local coordinates: each ZoneRoot_<zone> is moved to (0,0,0) in the export session only and the .blend is never saved. glTF is +Y up (Blender x,y,z -> x,z,-y). Extras are exported with export_extras=True; every node carries pf_zone, and the .blend's pf_* custom properties (pf_inspect, pf_category, pf_gene, pf_provenance, pf_role, pf_prototype_index, pf_section_part, pf_key, pf_default_hidden) survive as node.extras. Nodes with extras.pf_default_hidden=true are hidden in the saved .blend's default state and should start hidden in the viewer. Procedural Blender shaders cannot be represented in glTF: materials are flattened to Principled baseColor/roughness/emissive from the library's recorded pf_base_color/pf_roughness, and transmission gels get an alpha blend. No cameras, lights, animations or templates are exported. The 6 LUZ19 fibres carry morph targets (mesh.extras.targetNames: Basis, Bind_Pilus, Miss_Unbound). teaching.glb is exported in molecular zone-local coordinates (no recentring) so it overlays molecular.glb and the Cam_teaching_lifecycle camera works without remapping. Full per-node evidence lives in qa/export_manifest.json.",
+  "notes": "All GLBs are exported from project/phage_frontier.blend in zone-local coordinates: each ZoneRoot_<zone> is moved to (0,0,0) in the export session only and the .blend is never saved. glTF is +Y up (Blender x,y,z -> x,z,-y). Extras are exported with export_extras=True; every node carries pf_zone, and the .blend's pf_* custom properties (pf_inspect, pf_category, pf_gene, pf_provenance, pf_role, pf_prototype_index, pf_section_part, pf_key, pf_default_hidden) survive as node.extras. Nodes with extras.pf_default_hidden=true are hidden in the saved .blend's default state and should start hidden in the viewer. Procedural Blender shaders cannot be represented in glTF: materials are flattened to Principled baseColor/roughness/emissive from the library's recorded pf_base_color/pf_roughness, and transmission gels get an alpha blend. The Blender `Col` vertex-colour attribute on the five Biofilm_Rods_Colony_* meshes is exported as glTF COLOR_0 (export_vertex_color=ACTIVE by default); M_Bacteria_Rod therefore uses a white baseColorFactor so COLOR_0 supplies the per-rod tint instead of being multiplied by the flattened base colour. Procedural micro-bump / roughness variation / SSS / clearcoat / transmission are not representable and are restored at runtime in src/scene/materialLibrary.ts. No cameras, lights, animations or templates are exported. The 6 LUZ19 fibres carry morph targets (mesh.extras.targetNames: Basis, Bind_Pilus, Miss_Unbound). teaching.glb is exported in molecular zone-local coordinates (no recentring) so it overlays molecular.glb and the Cam_teaching_lifecycle camera works without remapping. Full per-node evidence lives in qa/export_manifest.json.",
   "qaReport": "qa/export_manifest.json",
   "reproducibleCommand": "blender -b project/phage_frontier.blend -noaudio --python-exit-code 1 -P scripts/blender_task.py -- export"
 }

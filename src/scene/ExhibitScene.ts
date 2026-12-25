@@ -32,6 +32,7 @@ import { InspectionController } from "./InspectionController";
 import { LabelsController } from "./LabelsController";
 import { LyticController } from "./LyticController";
 import { buildFallbackZone } from "./fallback";
+import { MaterialLibrary } from "./materialLibrary";
 import type {
   AssetEntry,
   DockingVisualState,
@@ -93,6 +94,7 @@ export class ExhibitScene {
   private readonly docking = new DockingController();
   private readonly lytic = new LyticController();
   private readonly labels: LabelsController;
+  private readonly materials: MaterialLibrary;
 
   private readonly zoneRuntime = new Map<AssetZoneId, ZoneRuntime>();
   private molecularContent: THREE.Object3D | null = null;
@@ -164,6 +166,15 @@ export class ExhibitScene {
     }
     this.webglRendererName = rendererName;
     this.softwareRenderer = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(rendererName);
+    // Centralised material upgrade table (src/scene/materialLibrary.ts). The quality
+    // tier is chosen once from the detected renderer / device hints (or ?materials=).
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    this.materials = new MaterialLibrary({
+      softwareRenderer: this.softwareRenderer,
+      deviceMemoryGb: typeof nav.deviceMemory === "number" ? nav.deviceMemory : null,
+      hardwareConcurrency: typeof nav.hardwareConcurrency === "number" ? nav.hardwareConcurrency : null,
+      search: typeof window !== "undefined" ? window.location.search : "",
+    });
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     const agx = (THREE as unknown as { AgXToneMapping?: THREE.ToneMapping }).AgXToneMapping;
@@ -216,7 +227,9 @@ export class ExhibitScene {
       const envScene = new RoomEnvironment();
       const envTexture = pmrem.fromScene(envScene, 0.04).texture;
       this.scene.environment = envTexture;
-      this.scene.environmentIntensity = 0.32;
+      // Raised from 0.32 when the material library was added: clearcoat / sheen / ior
+      // only read when the PMREM environment contributes a visible specular lobe.
+      this.scene.environmentIntensity = 0.48;
       pmrem.dispose();
     } catch {
       // Environment map is a refinement; lights below still provide a complete look.
@@ -330,6 +343,10 @@ export class ExhibitScene {
       const gltf: GLTF = await this.assets.loadZone(id);
       const content = gltf.scene;
       content.name = `${id}_content`;
+      // Upgrade the flattened GLB materials BEFORE inspection indexes the group,
+      // so InspectionController caches the MeshPhysicalMaterial instances and its
+      // highlight/dim clones derive from them.
+      this.materials.applyToZone(id, content);
       content.updateMatrixWorld(true);
       group.add(content);
       this.scene.add(group);
@@ -443,17 +460,51 @@ export class ExhibitScene {
         target: new THREE.Vector3(-1, -2.5, -0.5),
         fov: 36.9,
       };
-    }
-    const target = new THREE.Vector3(...blenderToThree(spec.target_bl));
-    const position = new THREE.Vector3(...blenderToThree(spec.pos_bl));
-    const aspect = this.width / Math.max(1, this.height);
-    if (aspect < 1) {
-      // Portrait viewports lose horizontal field of view; pull back a little so the
-      // specimen remains framed on phones.
-      const factor = Math.min(1.65, 1 + (1 - aspect) * 0.95);
-      position.sub(target).multiplyScalar(factor).add(target);
-    }
-    return { position, target, fov: fovFromLens(spec.lensMm) };
+                 }
+                 const target = new THREE.Vector3(...blenderToThree(spec.target_bl));
+                 const position = new THREE.Vector3(...blenderToThree(spec.pos_bl));
+                 // Keep the complete six-fibre silhouette clear of the fixed masthead on
+                 // desktop and the taller mobile stack. Small web-only framing nudges do
+                 // not change the scientific placement or the Blender camera spec.
+                 if (key === "phage_portrait") {
+                   target.y += 0.8;
+                   position.y += 0.8;
+                 } else if (key === "exploded_molecular") {
+                   // Small web-only margin so the uppermost capsid half and the
+                   // lowermost channel ring clear the fixed chrome on desktop.
+                   position.sub(target).multiplyScalar(1.12).add(target);
+                   target.y += 0.9;
+                   position.y += 0.9;
+                 } else if (key === "receptor_docking") {
+                   target.y -= 0.15;
+                   position.y -= 0.15;
+                 } else if (key === "therapeutic_pathway") {
+                   // The 54 mm hero lens fills a 16:9 plate edge to edge. On the web
+                   // the inspector panel covers the right fifth of the canvas, so back
+                   // off to the previous 42 mm-equivalent framing: all five step cards
+                   // and the evidence card stay clear of it.
+                   position.sub(target).multiplyScalar(54 / 42).add(target);
+                 }
+                 const aspect = this.width / Math.max(1, this.height);
+                 if (aspect < 1) {
+                   // Portrait viewports lose horizontal field of view; pull back a little so the
+                   // specimen remains framed on phones.
+                   let factor = Math.min(1.65, 1 + (1 - aspect) * 0.95);
+                   if (key === "therapeutic_pathway") {
+                     // The 84-unit display board is wider than the other subjects; it needs a
+                     // deeper pull-back or its near corners leave a phone frame.
+                     factor = Math.min(2.0, 1 + (1 - aspect) * 1.45);
+                   }
+                   position.sub(target).multiplyScalar(factor).add(target);
+                   if (key === "airway_overview") {
+                     // The localised plaque sits on the lower/back wall. In a tall phone frame
+                     // the control dock covers the lower third, so aim lower to lift the plaque
+                     // into the visible band between the masthead and the dock.
+                     target.y -= 2.2;
+                     position.y -= 2.2;
+                   }
+                 }
+                 return { position, target, fov: fovFromLens(spec.lensMm) };
   }
 
   private updateControlLimits(key: string): void {
@@ -545,8 +596,13 @@ export class ExhibitScene {
     const baseMaterials = this.inspection.getBaseMaterialsForInspect("matrix");
     const opacity = 0.16 + 0.56 * d;
     for (const material of baseMaterials) {
+      // Keep the exported translucent-gel hierarchy (e.g. EPS sheet 0.45 / socket 0.60)
+      // while the slider sets the overall level; materials authored opaque behave exactly
+      // as before (scale = 1, opacity = 0.16 + 0.56 * d).
+      const authored = typeof material.userData?.pfAuthoredOpacity === "number" ? material.userData.pfAuthoredOpacity : 1;
+      const opacityScale = authored < 1 ? authored / 0.42 : 1;
       material.transparent = true;
-      material.opacity = opacity;
+      material.opacity = Math.min(1, opacity * opacityScale);
       material.depthWrite = false;
       material.needsUpdate = true;
     }
@@ -697,6 +753,16 @@ export class ExhibitScene {
       softwareRenderer: this.softwareRenderer,
       pixelRatio: this.pixelRatio,
       size: [this.width, this.height] as [number, number],
+      materials: this.materials.getReport(),
+      renderer: {
+        drawCalls: this.renderer.info.render.calls,
+        triangles: this.renderer.info.render.triangles,
+        lines: this.renderer.info.render.lines,
+        points: this.renderer.info.render.points,
+        programs: this.renderer.info.programs?.length ?? 0,
+        geometries: this.renderer.info.memory.geometries,
+        textures: this.renderer.info.memory.textures,
+      },
       docking: this.docking.getInfo(),
       lytic: this.lytic.getInfo(),
       phase: this.dockState?.phase ?? null,
@@ -733,6 +799,7 @@ export class ExhibitScene {
     this.resizeObserver?.disconnect();
     this.controls.dispose();
     this.inspection.dispose();
+    this.materials.dispose();
     this.renderer.dispose();
   }
 }
