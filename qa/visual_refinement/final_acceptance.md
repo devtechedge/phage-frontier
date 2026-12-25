@@ -1,6 +1,9 @@
 # Final Acceptance Report - THE PHAGE FRONTIER Visual Refinement
 
-- **Branch:** `refine/phage-frontier-visual-quality` (base `main` = `6a0f6aa`).
+- **Branch:** `refine/phage-frontier-visual-quality` (base `main` = `6a0f6aa`),
+  pushed to `origin`. Commits: `669f0ce` (scene), `db14416` (web), `c57c61e`
+  (science), `f363616` (qa), `c781ff0` (docs). A final docs-only commit records
+  this acceptance line; `git log -1` on the branch gives the exact HEAD.
 - **Final canonical `.blend`:** `project/phage_frontier.blend`, 53,079,050 bytes,
   SHA-256 `57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43`
   (rebuilt 2026-12-25 22:15 IST with Blender 5.3.1 native ARM64).
