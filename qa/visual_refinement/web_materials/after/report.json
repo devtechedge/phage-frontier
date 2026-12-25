@@ -1,0 +1,2759 @@
+{
+  "label": "after",
+  "capturedAt": "2026-12-25T11:36:00.702Z",
+  "base": "http://localhost:4173",
+  "note": "Material-library build (src/scene/materialLibrary.ts) with the committed public/assets GLBs (biofilm.glb still the pre-refinement export: COLOR_0 present but white; M_Bacteria_Rod baseColorFactor 0.2/0.28/0.25).",
+  "playwright": {
+    "channel": "chrome",
+    "headless": true,
+    "args": [
+      "--use-angle=d3d11",
+      "--ignore-gpu-blocklist",
+      "--enable-gpu"
+    ],
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1
+  },
+  "biofilmGlbOverride": null,
+  "environment": {
+    "browserVersion": "159.0.8154.113",
+    "hardwareConcurrency": 8
+  },
+  "runs": [
+    {
+      "repeat": 0,
+      "wallMsToGoto": 6318,
+      "performanceNowAtHook": 1688,
+      "performanceNowAtAllAssetsLoaded": 1944,
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "assetStatuses": {
+        "airway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 27,
+          "meshes": 22,
+          "triangles": 404468,
+          "loadedBytes": 7311508
+        },
+        "biofilm": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 12,
+          "meshes": 10,
+          "triangles": 184632,
+          "loadedBytes": 3587504
+        },
+        "molecular": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 960,
+          "meshes": 930,
+          "triangles": 2018056,
+          "loadedBytes": 16861996
+        },
+        "pathway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 36,
+          "meshes": 34,
+          "triangles": 348768,
+          "loadedBytes": 8496932
+        },
+        "teaching": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 84,
+          "meshes": 68,
+          "triangles": 18080,
+          "loadedBytes": 208056
+        }
+      },
+      "firstFrame": {
+        "seconds": 2.5043,
+        "frames": 151,
+        "rafFps": 60.3,
+        "drawCalls": 3775,
+        "drawCallsPerFrame": 25,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.9,
+        "appFps": 60,
+        "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "materialsSummary": {
+        "tier": "high",
+        "tierSource": "auto",
+        "softwareRenderer": false,
+        "sourceMaterialInstances": 53,
+        "runtimeMaterialCount": 49,
+        "reusedRuntimeMaterials": 1015,
+        "unmapped": [],
+        "vertexColorMeshes": 5,
+        "vertexTintedMaterials": [
+          "M_Bacteria_Rod"
+        ]
+      },
+      "resources": [
+        {
+          "name": "/theme-boot.js",
+          "durationMs": 8,
+          "transferSize": 844,
+          "decodedBodySize": 544
+        },
+        {
+          "name": "/static/index-DcvG1ieS.js",
+          "durationMs": 14,
+          "transferSize": 57345,
+          "decodedBodySize": 192871
+        },
+        {
+          "name": "/static/three-vendor-YVVcnPhj.js",
+          "durationMs": 22,
+          "transferSize": 169896,
+          "decodedBodySize": 664582
+        },
+        {
+          "name": "/static/index-BptL-noF.css",
+          "durationMs": 10,
+          "transferSize": 11217,
+          "decodedBodySize": 55877
+        },
+        {
+          "name": "/assets/manifest.json",
+          "durationMs": 3,
+          "transferSize": 7703,
+          "decodedBodySize": 44827
+        },
+        {
+          "name": "/assets/airway.glb",
+          "durationMs": 38,
+          "transferSize": 7311808,
+          "decodedBodySize": 7311508
+        },
+        {
+          "name": "/assets/molecular.glb",
+          "durationMs": 778,
+          "transferSize": 16862296,
+          "decodedBodySize": 16861996
+        },
+        {
+          "name": "/assets/biofilm.glb",
+          "durationMs": 12,
+          "transferSize": 3587804,
+          "decodedBodySize": 3587504
+        },
+        {
+          "name": "/assets/pathway.glb",
+          "durationMs": 43,
+          "transferSize": 8497232,
+          "decodedBodySize": 8496932
+        },
+        {
+          "name": "/assets/teaching.glb",
+          "durationMs": 3,
+          "transferSize": 208356,
+          "decodedBodySize": 208056
+        }
+      ],
+      "logs": [
+        "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision"
+      ]
+    },
+    {
+      "repeat": 1,
+      "wallMsToGoto": 4963,
+      "performanceNowAtHook": 336,
+      "performanceNowAtAllAssetsLoaded": 584,
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "assetStatuses": {
+        "airway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 27,
+          "meshes": 22,
+          "triangles": 404468,
+          "loadedBytes": 7311508
+        },
+        "biofilm": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 12,
+          "meshes": 10,
+          "triangles": 184632,
+          "loadedBytes": 3587504
+        },
+        "molecular": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 960,
+          "meshes": 930,
+          "triangles": 2018056,
+          "loadedBytes": 16861996
+        },
+        "pathway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 36,
+          "meshes": 34,
+          "triangles": 348768,
+          "loadedBytes": 8496932
+        },
+        "teaching": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 84,
+          "meshes": 68,
+          "triangles": 18080,
+          "loadedBytes": 208056
+        }
+      },
+      "firstFrame": {
+        "seconds": 2.5138000000000003,
+        "frames": 147,
+        "rafFps": 58.5,
+        "drawCalls": 3675,
+        "drawCallsPerFrame": 25,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.9,
+        "appFps": 58.1,
+        "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "materialsSummary": {
+        "tier": "high",
+        "tierSource": "auto",
+        "softwareRenderer": false,
+        "sourceMaterialInstances": 53,
+        "runtimeMaterialCount": 49,
+        "reusedRuntimeMaterials": 1015,
+        "unmapped": [],
+        "vertexColorMeshes": 5,
+        "vertexTintedMaterials": [
+          "M_Bacteria_Rod"
+        ]
+      },
+      "resources": [
+        {
+          "name": "/theme-boot.js",
+          "durationMs": 11,
+          "transferSize": 844,
+          "decodedBodySize": 544
+        },
+        {
+          "name": "/static/index-DcvG1ieS.js",
+          "durationMs": 17,
+          "transferSize": 57345,
+          "decodedBodySize": 192871
+        },
+        {
+          "name": "/static/index-BptL-noF.css",
+          "durationMs": 14,
+          "transferSize": 11217,
+          "decodedBodySize": 55877
+        },
+        {
+          "name": "/static/three-vendor-YVVcnPhj.js",
+          "durationMs": 27,
+          "transferSize": 169896,
+          "decodedBodySize": 664582
+        },
+        {
+          "name": "/assets/manifest.json",
+          "durationMs": 7,
+          "transferSize": 7703,
+          "decodedBodySize": 44827
+        },
+        {
+          "name": "/assets/airway.glb",
+          "durationMs": 42,
+          "transferSize": 7311808,
+          "decodedBodySize": 7311508
+        },
+        {
+          "name": "/assets/molecular.glb",
+          "durationMs": 127,
+          "transferSize": 16862296,
+          "decodedBodySize": 16861996
+        },
+        {
+          "name": "/assets/biofilm.glb",
+          "durationMs": 15,
+          "transferSize": 3587804,
+          "decodedBodySize": 3587504
+        },
+        {
+          "name": "/assets/pathway.glb",
+          "durationMs": 50,
+          "transferSize": 8497232,
+          "decodedBodySize": 8496932
+        },
+        {
+          "name": "/assets/teaching.glb",
+          "durationMs": 5,
+          "transferSize": 208356,
+          "decodedBodySize": 208056
+        }
+      ],
+      "logs": []
+    },
+    {
+      "repeat": 2,
+      "wallMsToGoto": 4925,
+      "performanceNowAtHook": 324,
+      "performanceNowAtAllAssetsLoaded": 569,
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "assetStatuses": {
+        "airway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 27,
+          "meshes": 22,
+          "triangles": 404468,
+          "loadedBytes": 7311508
+        },
+        "biofilm": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 12,
+          "meshes": 10,
+          "triangles": 184632,
+          "loadedBytes": 3587504
+        },
+        "molecular": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 960,
+          "meshes": 930,
+          "triangles": 2018056,
+          "loadedBytes": 16861996
+        },
+        "pathway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 36,
+          "meshes": 34,
+          "triangles": 348768,
+          "loadedBytes": 8496932
+        },
+        "teaching": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 84,
+          "meshes": 68,
+          "triangles": 18080,
+          "loadedBytes": 208056
+        }
+      },
+      "firstFrame": {
+        "seconds": 2.5075000000001864,
+        "frames": 146,
+        "rafFps": 58.2,
+        "drawCalls": 3650,
+        "drawCallsPerFrame": 25,
+        "frameMsP50": 16.7,
+        "frameMsP95": 17,
+        "appFps": 58.1,
+        "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "materialsSummary": {
+        "tier": "high",
+        "tierSource": "auto",
+        "softwareRenderer": false,
+        "sourceMaterialInstances": 53,
+        "runtimeMaterialCount": 49,
+        "reusedRuntimeMaterials": 1015,
+        "unmapped": [],
+        "vertexColorMeshes": 5,
+        "vertexTintedMaterials": [
+          "M_Bacteria_Rod"
+        ]
+      },
+      "resources": [
+        {
+          "name": "/theme-boot.js",
+          "durationMs": 10,
+          "transferSize": 844,
+          "decodedBodySize": 544
+        },
+        {
+          "name": "/static/index-BptL-noF.css",
+          "durationMs": 13,
+          "transferSize": 11217,
+          "decodedBodySize": 55877
+        },
+        {
+          "name": "/static/index-DcvG1ieS.js",
+          "durationMs": 15,
+          "transferSize": 57345,
+          "decodedBodySize": 192871
+        },
+        {
+          "name": "/static/three-vendor-YVVcnPhj.js",
+          "durationMs": 25,
+          "transferSize": 169896,
+          "decodedBodySize": 664582
+        },
+        {
+          "name": "/assets/manifest.json",
+          "durationMs": 3,
+          "transferSize": 7703,
+          "decodedBodySize": 44827
+        },
+        {
+          "name": "/assets/airway.glb",
+          "durationMs": 31,
+          "transferSize": 7311808,
+          "decodedBodySize": 7311508
+        },
+        {
+          "name": "/assets/molecular.glb",
+          "durationMs": 126,
+          "transferSize": 16862296,
+          "decodedBodySize": 16861996
+        },
+        {
+          "name": "/assets/biofilm.glb",
+          "durationMs": 14,
+          "transferSize": 3587804,
+          "decodedBodySize": 3587504
+        },
+        {
+          "name": "/assets/pathway.glb",
+          "durationMs": 50,
+          "transferSize": 8497232,
+          "decodedBodySize": 8496932
+        },
+        {
+          "name": "/assets/teaching.glb",
+          "durationMs": 4,
+          "transferSize": 208356,
+          "decodedBodySize": 208056
+        }
+      ],
+      "logs": []
+    }
+  ],
+  "views": [
+    {
+      "id": "01-airway-overview",
+      "file": "qa/visual_refinement/web_materials/after/01-airway-overview.png",
+      "bytes": 630545,
+      "sha256": "06a89a24698598d7052b4216b97612c8aad34ae12c680f505b98a6f87b0131b3",
+      "perf": {
+        "rafFps": 60.3,
+        "drawCallsPerFrame": 25,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.9,
+        "appFps": 60
+      },
+      "activeCamera": "airway_overview",
+      "activeZone": "airway",
+      "camera": {
+        "position": [
+          14,
+          8,
+          21
+        ],
+        "target": [
+          -3,
+          -5,
+          -1
+        ],
+        "distance": 30.692,
+        "fov": 41.112
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 2
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "02-biofilm-surface",
+      "file": "qa/visual_refinement/web_materials/after/02-biofilm-surface.png",
+      "bytes": 739962,
+      "sha256": "1f7b28baa07332ff0a83b98f66ccda3fb802a9cc1d4d9c555bd24ae23bf49479",
+      "perf": {
+        "rafFps": 60.1,
+        "drawCallsPerFrame": 12,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.9,
+        "appFps": 60
+      },
+      "activeCamera": "biofilm_surface",
+      "activeZone": "biofilm",
+      "camera": {
+        "position": [
+          34,
+          38,
+          66
+        ],
+        "target": [
+          0,
+          9,
+          -2
+        ],
+        "distance": 81.37,
+        "fov": 29.242
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 4
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "03-phage-portrait",
+      "file": "qa/visual_refinement/web_materials/after/03-phage-portrait.png",
+      "bytes": 688678,
+      "sha256": "9e2d40a5aa753d234ebcd5a64f3935e45514f090f8400552ccd9c5bf41dbaeb1",
+      "perf": {
+        "rafFps": 60.3,
+        "drawCallsPerFrame": 693,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.9,
+        "appFps": 60
+      },
+      "activeCamera": "phage_portrait",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -43,
+          31,
+          62
+        ],
+        "target": [
+          -69,
+          5,
+          4.6
+        ],
+        "distance": 68.167,
+        "fov": 16.071
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 3
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "04-receptor-docking",
+      "file": "qa/visual_refinement/web_materials/after/04-receptor-docking.png",
+      "bytes": 558580,
+      "sha256": "b279c5a11bdf9efa5d5914b3917ae8d8cab924ffed3c34c59beda29d954552e3",
+      "perf": {
+        "rafFps": 60.3,
+        "drawCallsPerFrame": 695,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.9,
+        "appFps": 60
+      },
+      "activeCamera": "receptor_docking",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -30,
+          52,
+          88
+        ],
+        "target": [
+          -67,
+          8,
+          5
+        ],
+        "distance": 100.965,
+        "fov": 23.379
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 7
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "05-envelope-cross-section",
+      "file": "qa/visual_refinement/web_materials/after/05-envelope-cross-section.png",
+      "bytes": 716906,
+      "sha256": "f75403ec282bec6e79121278496ca9ec6882f9909117de1c03173085d4c32827",
+      "perf": {
+        "rafFps": 60.4,
+        "drawCallsPerFrame": 722,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.9,
+        "appFps": 60
+      },
+      "activeCamera": "envelope_cross_section",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -44,
+          10,
+          34
+        ],
+        "target": [
+          -68,
+          0.5,
+          3
+        ],
+        "distance": 40.339,
+        "fov": 25.989
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 4
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "06-exploded-molecular",
+      "file": "qa/visual_refinement/web_materials/after/06-exploded-molecular.png",
+      "bytes": 499305,
+      "sha256": "16baa851df37bca1b7de62380da62e1502abf1dac437d9c8518a66d690e6f01c",
+      "perf": {
+        "rafFps": 60.2,
+        "drawCallsPerFrame": 671,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "exploded_molecular",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -32,
+          40,
+          66
+        ],
+        "target": [
+          -66,
+          26,
+          4
+        ],
+        "distance": 72.083,
+        "fov": 28.072
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 1
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "07-therapeutic-pathway",
+      "file": "qa/visual_refinement/web_materials/after/07-therapeutic-pathway.png",
+      "bytes": 507078,
+      "sha256": "55178867a60c0b3dd608f8a7b8858bb640e17b3b7ce95715c7cadea651e02ab8",
+      "perf": {
+        "rafFps": 60.2,
+        "drawCallsPerFrame": 37,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "therapeutic_pathway",
+      "activeZone": "pathway",
+      "camera": {
+        "position": [
+          0,
+          38,
+          88
+        ],
+        "target": [
+          0,
+          3,
+          -2
+        ],
+        "distance": 96.566,
+        "fov": 31.891
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 0
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "08-teaching-lifecycle",
+      "file": "qa/visual_refinement/web_materials/after/08-teaching-lifecycle.png",
+      "bytes": 530172,
+      "sha256": "98b324175dc9a18764389ccb47e79914bfb396815b242ea5f7781ebda4b664d9",
+      "perf": {
+        "rafFps": 60.4,
+        "drawCallsPerFrame": 60,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.9,
+        "appFps": 60
+      },
+      "activeCamera": "teaching_lifecycle",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          235,
+          105,
+          190
+        ],
+        "target": [
+          165,
+          -18,
+          -95
+        ],
+        "distance": 318.204,
+        "fov": 26.991
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 1
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": true,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": true
+      }
+    },
+    {
+      "id": "09-inspection-capsid",
+      "file": "qa/visual_refinement/web_materials/after/09-inspection-capsid.png",
+      "bytes": 597564,
+      "sha256": "72d8cc712d592ca7d3ec171a5f31205e81f4ada1dadeb7c65c66adf1072ed5c1",
+      "perf": {
+        "rafFps": 60.2,
+        "drawCallsPerFrame": 1066,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "phage_portrait",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -43,
+          31,
+          62
+        ],
+        "target": [
+          -69,
+          5,
+          4.6
+        ],
+        "distance": 68.167,
+        "fov": 16.071
+      },
+      "inspection": {
+        "selected": "capsid",
+        "highlightedMeshes": 420,
+        "dimmedMeshes": 644,
+        "matchedIds": [
+          "capsid"
+        ],
+        "available": true
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 0
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "09b-inspection-outer-membrane",
+      "file": "qa/visual_refinement/web_materials/after/09b-inspection-outer-membrane.png",
+      "bytes": 685551,
+      "sha256": "719bfe93994d16f226d8c8d9b47fda026849b67f9adfad4c88a68924683fc019",
+      "perf": {
+        "rafFps": 34.5,
+        "drawCallsPerFrame": 1440,
+        "frameMsP50": 33.3,
+        "frameMsP95": 33.4,
+        "appFps": 34.8
+      },
+      "activeCamera": "envelope_cross_section",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -44,
+          10,
+          34
+        ],
+        "target": [
+          -68,
+          0.5,
+          3
+        ],
+        "distance": 40.339,
+        "fov": 25.989
+      },
+      "inspection": {
+        "selected": "outer_membrane",
+        "highlightedMeshes": 19,
+        "dimmedMeshes": 1045,
+        "matchedIds": [
+          "outer_membrane"
+        ],
+        "available": true
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 1
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "09c-inspection-matrix",
+      "file": "qa/visual_refinement/web_materials/after/09c-inspection-matrix.png",
+      "bytes": 745280,
+      "sha256": "0f94a7eb552c29ea239a240c1dba4298442ea881a6d61286b44099c0c1bdbd80",
+      "perf": {
+        "rafFps": 60.2,
+        "drawCallsPerFrame": 19,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "biofilm_surface",
+      "activeZone": "biofilm",
+      "camera": {
+        "position": [
+          34,
+          38,
+          66
+        ],
+        "target": [
+          0,
+          9,
+          -2
+        ],
+        "distance": 81.37,
+        "fov": 29.242
+      },
+      "inspection": {
+        "selected": "matrix",
+        "highlightedMeshes": 3,
+        "dimmedMeshes": 1061,
+        "matchedIds": [
+          "matrix"
+        ],
+        "available": true
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 1
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    }
+  ],
+  "inspection": {
+    "beforeInspect": {
+      "selected": null,
+      "highlightedMeshes": 0,
+      "dimmedMeshes": 0,
+      "matchedIds": [],
+      "available": false
+    },
+    "duringInspect": {
+      "selected": "capsid",
+      "highlightedMeshes": 420,
+      "dimmedMeshes": 644,
+      "matchedIds": [
+        "capsid"
+      ],
+      "available": true
+    },
+    "afterInspect": {
+      "selected": null,
+      "highlightedMeshes": 0,
+      "dimmedMeshes": 0,
+      "matchedIds": [],
+      "available": false
+    }
+  },
+  "density": {
+    "density": 0.85,
+    "expectedMatrixOpacity": 0.636,
+    "matrixMaterials": [
+      {
+        "name": "M_Biofilm_Matrix",
+        "variant": "base",
+        "transparent": true,
+        "opacity": 0.636,
+        "depthWrite": false
+      },
+      {
+        "name": "M_Flagellum",
+        "variant": "eps-strands",
+        "transparent": true,
+        "opacity": 0.636,
+        "depthWrite": false
+      },
+      {
+        "name": "M_Flagellum",
+        "variant": "flagella",
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true
+      }
+    ]
+  },
+  "renderer": {
+    "drawCalls": 13,
+    "triangles": 224004,
+    "lines": 0,
+    "points": 0,
+    "programs": 20,
+    "geometries": 133,
+    "textures": 14
+  },
+  "hookExtraWithoutMaterials": {
+    "toneMapping": "AgX",
+    "softwareRenderer": false,
+    "pixelRatio": 1,
+    "size": [
+      1440,
+      900
+    ],
+    "renderer": {
+      "drawCalls": 13,
+      "triangles": 224004,
+      "lines": 0,
+      "points": 0,
+      "programs": 20,
+      "geometries": 133,
+      "textures": 14
+    },
+    "docking": {
+      "rootFound": true,
+      "rootSource": "glb",
+      "position": [
+        -68.0591308314022,
+        11.306797548029728,
+        6.1940062478609885
+      ],
+      "quaternion": [
+        0.8949466435898696,
+        -0.05289151835680614,
+        0.4407489270056664,
+        -0.044870655850926255
+      ],
+      "fibres": 6,
+      "morphTargets": [
+        "Bind_Pilus",
+        "Miss_Unbound"
+      ],
+      "dnaPacked": true,
+      "dnaDelivery": true,
+      "coreChannel": true,
+      "cocktailNodes": 2,
+      "piliFull": true,
+      "piliReduced": true,
+      "exploded": false,
+      "explodeNodes": 10,
+      "sectionPartsHidden": 202
+    },
+    "lytic": {
+      "bound": true,
+      "teachingNodes": 54,
+      "attaching": 8,
+      "progeny": 14,
+      "synth": 28,
+      "patches": 4,
+      "source": "glb"
+    },
+    "phase": "polar_surface_docking",
+    "lyticPhase": "Lysis and progeny release",
+    "snapshot": {
+      "phase": "ready",
+      "error": null,
+      "loadingPercent": 100,
+      "loadingStatus": "Specimen ready",
+      "ready": true,
+      "activeDrawer": null,
+      "notesOpen": false,
+      "evidenceOpen": false,
+      "inspectorCollapsed": false
+    }
+  },
+  "materialReport": {
+    "tier": "high",
+    "tierSource": "auto",
+    "softwareRenderer": false,
+    "deviceMemoryGb": 16,
+    "hardwareConcurrency": 8,
+    "reasons": [
+      "hardware WebGL renderer with sufficient memory and cores"
+    ],
+    "reductions": [
+      "no real transmission pass: hydrated gels use alpha blend + clearcoat/sheen instead of KHR_materials_transmission"
+    ],
+    "transmission": false,
+    "sourceMaterialInstances": 53,
+    "runtimeMaterialCount": 49,
+    "reusedRuntimeMaterials": 1015,
+    "unmapped": [],
+    "vertexTintedMaterials": [
+      "M_Bacteria_Rod"
+    ],
+    "vertexColorMeshes": 5,
+    "families": {
+      "pathway_board": 7,
+      "airway_mucus": 2,
+      "biofilm_rod": 2,
+      "biofilm_matrix": 1,
+      "airway_tissue": 7,
+      "host_cytoplasm": 2,
+      "virion_genome": 1,
+      "biofilm_matrix_strands": 1,
+      "biofilm_filament": 1,
+      "host_inner_membrane": 2,
+      "virion_adaptor": 1,
+      "virion_capsid": 1,
+      "virion_tail_channel": 1,
+      "virion_core": 3,
+      "virion_tail": 2,
+      "virion_decoration": 2,
+      "virion_fibre": 2,
+      "virion_portal": 1,
+      "host_outer_membrane": 3,
+      "pathway_colony": 1,
+      "airway_rod": 1,
+      "host_peptidoglycan": 1,
+      "host_pilus": 2,
+      "teaching_schematic": 2
+    },
+    "zones": {
+      "airway": {
+        "meshes": 22,
+        "upgradedMeshes": 22,
+        "preservedMeshes": 0,
+        "vertexColorMeshes": 0,
+        "runtimeMaterials": [
+          "M_Aerosol_Droplet",
+          "M_Airway_Biofilm_Plaque",
+          "M_Biofilm_Matrix",
+          "M_Cilia",
+          "M_Epithelium_CutEdge",
+          "M_Epithelium_Wet",
+          "M_Goblet_Cell",
+          "M_Mucus_Gel",
+          "M_Neutrophil_Bg",
+          "M_OuterMembrane_Porin",
+          "M_SmoothMuscle",
+          "M_Submucosa"
+        ],
+        "unmapped": []
+      },
+      "molecular": {
+        "meshes": 930,
+        "upgradedMeshes": 930,
+        "preservedMeshes": 0,
+        "vertexColorMeshes": 0,
+        "runtimeMaterials": [
+          "M_Cytoplasm",
+          "M_DNA_Genome",
+          "M_InnerMembrane",
+          "M_InnerMembrane_CutFace",
+          "M_LUZ19_Adaptor_gp33",
+          "M_LUZ19_Capsid_gp32",
+          "M_LUZ19_Channel_gp29",
+          "M_LUZ19_Core_Cap_gp37",
+          "M_LUZ19_Core_Middle_gp36",
+          "M_LUZ19_Core_Scaffold_gp35",
+          "M_LUZ19_Crown_gp38",
+          "M_LUZ19_Decor_gp47",
+          "M_LUZ19_Decor_gp48",
+          "M_LUZ19_Fibre_DistalTip",
+          "M_LUZ19_Fibre_Protein",
+          "M_LUZ19_Nozzle_gp34",
+          "M_LUZ19_Portal_gp30",
+          "M_OuterMembrane_CutFace",
+          "M_OuterMembrane_LPS",
+          "M_OuterMembrane_Porin",
+          "M_Peptidoglycan",
+          "M_Ribosome",
+          "M_Secretin_Pore",
+          "M_TypeIV_Pilus"
+        ],
+        "unmapped": []
+      },
+      "biofilm": {
+        "meshes": 10,
+        "upgradedMeshes": 10,
+        "preservedMeshes": 0,
+        "vertexColorMeshes": 5,
+        "runtimeMaterials": [
+          "M_Bacteria_Rod",
+          "M_Biofilm_Matrix",
+          "M_Flagellum",
+          "M_Mucus_Gel",
+          "M_TypeIV_Pilus"
+        ],
+        "unmapped": []
+      },
+      "pathway": {
+        "meshes": 34,
+        "upgradedMeshes": 34,
+        "preservedMeshes": 0,
+        "vertexColorMeshes": 0,
+        "runtimeMaterials": [
+          "M_Accent_Teal",
+          "M_Accent_Terracotta",
+          "M_Agar_Schematic",
+          "M_OuterMembrane_LPS",
+          "M_Plaque_Alabaster",
+          "M_Plaque_Clear_Zone",
+          "M_Plinth_Basalt",
+          "M_Text_Ink"
+        ],
+        "unmapped": []
+      },
+      "teaching": {
+        "meshes": 68,
+        "upgradedMeshes": 68,
+        "preservedMeshes": 0,
+        "vertexColorMeshes": 0,
+        "runtimeMaterials": [
+          "M_LUZ19_Fibre_Protein",
+          "M_OuterMembrane_LPS",
+          "M_Teaching_Phage_Schematic",
+          "M_Teaching_Synthesis"
+        ],
+        "unmapped": []
+      }
+    },
+    "materials": [
+      {
+        "name": "M_Accent_Teal",
+        "family": "pathway_board",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 4,
+        "zones": [
+          "pathway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#76b1b5",
+        "roughness": 0.26,
+        "metalness": 0,
+        "clearcoat": 0.58,
+        "clearcoatRoughness": 0.14,
+        "sheen": 0.12,
+        "sheenRoughness": 0.55,
+        "sheenColor": "#cdeeee",
+        "ior": 1.48,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.42,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Accent_Terracotta",
+        "family": "pathway_board",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "pathway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#d4a289",
+        "roughness": 0.32,
+        "metalness": 0,
+        "clearcoat": 0.46,
+        "clearcoatRoughness": 0.18,
+        "sheen": 0.14,
+        "sheenRoughness": 0.58,
+        "sheenColor": "#ffe1d2",
+        "ior": 1.48,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.32,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Aerosol_Droplet",
+        "family": "airway_mucus",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#f6fcff",
+        "roughness": 0.02,
+        "metalness": 0,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.02,
+        "sheen": 0.12,
+        "sheenRoughness": 0.4,
+        "sheenColor": "#eefaff",
+        "ior": 1.333,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 2,
+        "transparent": true,
+        "opacity": 0.4,
+        "depthWrite": false,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Agar_Schematic",
+        "family": "pathway_board",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "pathway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#ddd1b5",
+        "roughness": 0.64,
+        "metalness": 0,
+        "clearcoat": 0.14,
+        "clearcoatRoughness": 0.38,
+        "sheen": 0.18,
+        "sheenRoughness": 0.7,
+        "sheenColor": "#f1e6c8",
+        "ior": 1.45,
+        "specularIntensity": 0.86,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.02,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Airway_Biofilm_Plaque",
+        "family": "biofilm_rod",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#6c897c",
+        "roughness": 0.36,
+        "metalness": 0,
+        "clearcoat": 0.42,
+        "clearcoatRoughness": 0.2,
+        "sheen": 0.26,
+        "sheenRoughness": 0.68,
+        "sheenColor": "#cfe0c6",
+        "ior": 1.44,
+        "specularIntensity": 0.96,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.3,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Bacteria_Rod",
+        "family": "biofilm_rod",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 5,
+        "zones": [
+          "biofilm"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#7c9089",
+        "roughness": 0.44,
+        "metalness": 0,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.28,
+        "sheen": 0.3,
+        "sheenRoughness": 0.7,
+        "sheenColor": "#cfe3cd",
+        "ior": 1.45,
+        "specularIntensity": 0.92,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.22,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": true
+      },
+      {
+        "name": "M_Biofilm_Matrix",
+        "family": "biofilm_matrix",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "airway",
+          "biofilm"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#cbd4c4",
+        "roughness": 0.08,
+        "metalness": 0,
+        "clearcoat": 0.52,
+        "clearcoatRoughness": 0.1,
+        "sheen": 0.34,
+        "sheenRoughness": 0.55,
+        "sheenColor": "#e9e3b6",
+        "ior": 1.34,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.45,
+        "transparent": true,
+        "opacity": 0.42,
+        "depthWrite": false,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Cilia",
+        "family": "airway_tissue",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 8,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#f1dfd4",
+        "roughness": 0.26,
+        "metalness": 0,
+        "clearcoat": 0.46,
+        "clearcoatRoughness": 0.18,
+        "sheen": 0.38,
+        "sheenRoughness": 0.64,
+        "sheenColor": "#ffe8dc",
+        "ior": 1.42,
+        "specularIntensity": 0.98,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.36,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Cytoplasm",
+        "family": "host_cytoplasm",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 4,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#bcb19b",
+        "roughness": 0.64,
+        "metalness": 0,
+        "clearcoat": 0.06,
+        "clearcoatRoughness": 0.5,
+        "sheen": 0.36,
+        "sheenRoughness": 0.78,
+        "sheenColor": "#dccdaa",
+        "ior": 1.42,
+        "specularIntensity": 0.78,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 0.9,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_DNA_Genome",
+        "family": "virion_genome",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#eaca76",
+        "roughness": 0.4,
+        "metalness": 0,
+        "clearcoat": 0.24,
+        "clearcoatRoughness": 0.3,
+        "sheen": 0.2,
+        "sheenRoughness": 0.68,
+        "sheenColor": "#ffe2a8",
+        "ior": 1.47,
+        "specularIntensity": 1,
+        "emissive": "#f0a63c",
+        "emissiveIntensity": 0.42,
+        "envMapIntensity": 1.06,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Epithelium_CutEdge",
+        "family": "airway_tissue",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#c4766f",
+        "roughness": 0.5,
+        "metalness": 0,
+        "clearcoat": 0.22,
+        "clearcoatRoughness": 0.32,
+        "sheen": 0.22,
+        "sheenRoughness": 0.68,
+        "sheenColor": "#ffd0c0",
+        "ior": 1.4,
+        "specularIntensity": 0.9,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.05,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Epithelium_Wet",
+        "family": "airway_tissue",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#d48981",
+        "roughness": 0.22,
+        "metalness": 0,
+        "clearcoat": 0.74,
+        "clearcoatRoughness": 0.08,
+        "sheen": 0.3,
+        "sheenRoughness": 0.58,
+        "sheenColor": "#ffd9c8",
+        "ior": 1.4,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.55,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Flagellum",
+        "family": "biofilm_matrix_strands",
+        "variant": "eps-strands",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "biofilm"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#bcc2ba",
+        "roughness": 0.22,
+        "metalness": 0,
+        "clearcoat": 0.42,
+        "clearcoatRoughness": 0.16,
+        "sheen": 0.36,
+        "sheenRoughness": 0.82,
+        "sheenColor": "#e9e3b6",
+        "ior": 1.44,
+        "specularIntensity": 0.92,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.32,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Flagellum",
+        "family": "biofilm_filament",
+        "variant": "flagella",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "biofilm"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#bcc2ba",
+        "roughness": 0.7,
+        "metalness": 0,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0,
+        "sheen": 0.28,
+        "sheenRoughness": 0.82,
+        "sheenColor": "#e4e8df",
+        "ior": 1.44,
+        "specularIntensity": 0.8,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 0.96,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Goblet_Cell",
+        "family": "airway_tissue",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#ecddce",
+        "roughness": 0.18,
+        "metalness": 0,
+        "clearcoat": 0.7,
+        "clearcoatRoughness": 0.08,
+        "sheen": 0.32,
+        "sheenRoughness": 0.56,
+        "sheenColor": "#ffe8d4",
+        "ior": 1.4,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.6,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_InnerMembrane",
+        "family": "host_inner_membrane",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#dfd6bc",
+        "roughness": 0.2,
+        "metalness": 0,
+        "clearcoat": 0.74,
+        "clearcoatRoughness": 0.1,
+        "sheen": 0.26,
+        "sheenRoughness": 0.55,
+        "sheenColor": "#ffe8c9",
+        "ior": 1.46,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.72,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_InnerMembrane_CutFace",
+        "family": "host_inner_membrane",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#efe5c8",
+        "roughness": 0.5,
+        "metalness": 0,
+        "clearcoat": 0.2,
+        "clearcoatRoughness": 0.36,
+        "sheen": 0.24,
+        "sheenRoughness": 0.65,
+        "sheenColor": "#ffe8c9",
+        "ior": 1.45,
+        "specularIntensity": 0.9,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.12,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Adaptor_gp33",
+        "family": "virion_adaptor",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 15,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#e5d7b8",
+        "roughness": 0.34,
+        "metalness": 0,
+        "clearcoat": 0.34,
+        "clearcoatRoughness": 0.24,
+        "sheen": 0.18,
+        "sheenRoughness": 0.64,
+        "sheenColor": "#ffe8c4",
+        "ior": 1.48,
+        "specularIntensity": 0.98,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.38,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Capsid_gp32",
+        "family": "virion_capsid",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 420,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#b3d3d3",
+        "roughness": 0.42,
+        "metalness": 0,
+        "clearcoat": 0.22,
+        "clearcoatRoughness": 0.34,
+        "sheen": 0.36,
+        "sheenRoughness": 0.68,
+        "sheenColor": "#d8ece6",
+        "ior": 1.46,
+        "specularIntensity": 0.92,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.32,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Channel_gp29",
+        "family": "virion_tail_channel",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 6,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#90babd",
+        "roughness": 0.24,
+        "metalness": 0,
+        "clearcoat": 0.36,
+        "clearcoatRoughness": 0.18,
+        "sheen": 0.16,
+        "sheenRoughness": 0.58,
+        "sheenColor": "#a9e0e6",
+        "ior": 1.47,
+        "specularIntensity": 1,
+        "emissive": "#062226",
+        "emissiveIntensity": 0.5,
+        "envMapIntensity": 1.55,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Core_Cap_gp37",
+        "family": "virion_core",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 8,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#d3a08e",
+        "roughness": 0.44,
+        "metalness": 0,
+        "clearcoat": 0.22,
+        "clearcoatRoughness": 0.3,
+        "sheen": 0.28,
+        "sheenRoughness": 0.68,
+        "sheenColor": "#f6bca1",
+        "ior": 1.46,
+        "specularIntensity": 1,
+        "emissive": "#2c120a",
+        "emissiveIntensity": 0.28,
+        "envMapIntensity": 1.24,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Core_Middle_gp36",
+        "family": "virion_core",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 24,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#e6c2ad",
+        "roughness": 0.5,
+        "metalness": 0,
+        "clearcoat": 0.16,
+        "clearcoatRoughness": 0.34,
+        "sheen": 0.28,
+        "sheenRoughness": 0.7,
+        "sheenColor": "#f8c5a6",
+        "ior": 1.45,
+        "specularIntensity": 1,
+        "emissive": "#2a140b",
+        "emissiveIntensity": 0.22,
+        "envMapIntensity": 1.18,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Core_Scaffold_gp35",
+        "family": "virion_core",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 16,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#dfb19b",
+        "roughness": 0.56,
+        "metalness": 0,
+        "clearcoat": 0.12,
+        "clearcoatRoughness": 0.38,
+        "sheen": 0.26,
+        "sheenRoughness": 0.72,
+        "sheenColor": "#f6c9b0",
+        "ior": 1.44,
+        "specularIntensity": 0.86,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.14,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Crown_gp38",
+        "family": "virion_tail",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 18,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#dacab3",
+        "roughness": 0.31,
+        "metalness": 0,
+        "clearcoat": 0.38,
+        "clearcoatRoughness": 0.22,
+        "sheen": 0.2,
+        "sheenRoughness": 0.6,
+        "sheenColor": "#ffe7c8",
+        "ior": 1.47,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.42,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Decor_gp47",
+        "family": "virion_decoration",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 120,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#e5e7d6",
+        "roughness": 0.54,
+        "metalness": 0,
+        "clearcoat": 0.14,
+        "clearcoatRoughness": 0.44,
+        "sheen": 0.4,
+        "sheenRoughness": 0.76,
+        "sheenColor": "#fff2da",
+        "ior": 1.45,
+        "specularIntensity": 0.9,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.2,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Decor_gp48",
+        "family": "virion_decoration",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 241,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#cee3da",
+        "roughness": 0.5,
+        "metalness": 0,
+        "clearcoat": 0.16,
+        "clearcoatRoughness": 0.42,
+        "sheen": 0.42,
+        "sheenRoughness": 0.74,
+        "sheenColor": "#e8f5e6",
+        "ior": 1.45,
+        "specularIntensity": 0.9,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.24,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Fibre_DistalTip",
+        "family": "virion_fibre",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 6,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#ddd1bf",
+        "roughness": 0.66,
+        "metalness": 0,
+        "clearcoat": 0.05,
+        "clearcoatRoughness": 0.5,
+        "sheen": 0.32,
+        "sheenRoughness": 0.8,
+        "sheenColor": "#f7e8cf",
+        "ior": 1.44,
+        "specularIntensity": 0.82,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.04,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Fibre_Protein",
+        "family": "virion_fibre",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 22,
+        "zones": [
+          "molecular",
+          "teaching"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#edebe3",
+        "roughness": 0.72,
+        "metalness": 0,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0,
+        "sheen": 0.3,
+        "sheenRoughness": 0.82,
+        "sheenColor": "#f4f1e6",
+        "ior": 1.44,
+        "specularIntensity": 0.8,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 0.98,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Nozzle_gp34",
+        "family": "virion_tail",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 6,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#b5cddd",
+        "roughness": 0.27,
+        "metalness": 0,
+        "clearcoat": 0.46,
+        "clearcoatRoughness": 0.18,
+        "sheen": 0.18,
+        "sheenRoughness": 0.58,
+        "sheenColor": "#d6e6f5",
+        "ior": 1.48,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.5,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_LUZ19_Portal_gp30",
+        "family": "virion_portal",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 12,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#dfcbaf",
+        "roughness": 0.3,
+        "metalness": 0,
+        "clearcoat": 0.42,
+        "clearcoatRoughness": 0.2,
+        "sheen": 0.2,
+        "sheenRoughness": 0.58,
+        "sheenColor": "#ffe0b5",
+        "ior": 1.48,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.45,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Mucus_Gel",
+        "family": "airway_mucus",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "airway",
+          "biofilm"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#e7ddbf",
+        "roughness": 0.05,
+        "metalness": 0,
+        "clearcoat": 0.72,
+        "clearcoatRoughness": 0.06,
+        "sheen": 0.38,
+        "sheenRoughness": 0.5,
+        "sheenColor": "#fff0c9",
+        "ior": 1.36,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.65,
+        "transparent": true,
+        "opacity": 0.55,
+        "depthWrite": false,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Neutrophil_Bg",
+        "family": "airway_tissue",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#d4c5c8",
+        "roughness": 0.44,
+        "metalness": 0,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.28,
+        "sheen": 0.32,
+        "sheenRoughness": 0.68,
+        "sheenColor": "#eed6da",
+        "ior": 1.4,
+        "specularIntensity": 0.92,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.1,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_OuterMembrane_CutFace",
+        "family": "host_outer_membrane",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 4,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#c8d4b5",
+        "roughness": 0.52,
+        "metalness": 0,
+        "clearcoat": 0.16,
+        "clearcoatRoughness": 0.4,
+        "sheen": 0.2,
+        "sheenRoughness": 0.7,
+        "sheenColor": "#e2ead3",
+        "ior": 1.46,
+        "specularIntensity": 0.9,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.08,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_OuterMembrane_LPS",
+        "family": "host_outer_membrane",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 8,
+        "zones": [
+          "molecular",
+          "teaching"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#a0af9b",
+        "roughness": 0.2,
+        "metalness": 0,
+        "clearcoat": 0.82,
+        "clearcoatRoughness": 0.1,
+        "sheen": 0.2,
+        "sheenRoughness": 0.58,
+        "sheenColor": "#d9e8cf",
+        "ior": 1.47,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.75,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_OuterMembrane_LPS",
+        "family": "pathway_colony",
+        "variant": "pathway-colony",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "pathway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#a0af9b",
+        "roughness": 0.54,
+        "metalness": 0,
+        "clearcoat": 0.2,
+        "clearcoatRoughness": 0.32,
+        "sheen": 0.16,
+        "sheenRoughness": 0.58,
+        "sheenColor": "#d9e8cf",
+        "ior": 1.47,
+        "specularIntensity": 0.88,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.04,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_OuterMembrane_Porin",
+        "family": "airway_rod",
+        "variant": "airway-rods",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#b3c4ad",
+        "roughness": 0.44,
+        "metalness": 0,
+        "clearcoat": 0.32,
+        "clearcoatRoughness": 0.28,
+        "sheen": 0.3,
+        "sheenRoughness": 0.6,
+        "sheenColor": "#cfe3cd",
+        "ior": 1.47,
+        "specularIntensity": 0.92,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.22,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_OuterMembrane_Porin",
+        "family": "host_outer_membrane",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#b3c4ad",
+        "roughness": 0.3,
+        "metalness": 0,
+        "clearcoat": 0.62,
+        "clearcoatRoughness": 0.14,
+        "sheen": 0.16,
+        "sheenRoughness": 0.6,
+        "sheenColor": "#d9e8cf",
+        "ior": 1.47,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.62,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Peptidoglycan",
+        "family": "host_peptidoglycan",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 6,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#e7e1cb",
+        "roughness": 0.58,
+        "metalness": 0,
+        "clearcoat": 0.2,
+        "clearcoatRoughness": 0.36,
+        "sheen": 0.46,
+        "sheenRoughness": 0.72,
+        "sheenColor": "#f2ead2",
+        "ior": 1.46,
+        "specularIntensity": 0.92,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.15,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Plaque_Alabaster",
+        "family": "pathway_board",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 15,
+        "zones": [
+          "pathway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#f1ede5",
+        "roughness": 0.42,
+        "metalness": 0,
+        "clearcoat": 0.38,
+        "clearcoatRoughness": 0.26,
+        "sheen": 0.16,
+        "sheenRoughness": 0.6,
+        "sheenColor": "#fff8ea",
+        "ior": 1.48,
+        "specularIntensity": 0.98,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.24,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Plaque_Clear_Zone",
+        "family": "pathway_board",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 3,
+        "zones": [
+          "pathway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#efead6",
+        "roughness": 0.08,
+        "metalness": 0,
+        "clearcoat": 0.8,
+        "clearcoatRoughness": 0.08,
+        "sheen": 0.14,
+        "sheenRoughness": 0.5,
+        "sheenColor": "#fff7dc",
+        "ior": 1.36,
+        "specularIntensity": 1,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.6,
+        "transparent": true,
+        "opacity": 0.8,
+        "depthWrite": false,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Plinth_Basalt",
+        "family": "pathway_board",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "pathway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#4b575d",
+        "roughness": 0.38,
+        "metalness": 0.06,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.3,
+        "sheen": 0.1,
+        "sheenRoughness": 0.6,
+        "sheenColor": "#aab6b8",
+        "ior": 1.5,
+        "specularIntensity": 0.96,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.25,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Ribosome",
+        "family": "host_cytoplasm",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#ddd8cb",
+        "roughness": 0.68,
+        "metalness": 0,
+        "clearcoat": 0.05,
+        "clearcoatRoughness": 0.5,
+        "sheen": 0.26,
+        "sheenRoughness": 0.8,
+        "sheenColor": "#f0e9d4",
+        "ior": 1.44,
+        "specularIntensity": 0.78,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 0.9,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Secretin_Pore",
+        "family": "host_pilus",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 1,
+        "zones": [
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#dac8aa",
+        "roughness": 0.32,
+        "metalness": 0,
+        "clearcoat": 0.36,
+        "clearcoatRoughness": 0.22,
+        "sheen": 0.16,
+        "sheenRoughness": 0.6,
+        "sheenColor": "#ffe4bd",
+        "ior": 1.47,
+        "specularIntensity": 0.96,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.38,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_SmoothMuscle",
+        "family": "airway_tissue",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#bc7976",
+        "roughness": 0.48,
+        "metalness": 0,
+        "clearcoat": 0.26,
+        "clearcoatRoughness": 0.3,
+        "sheen": 0.22,
+        "sheenRoughness": 0.68,
+        "sheenColor": "#ffd3c7",
+        "ior": 1.42,
+        "specularIntensity": 0.92,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.1,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Submucosa",
+        "family": "airway_tissue",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 2,
+        "zones": [
+          "airway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#cead99",
+        "roughness": 0.56,
+        "metalness": 0,
+        "clearcoat": 0.16,
+        "clearcoatRoughness": 0.36,
+        "sheen": 0.26,
+        "sheenRoughness": 0.72,
+        "sheenColor": "#f2d5c0",
+        "ior": 1.4,
+        "specularIntensity": 0.88,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.02,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Teaching_Phage_Schematic",
+        "family": "teaching_schematic",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 22,
+        "zones": [
+          "teaching"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#c5dddb",
+        "roughness": 0.38,
+        "metalness": 0,
+        "clearcoat": 0.3,
+        "clearcoatRoughness": 0.28,
+        "sheen": 0.28,
+        "sheenRoughness": 0.68,
+        "sheenColor": "#dff0ee",
+        "ior": 1.45,
+        "specularIntensity": 0.94,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 1.24,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Teaching_Synthesis",
+        "family": "teaching_schematic",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 28,
+        "zones": [
+          "teaching"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#ecd795",
+        "roughness": 0.34,
+        "metalness": 0,
+        "clearcoat": 0.34,
+        "clearcoatRoughness": 0.24,
+        "sheen": 0.22,
+        "sheenRoughness": 0.62,
+        "sheenColor": "#ffe6b0",
+        "ior": 1.46,
+        "specularIntensity": 0.96,
+        "emissive": "#3a2a0c",
+        "emissiveIntensity": 0.26,
+        "envMapIntensity": 1.32,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_Text_Ink",
+        "family": "pathway_board",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 6,
+        "zones": [
+          "pathway"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#55656c",
+        "roughness": 0.62,
+        "metalness": 0,
+        "clearcoat": 0.08,
+        "clearcoatRoughness": 0.5,
+        "sheen": 0.06,
+        "sheenRoughness": 0.7,
+        "sheenColor": "#c8d2da",
+        "ior": 1.5,
+        "specularIntensity": 0.7,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 0.82,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      },
+      {
+        "name": "M_TypeIV_Pilus",
+        "family": "host_pilus",
+        "variant": "base",
+        "tier": "high",
+        "meshes": 3,
+        "zones": [
+          "biofilm",
+          "molecular"
+        ],
+        "type": "MeshPhysicalMaterial",
+        "color": "#e5ded0",
+        "roughness": 0.66,
+        "metalness": 0,
+        "clearcoat": 0.05,
+        "clearcoatRoughness": 0.5,
+        "sheen": 0.3,
+        "sheenRoughness": 0.8,
+        "sheenColor": "#f6efdc",
+        "ior": 1.44,
+        "specularIntensity": 0.84,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "envMapIntensity": 0.98,
+        "transparent": false,
+        "opacity": 1,
+        "depthWrite": true,
+        "side": "double",
+        "vertexColors": false
+      }
+    ]
+  },
+  "consoleLogsFirstRun": [
+    "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision"
+  ]
+}

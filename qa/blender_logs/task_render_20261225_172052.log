@@ -1,0 +1,36 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views all --profile standard
+STARTED: 2026-12-25T11:50:52Z
+00:01.516  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- airway_overview [standard] 1280x720 36 spp state={} zone=airway -> <REPO>\renders\standard\airway_overview.png
+00:02.937  cycles           | WARNING CUEW initialization failed: Error opening the library
+01:29.187  render           | Saved: '<REPO>\renders\standard\airway_overview.tmp_render.png'
+[render] airway_overview: ok=True seconds=86.257 peakMb=1473.4 mean=0.3853 std=0.2004 bytes=996366 exposure=0.0
+[render] --- biofilm_surface [standard] 1280x720 36 spp state={} zone=biofilm -> <REPO>\renders\standard\biofilm_surface.png
+02:16.781  render           | Saved: '<REPO>\renders\standard\biofilm_surface.tmp_render.png'
+[render] biofilm_surface: ok=True seconds=47.233 peakMb=1534.5 mean=0.2798 std=0.1503 bytes=1045084 exposure=0.0
+[render] --- phage_portrait [standard] 1280x720 36 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\standard\phage_portrait.png
+02:41.344  render           | Saved: '<REPO>\renders\standard\phage_portrait.tmp_render.png'
+[render] phage_portrait: ok=True seconds=24.167 peakMb=1594.2 mean=0.4149 std=0.3131 bytes=862190 exposure=0.0
+[render] --- receptor_docking [standard] 1280x720 36 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\standard\receptor_docking.png
+03:01.656  render           | Saved: '<REPO>\renders\standard\receptor_docking.tmp_render.png'
+[render] receptor_docking: ok=True seconds=19.97 peakMb=1596.7 mean=0.3637 std=0.3115 bytes=742304 exposure=0.0
+[render] --- envelope_cross_section [standard] 1280x720 36 spp state={'dock_u': 0.86} zone=molecular -> <REPO>\renders\standard\envelope_cross_section.png
+03:32.953  render           | Saved: '<REPO>\renders\standard\envelope_cross_section.tmp_render.png'
+[render] envelope_cross_section: ok=True seconds=30.916 peakMb=1596.7 mean=0.3416 std=0.3026 bytes=955026 exposure=0.0
+[render] --- exploded_molecular [standard] 1280x720 36 spp state={'explode_luz19': 1.0} zone=molecular -> <REPO>\renders\standard\exploded_molecular.png
+03:41.469  render           | Saved: '<REPO>\renders\standard\exploded_molecular.tmp_render.png'
+[render] exploded_molecular: ok=True seconds=8.129 peakMb=1596.7 mean=0.1579 std=0.1224 bytes=803357 exposure=1.0
+[render] --- therapeutic_pathway [standard] 1280x720 36 spp state={} zone=pathway -> <REPO>\renders\standard\therapeutic_pathway.png
+03:53.672  render           | Saved: '<REPO>\renders\standard\therapeutic_pathway.tmp_render.png'
+[render] therapeutic_pathway: ok=True seconds=11.828 peakMb=1596.7 mean=0.2501 std=0.2599 bytes=779618 exposure=0.0
+[render] --- teaching_lifecycle [standard] 1280x720 36 spp state={'lytic_mode': 1, 'lytic_u': 0.95} zone=molecular -> <REPO>\renders\standard\teaching_lifecycle.png
+04:07.797  render           | Saved: '<REPO>\renders\standard\teaching_lifecycle.tmp_render.png'
+[render] teaching_lifecycle: ok=True seconds=13.764 peakMb=1596.7 mean=0.1636 std=0.1744 bytes=823863 exposure=0.35
+[render] DONE views=8 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 246.132}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 248.371
+FINISHED: 2026-12-25T11:55:00Z

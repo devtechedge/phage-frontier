@@ -46,7 +46,9 @@ Key options
                 --manifest PATH (default qa/render_manifest.json)
     export:    --zones all|airway,biofilm,molecular,pathway,teaching (default all)
                 --out-dir DIR (default public/assets), --qa-out PATH (default qa/export_manifest.json),
-                --no-flatten-materials, --no-morph
+                --no-flatten-materials, --no-morph,
+                --vertex-color MATERIAL|ACTIVE|NAME|NONE (default ACTIVE),
+                --vertex-color-name NAME (default Col)
     build:     --out PATH, --quality draft|standard|hero
 """
 from __future__ import annotations
@@ -296,7 +298,7 @@ EXPECTED_COLLECTION_COUNTS = {
     "PF_C_LUZ19_Tail_Nozzle_Channel": 62,
     "PF_C_LUZ19_Fibres": 6,
     "PF_C_LUZ19_Genome": 2,
-    "PF_C_Lytic_Teaching_Cell": 54,
+    "PF_C_Lytic_Teaching_Cell": 60,
     "PF_Comparison_Companion_Silhouettes": 8,
     "PF_D_Therapeutic_Pathway": 34,
     "PF_Lighting_Cameras": 65,
@@ -383,7 +385,7 @@ KEY_OBJECTS = [
 # Per-view exposure compensation (EV) applied on top of the saved scene exposure (0.0).
 # Only used for views whose subject sits outside the light rig's focus (hover pose / far teaching cell).
 VIEW_EXPOSURE = {
-    "exploded_molecular": 1.0,
+    "exploded_molecular": 1.45,
     "teaching_lifecycle": 0.35,
 }
 
@@ -705,8 +707,8 @@ def cmd_validate(args) -> int:
     # ---- 4. object census -------------------------------------------------------------
     from collections import Counter
     types = Counter(o.type for o in bpy.data.objects)
-    check("objects.total", len(bpy.data.objects) == 1149, f"objects={len(bpy.data.objects)} types={dict(types)}")
-    check("objects.mesh_count", types.get("MESH", 0) == 1066, f"mesh={types.get('MESH', 0)}")
+    check("objects.total", len(bpy.data.objects) == 1155, f"objects={len(bpy.data.objects)} types={dict(types)}")
+    check("objects.mesh_count", types.get("MESH", 0) == 1072, f"mesh={types.get('MESH', 0)}")
     check("objects.camera_count", types.get("CAMERA", 0) == 8, f"cameras={types.get('CAMERA', 0)}")
     check("objects.light_count", types.get("LIGHT", 0) == 17, f"lights={types.get('LIGHT', 0)}")
     check("objects.template_count", types.get("META", 0) == 28, f"metaballs={types.get('META', 0)}")
@@ -1313,7 +1315,7 @@ EXPORT_SPECS = {
     "biofilm": {"file": "biofilm.glb", "root": "ZoneRoot_biofilm", "desc": "Biofilm neighbourhood: P. aeruginosa rod colonies, heterogeneous EPS matrix domes and channels, flagella and type IV pili (Zone B, 1 unit = 100 nm)."},
     "molecular": {"file": "molecular.glb", "root": "ZoneRoot_molecular", "desc": "Molecular encounter: LUZ19 virion (cryo-EM-derived proteome, cutaway capsid, six morph-target fibres, DNA curves) beside the Gram-negative envelope, type IV pili, porins, secretins and companion bacterium (Zone C, 1 unit = 10 nm)."},
     "pathway": {"file": "pathway.glb", "root": "ZoneRoot_pathway", "desc": "Therapeutic pathway schematic display: basalt plinth, five step tiles, conceptual isolate-phage susceptibility plate, model-vs-evidence card and disclaimer (Zone D, conceptual)."},
-    "teaching": {"file": "teaching.glb", "root": "Teaching_Cell_Root", "desc": "Separate generic lytic-cycle teaching bacterium (PF_C_Lytic_Teaching_Cell, 54 Teach_* objects) in MOLECULAR zone-local coordinates so it overlays molecular.glb and Cam_teaching_lifecycle works directly."},
+    "teaching": {"file": "teaching.glb", "root": "Teaching_Cell_Root", "desc": "Separate generic lytic-cycle teaching bacterium (PF_C_Lytic_Teaching_Cell, 60 Teach_* objects) in MOLECULAR zone-local coordinates so it overlays molecular.glb and Cam_teaching_lifecycle works directly."},
 }
 
 # Materials with Blender transmission get an explicit alpha in the exported glTF so the
@@ -1326,6 +1328,16 @@ EXPORT_ALPHA = {
     "M_Biofilm_Matrix_Concept": 0.78,
     "M_Periplasmic_Space": 0.72,
     "M_Plaque_Clear_Zone": 0.80,
+    # Hydrated EPS / mucus refinement materials (biofilm-airway pass): each gel layer
+    # gets its own exported alpha so the matrix reads as varying thickness instead of
+    # one glassy pearl. Opaque new materials (M_Biofilm_Substratum_Hydrated,
+    # M_Cilia_Macro_Illustrative, M_Submucosa_CutEdge, M_SmoothMuscle_CutEdge) need no entry.
+    "M_Biofilm_EPS_Sheet": 0.45,
+    "M_Biofilm_EPS_Socket": 0.60,
+    "M_Biofilm_EPS_Strand": 0.55,
+    "M_Biofilm_EPS_Fibril": 0.60,
+    "M_Airway_Biofilm_EPS_Gel": 0.45,
+    "M_Mucus_Ridge_Gel": 0.60,
 }
 
 EXPORT_EXCLUDE_NAMES = {"Airway_Lumen_Atmospheric_Haze"}
@@ -1472,6 +1484,10 @@ def _glb_stats(gltf: dict) -> dict:
         "uniqueVertices": int(sum(mesh_verts)),
         "materials": [m.get("name") for m in gltf.get("materials", [])],
         "materialCount": len(gltf.get("materials", [])),
+        "vertexColorMeshes": [
+            m.get("name") for m in meshes
+            if any("COLOR_0" in p.get("attributes", {}) for p in m.get("primitives", []))
+        ],
         "extensionsUsed": gltf.get("extensionsUsed", []),
         "extensionsRequired": gltf.get("extensionsRequired", []),
         "animations": len(gltf.get("animations", [])),
@@ -1491,13 +1507,35 @@ def _glb_stats(gltf: dict) -> dict:
     }
 
 
-def _flatten_materials(alpha_overrides: dict) -> list:
+def _material_uses_vertex_tint(mat) -> bool:
+    """True when the material's node tree reads the `Col` colour attribute for its base colour.
+
+    The biofilm rod material (blender/materials.py: make_material(..., vertex_tint=True)) takes
+    its base colour from the per-rod `Col` FLOAT_COLOR attribute via a ShaderNodeAttribute.
+    Plain glTF cannot carry that node graph, but the attribute can be exported as COLOR_0.
+    """
+    nt = getattr(mat, "node_tree", None)
+    if nt is None:
+        return False
+    for node in nt.nodes:
+        if node.type == "ATTRIBUTE" and getattr(node, "attribute_name", "") == "Col":
+            color_out = node.outputs.get("Color")
+            if color_out is not None and len(color_out.links) > 0:
+                return True
+    return False
+
+
+def _flatten_materials(alpha_overrides: dict, vertex_tint_export: bool = False) -> list:
     """Resolve procedural node graphs to plain Principled values for glTF.
 
     Runs in the export session only; the .blend on disk is untouched. The material
     library stores the representative colour/roughness in `pf_base_color` / `pf_roughness`.
     Coat / transmission / micro-bump / SSS are procedural and cannot be represented in glTF:
     transmission-based gels get an explicit alpha blend instead.
+
+    Vertex-tinted materials (`Col` attribute -> Base Color) keep their baseColorFactor at
+    white when the colour attribute is exported as glTF COLOR_0, because glTF multiplies
+    COLOR_0 by baseColorFactor and Blender lets the attribute replace the base colour.
     """
     report = []
     for mat in bpy.data.materials:  # type: ignore[name-defined]
@@ -1511,6 +1549,11 @@ def _flatten_materials(alpha_overrides: dict) -> list:
         if base is None:
             base = tuple(bsdf.inputs["Base Color"].default_value)[:3]
         base = [float(base[0]), float(base[1]), float(base[2])]
+        source_base = list(base)
+        vertex_tint = _material_uses_vertex_tint(mat)
+        if vertex_tint and vertex_tint_export:
+            # COLOR_0 supplies the tint; white baseColorFactor avoids multiplying it twice.
+            base = [1.0, 1.0, 1.0]
         rough = float(mat.get("pf_roughness", bsdf.inputs["Roughness"].default_value))
         for sname in ("Base Color", "Roughness", "Normal", "Metallic", "Alpha", "Emission Strength", "Emission Color",
                        "Coat Weight", "Coat Roughness", "Transmission Weight", "Subsurface Weight"):
@@ -1540,6 +1583,8 @@ def _flatten_materials(alpha_overrides: dict) -> list:
             "metallic": 0.0, "alpha": alpha, "alphaMode": "BLEND" if alpha < 1.0 else "OPAQUE",
             "emissionColor": [round(float(x), 4) for x in bsdf.inputs["Emission Color"].default_value[:3]],
             "emissionStrength": round(float(bsdf.inputs["Emission Strength"].default_value), 4),
+            "vertexTint": bool(vertex_tint),
+            **({"sourceBaseColor": [round(c, 4) for c in source_base]} if vertex_tint else {}),
         })
     return report
 
@@ -1784,8 +1829,10 @@ def cmd_export(args) -> int:
     bpy.context.view_layer.update()  # type: ignore[name-defined]
 
     # ---- flatten materials ------------------------------------------------------------
-    material_report = [] if args.no_flatten_materials else _flatten_materials(EXPORT_ALPHA)
-    print(f"[export] flattened {len(material_report)} materials", flush=True)
+    vertex_color_mode = str(args.vertex_color).upper()
+    vertex_color_exported = vertex_color_mode in ("ACTIVE", "NAME")
+    material_report = [] if args.no_flatten_materials else _flatten_materials(EXPORT_ALPHA, vertex_tint_export=vertex_color_exported)
+    print(f"[export] flattened {len(material_report)} materials (vertex_color={vertex_color_mode})", flush=True)
 
     # ---- export each zone -------------------------------------------------------------
     zones_out = []
@@ -1827,13 +1874,15 @@ def cmd_export(args) -> int:
             export_normals=True,
             export_tangents=False,
             export_materials="EXPORT",
-            export_vertex_color="MATERIAL",
+            export_vertex_color=vertex_color_mode,
             export_image_format="NONE",
             export_gn_mesh=False,
             export_shared_accessors=False,
             check_existing=False,
             export_loglevel=-1,
         )
+        if vertex_color_mode == "NAME":
+            kwargs["export_vertex_color_name"] = args.vertex_color_name
         export_ok = False
         export_error = ""
         stats = {}
@@ -1891,6 +1940,7 @@ def cmd_export(args) -> int:
                 "uniqueVertices": stats["uniqueVertices"],
                 "materials": stats["materials"],
                 "materialCount": stats["materialCount"],
+                "vertexColorMeshes": stats["vertexColorMeshes"],
                 "extensionsUsed": stats["extensionsUsed"],
                 "extensionsRequired": stats["extensionsRequired"],
                 "animations": stats["animations"],
@@ -1940,6 +1990,10 @@ def cmd_export(args) -> int:
         "pf_section_part, pf_key, pf_default_hidden) survive as node.extras. Nodes with extras.pf_default_hidden=true are hidden in the saved .blend's "
         "default state and should start hidden in the viewer. Procedural Blender shaders cannot be represented in glTF: materials are flattened to "
         "Principled baseColor/roughness/emissive from the library's recorded pf_base_color/pf_roughness, and transmission gels get an alpha blend. "
+        "The Blender `Col` vertex-colour attribute on the five Biofilm_Rods_Colony_* meshes is exported as glTF COLOR_0 (export_vertex_color="
+        "ACTIVE by default); M_Bacteria_Rod therefore uses a white baseColorFactor so COLOR_0 supplies the per-rod tint instead of being "
+        "multiplied by the flattened base colour. Procedural micro-bump / roughness variation / SSS / clearcoat / transmission are not "
+        "representable and are restored at runtime in src/scene/materialLibrary.ts. "
         "No cameras, lights, animations or templates are exported. The 6 LUZ19 fibres carry morph targets (mesh.extras.targetNames: Basis, Bind_Pilus, "
         "Miss_Unbound). teaching.glb is exported in molecular zone-local coordinates (no recentring) so it overlays molecular.glb and the "
         "Cam_teaching_lifecycle camera works without remapping. Full per-node evidence lives in qa/export_manifest.json."
@@ -2007,8 +2061,9 @@ def cmd_export(args) -> int:
             "export_morph": not args.no_morph, "export_morph_normal": True, "export_try_sparse_sk": False,
             "export_extras": True, "export_cameras": False, "export_lights": False,
             "export_animations": False, "export_yup": True, "export_texcoords": False,
-            "export_normals": True, "export_materials": "EXPORT", "export_vertex_color": "MATERIAL",
+            "export_normals": True, "export_materials": "EXPORT", "export_vertex_color": vertex_color_mode,
             "export_image_format": "NONE", "export_gn_mesh": False,
+            **({"export_vertex_color_name": args.vertex_color_name} if vertex_color_mode == "NAME" else {}),
         },
         "conversionNotes": conversion_notes,
         "exportAlphaOverrides": EXPORT_ALPHA,
@@ -2088,6 +2143,9 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--qa-out", default=str(QA_DIR / "export_manifest.json"))
     e.add_argument("--no-flatten-materials", action="store_true")
     e.add_argument("--no-morph", action="store_true")
+    e.add_argument("--vertex-color", default="ACTIVE", choices=["MATERIAL", "ACTIVE", "NAME", "NONE"],
+                    help="how glTF COLOR_0 is exported: ACTIVE exports each mesh's active colour attribute (biofilm rod tints)")
+    e.add_argument("--vertex-color-name", default="Col", help="colour attribute name used by --vertex-color NAME")
     e.add_argument("--no-log", action="store_true")
 
     b = sub.add_parser("build", help="rebuild project/phage_frontier.blend from blender/build.py")

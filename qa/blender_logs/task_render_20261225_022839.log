@@ -1,15 +1,15 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --views airway_overview,phage_portrait --profile standard
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views airway_overview,phage_portrait --profile standard
 STARTED: 2026-12-24T20:58:39Z
-00:05.984  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:05.984  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
-[render] --- airway_overview [standard] 1280x720 36 spp state={} zone=airway -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\airway_overview.png
+[render] --- airway_overview [standard] 1280x720 36 spp state={} zone=airway -> <REPO>\renders\standard\airway_overview.png
 00:09.828  cycles           | WARNING CUEW initialization failed: Error opening the library
-08:38.437  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\airway_overview.tmp_render.png'
+08:38.437  render           | Saved: '<REPO>\renders\standard\airway_overview.tmp_render.png'
 [render] airway_overview: ok=True seconds=508.643 peakMb=1368.4 mean=0.3801 std=0.2315 bytes=868986 exposure=0.0
-[render] --- phage_portrait [standard] 1280x720 36 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\phage_portrait.png
-11:34.765  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\phage_portrait.tmp_render.png'
+[render] --- phage_portrait [standard] 1280x720 36 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\standard\phage_portrait.png
+11:34.765  render           | Saved: '<REPO>\renders\standard\phage_portrait.tmp_render.png'
 [render] phage_portrait: ok=True seconds=175.239 peakMb=1368.4 mean=0.4548 std=0.3015 bytes=884235 exposure=0.0
-[render] DONE views=2 failed=0 manifest=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\render_manifest.json
+[render] DONE views=2 failed=0 manifest=<REPO>\qa\render_manifest.json
 PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 688.215}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon unregistered

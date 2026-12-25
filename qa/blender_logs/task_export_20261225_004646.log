@@ -1,6 +1,6 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- export --zones airway,pathway
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- export --zones airway,pathway
 STARTED: 2026-12-24T19:16:46Z
-00:02.141  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:02.141  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
 [export] flattened 47 materials
 INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
@@ -128,11 +128,11 @@ INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundat
 
 [export] pathway: ok=True 8497696 bytes nodes=35 meshes=34 tris=348768 mats=8 ext=['KHR_materials_clearcoat'] hidden=0 morph=0 t=0.5s problems=[]
 Traceback (most recent call last):
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 2062, in main
+  File "<REPO>\scripts\blender_task.py", line 2062, in main
     return main_blender(our)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 2047, in main_blender
+  File "<REPO>\scripts\blender_task.py", line 2047, in main_blender
     rc = cmd_export(args)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 1865, in cmd_export
+  File "<REPO>\scripts\blender_task.py", line 1865, in cmd_export
     from render_utils import process_peak_mb  # noqa: E402
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ModuleNotFoundError: No module named 'render_utils'

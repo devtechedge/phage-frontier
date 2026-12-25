@@ -1,0 +1,15 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --blend <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend --views airway_overview --profile draft --out-dir renders\refinement_probe --tag v7 --manifest <MACHINE>\AppData\Local\Temp\pf_bio_probe_manifest.json
+STARTED: 2026-12-25T11:04:26Z
+00:01.687  blend            | Read blend: "<MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend"
+BlenderMCP addon registered
+[render] --- airway_overview [draft] 800x450 16 spp state={} zone=airway -> <REPO>\renders\refinement_probe\draft\airway_overview_v7.png
+00:03.265  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:19.625  render           | Saved: '<REPO>\renders\refinement_probe\draft\airway_overview_v7.tmp_render.png'
+[render] airway_overview: ok=True seconds=16.366 peakMb=1001.0 mean=0.3812 std=0.2001 bytes=404747 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<MACHINE>\AppData\Local\Temp\pf_bio_probe_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 17.659}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 20.145
+FINISHED: 2026-12-25T11:04:46Z

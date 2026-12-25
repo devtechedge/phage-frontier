@@ -1,0 +1,18 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b <MACHINE>\AppData\Local\Temp\phage_heavy_candidate2.blend -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --blend <MACHINE>\AppData\Local\Temp\phage_heavy_candidate2.blend --views phage_portrait,receptor_docking --profile draft --out-dir renders\refinement_probe --tag heavy2
+STARTED: 2026-12-25T10:17:09Z
+00:03.110  blend            | Read blend: "<MACHINE>\AppData\Local\Temp\phage_heavy_candidate2.blend"
+BlenderMCP addon registered
+[render] --- phage_portrait [draft] 800x450 16 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\refinement_probe\draft\phage_portrait_heavy2.png
+00:05.828  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:38.563  render           | Saved: '<REPO>\renders\refinement_probe\draft\phage_portrait_heavy2.tmp_render.png'
+[render] phage_portrait: ok=True seconds=32.753 peakMb=973.0 mean=0.436 std=0.3055 bytes=386020 exposure=0.0
+[render] --- receptor_docking [draft] 800x450 16 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\refinement_probe\draft\receptor_docking_heavy2.png
+00:49.000  render           | Saved: '<REPO>\renders\refinement_probe\draft\receptor_docking_heavy2.tmp_render.png'
+[render] receptor_docking: ok=True seconds=9.871 peakMb=1021.0 mean=0.3777 std=0.3115 bytes=335537 exposure=0.0
+[render] DONE views=2 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 45.453}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 49.849
+FINISHED: 2026-12-25T10:17:59Z

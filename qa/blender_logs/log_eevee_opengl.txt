@@ -1,8 +1,8 @@
-00:28.328  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_32_540p_run1_opengl.png'
+00:28.328  render           | Saved: '<MACHINE>\bench\bench_eevee_32_540p_run1_opengl.png'
 BENCH_STEP eevee_32_540p_run1 25.792 s mean 0.2967 std 0.1727
-00:39.437  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_32_540p_run2_opengl.png'
+00:39.437  render           | Saved: '<MACHINE>\bench\bench_eevee_32_540p_run2_opengl.png'
 BENCH_STEP eevee_32_540p_run2 11.012 s mean 0.2967 std 0.1727
-00:58.421  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_rt_32_540p_opengl.png'
+00:58.421  render           | Saved: '<MACHINE>\bench\bench_eevee_rt_32_540p_opengl.png'
 BENCH_STEP eevee_rt_32_540p 18.868 s mean 0.3008 std 0.172
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 

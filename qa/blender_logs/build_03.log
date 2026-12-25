@@ -3,12 +3,12 @@
 [build] airway done (0.6s)
 [build] biofilm done (0.9s)
 Traceback (most recent call last):
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 325, in <module>
+  File "<REPO>\blender\build.py", line 325, in <module>
     main()
     ~~~~^^
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 251, in main
+  File "<REPO>\blender\build.py", line 251, in main
     bact_info = build_molecular_bacterium(mats, cols)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\model_bacteria.py", line 170, in build_molecular_bacterium
+  File "<REPO>\blender\model_bacteria.py", line 170, in build_molecular_bacterium
     cy_w = new_obj("Bacterium_Cytoplasm_SectionWedge", me_cyw, wcol, loc=(0, 0, -32.5))
                                                                ^^^^
 UnboundLocalError: cannot access local variable 'wcol' where it is not associated with a value

@@ -1,4 +1,4 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py" --
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "<REPO>\blender\build.py" --
 STARTED: 2026-12-24T19:32:47Z
 00:03.515  cycles           | WARNING CUEW initialization failed: Error opening the library
 [build] controller + materials done (0.2s)
@@ -8,7 +8,7 @@ STARTED: 2026-12-24T19:32:47Z
 [build] LUZ19 done (7.2s, est virion tris 1215968)
 [build] pathway done (13.0s)
 Info: Saved as "phage_frontier.tmp.blend"
-[build] SUCCESS {"blend_path": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend", "size_mb": 33.505, "build_seconds": 19.15, "peak_rss_mb": 500.7, "objects_total": 1149, "mesh_objects": 1066, "materials": 51, "cameras": ["Cam_airway_overview", "Cam_biofilm_surface", "Cam_phage_portrait", "Cam_receptor_docking", "Cam_envelope_cross_section", "Cam_exploded_molecular", "Cam_therapeutic_pathway", "Cam_teaching_lifecycle"], "luz19_total_estimated_tris": 1215968, "luz19_unique_prototypes": 28, "base_mesh_faces_sum": 2685558}
+[build] SUCCESS {"blend_path": "<REPO>\\project\\phage_frontier.blend", "size_mb": 33.505, "build_seconds": 19.15, "peak_rss_mb": 500.7, "objects_total": 1149, "mesh_objects": 1066, "materials": 51, "cameras": ["Cam_airway_overview", "Cam_biofilm_surface", "Cam_phage_portrait", "Cam_receptor_docking", "Cam_envelope_cross_section", "Cam_exploded_molecular", "Cam_therapeutic_pathway", "Cam_teaching_lifecycle"], "luz19_total_estimated_tris": 1215968, "luz19_unique_prototypes": 28, "base_mesh_faces_sum": 2685558}
 EXIT_CODE: 1
 ELAPSED_SECONDS: 22.832
 FINISHED: 2026-12-24T19:33:09Z

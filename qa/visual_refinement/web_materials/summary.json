@@ -1,0 +1,1772 @@
+{
+  "generatedAt": "2026-12-25T11:39:36.426Z",
+  "note": "Extracted from qa/visual_refinement/web_materials/<label>/report.json (Playwright, system Chrome, headline ANGLE/D3D11 on Adreno X1-45, 1440x900 DPR 1).",
+  "labels": {
+    "before_head": {
+      "base": "http://localhost:4181",
+      "note": "HEAD baseline build (git archive HEAD) served from a temp static server for a material-only A/B against the material-library build; camera spec is HEAD shared/scene_spec.json (phage_portrait 56 mm, receptor_docking 48 mm)",
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "loadRuns": [
+        {
+          "readyMs": 1338,
+          "allAssetsMs": 1511
+        },
+        {
+          "readyMs": 313,
+          "allAssetsMs": 506
+        },
+        {
+          "readyMs": 300,
+          "allAssetsMs": 505
+        }
+      ],
+      "views": {
+        "01-airway-overview": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 25,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.7,
+          "activeCamera": "airway_overview",
+          "activeZone": "airway",
+          "camera": {
+            "position": [
+              14,
+              8,
+              21
+            ],
+            "target": [
+              -3,
+              -5,
+              -1
+            ],
+            "distance": 30.692,
+            "fov": 41.112
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "02-biofilm-surface": {
+          "fps": 60.4,
+          "appFps": 60,
+          "drawCallsPerFrame": 12,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "biofilm_surface",
+          "activeZone": "biofilm",
+          "camera": {
+            "position": [
+              34,
+              38,
+              66
+            ],
+            "target": [
+              0,
+              9,
+              -2
+            ],
+            "distance": 81.37,
+            "fov": 29.242
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "03-phage-portrait": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 693,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "phage_portrait",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -54,
+              20,
+              38
+            ],
+            "target": [
+              -69,
+              4.8,
+              3.5
+            ],
+            "distance": 40.574,
+            "fov": 24.19
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "04-receptor-docking": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 695,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.7,
+          "activeCamera": "receptor_docking",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -40,
+              40,
+              76
+            ],
+            "target": [
+              -67,
+              10,
+              5
+            ],
+            "distance": 81.67,
+            "fov": 28.072
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "05-envelope-cross-section": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 722,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.7,
+          "activeCamera": "envelope_cross_section",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -44,
+              10,
+              34
+            ],
+            "target": [
+              -68,
+              0.5,
+              3
+            ],
+            "distance": 40.339,
+            "fov": 25.989
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "06-exploded-molecular": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 671,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "exploded_molecular",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -32,
+              40,
+              66
+            ],
+            "target": [
+              -66,
+              26,
+              4
+            ],
+            "distance": 72.083,
+            "fov": 28.072
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "07-therapeutic-pathway": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 37,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "therapeutic_pathway",
+          "activeZone": "pathway",
+          "camera": {
+            "position": [
+              0,
+              38,
+              88
+            ],
+            "target": [
+              0,
+              3,
+              -2
+            ],
+            "distance": 96.566,
+            "fov": 31.891
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "08-teaching-lifecycle": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 60,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "teaching_lifecycle",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              235,
+              105,
+              190
+            ],
+            "target": [
+              165,
+              -18,
+              -95
+            ],
+            "distance": 318.204,
+            "fov": 26.992
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09-inspection-capsid": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 1066,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "phage_portrait",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -54,
+              20,
+              38
+            ],
+            "target": [
+              -69,
+              4.8,
+              3.5
+            ],
+            "distance": 40.574,
+            "fov": 24.19
+          },
+          "matchedIds": [
+            "capsid"
+          ],
+          "highlightedMeshes": 420,
+          "dimmedMeshes": 644,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09b-inspection-outer-membrane": {
+          "fps": 41.7,
+          "appFps": 40.7,
+          "drawCallsPerFrame": 1440,
+          "frameMsP50": 16.7,
+          "frameMsP95": 33.4,
+          "activeCamera": "envelope_cross_section",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -44,
+              10,
+              34
+            ],
+            "target": [
+              -68,
+              0.5,
+              3
+            ],
+            "distance": 40.339,
+            "fov": 25.989
+          },
+          "matchedIds": [
+            "outer_membrane"
+          ],
+          "highlightedMeshes": 19,
+          "dimmedMeshes": 1045,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09c-inspection-matrix": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 19,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "biofilm_surface",
+          "activeZone": "biofilm",
+          "camera": {
+            "position": [
+              34,
+              38,
+              66
+            ],
+            "target": [
+              0,
+              9,
+              -2
+            ],
+            "distance": 81.37,
+            "fov": 29.242
+          },
+          "matchedIds": [
+            "matrix"
+          ],
+          "highlightedMeshes": 3,
+          "dimmedMeshes": 1061,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        }
+      },
+      "inspection": {
+        "beforeInspect": {
+          "selected": null,
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "matchedIds": [],
+          "available": false
+        },
+        "duringInspect": {
+          "selected": "capsid",
+          "highlightedMeshes": 420,
+          "dimmedMeshes": 644,
+          "matchedIds": [
+            "capsid"
+          ],
+          "available": true
+        },
+        "afterInspect": {
+          "selected": null,
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "matchedIds": [],
+          "available": false
+        }
+      },
+      "density": {
+        "density": 0.85,
+        "expectedMatrixOpacity": 0.636,
+        "matrixMaterials": []
+      },
+      "materials": null,
+      "consoleLogCount": 1,
+      "consoleLogs": [
+        "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: su"
+      ]
+    },
+    "after": {
+      "base": "http://localhost:4173",
+      "note": "Material-library build (src/scene/materialLibrary.ts) with the committed public/assets GLBs (biofilm.glb still the pre-refinement export: COLOR_0 present but white; M_Bacteria_Rod baseColorFactor 0.2/0.28/0.25).",
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "loadRuns": [
+        {
+          "readyMs": 1688,
+          "allAssetsMs": 1944
+        },
+        {
+          "readyMs": 336,
+          "allAssetsMs": 584
+        },
+        {
+          "readyMs": 324,
+          "allAssetsMs": 569
+        }
+      ],
+      "views": {
+        "01-airway-overview": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 25,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "airway_overview",
+          "activeZone": "airway",
+          "camera": {
+            "position": [
+              14,
+              8,
+              21
+            ],
+            "target": [
+              -3,
+              -5,
+              -1
+            ],
+            "distance": 30.692,
+            "fov": 41.112
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "02-biofilm-surface": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 12,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "biofilm_surface",
+          "activeZone": "biofilm",
+          "camera": {
+            "position": [
+              34,
+              38,
+              66
+            ],
+            "target": [
+              0,
+              9,
+              -2
+            ],
+            "distance": 81.37,
+            "fov": 29.242
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "03-phage-portrait": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 693,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "phage_portrait",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -43,
+              31,
+              62
+            ],
+            "target": [
+              -69,
+              5,
+              4.6
+            ],
+            "distance": 68.167,
+            "fov": 16.071
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "04-receptor-docking": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 695,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "receptor_docking",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -30,
+              52,
+              88
+            ],
+            "target": [
+              -67,
+              8,
+              5
+            ],
+            "distance": 100.965,
+            "fov": 23.379
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "05-envelope-cross-section": {
+          "fps": 60.4,
+          "appFps": 60,
+          "drawCallsPerFrame": 722,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "envelope_cross_section",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -44,
+              10,
+              34
+            ],
+            "target": [
+              -68,
+              0.5,
+              3
+            ],
+            "distance": 40.339,
+            "fov": 25.989
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "06-exploded-molecular": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 671,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "exploded_molecular",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -32,
+              40,
+              66
+            ],
+            "target": [
+              -66,
+              26,
+              4
+            ],
+            "distance": 72.083,
+            "fov": 28.072
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "07-therapeutic-pathway": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 37,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "therapeutic_pathway",
+          "activeZone": "pathway",
+          "camera": {
+            "position": [
+              0,
+              38,
+              88
+            ],
+            "target": [
+              0,
+              3,
+              -2
+            ],
+            "distance": 96.566,
+            "fov": 31.891
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "08-teaching-lifecycle": {
+          "fps": 60.4,
+          "appFps": 60,
+          "drawCallsPerFrame": 60,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "teaching_lifecycle",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              235,
+              105,
+              190
+            ],
+            "target": [
+              165,
+              -18,
+              -95
+            ],
+            "distance": 318.204,
+            "fov": 26.991
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09-inspection-capsid": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 1066,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "phage_portrait",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -43,
+              31,
+              62
+            ],
+            "target": [
+              -69,
+              5,
+              4.6
+            ],
+            "distance": 68.167,
+            "fov": 16.071
+          },
+          "matchedIds": [
+            "capsid"
+          ],
+          "highlightedMeshes": 420,
+          "dimmedMeshes": 644,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09b-inspection-outer-membrane": {
+          "fps": 34.5,
+          "appFps": 34.8,
+          "drawCallsPerFrame": 1440,
+          "frameMsP50": 33.3,
+          "frameMsP95": 33.4,
+          "activeCamera": "envelope_cross_section",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -44,
+              10,
+              34
+            ],
+            "target": [
+              -68,
+              0.5,
+              3
+            ],
+            "distance": 40.339,
+            "fov": 25.989
+          },
+          "matchedIds": [
+            "outer_membrane"
+          ],
+          "highlightedMeshes": 19,
+          "dimmedMeshes": 1045,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09c-inspection-matrix": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 19,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "biofilm_surface",
+          "activeZone": "biofilm",
+          "camera": {
+            "position": [
+              34,
+              38,
+              66
+            ],
+            "target": [
+              0,
+              9,
+              -2
+            ],
+            "distance": 81.37,
+            "fov": 29.242
+          },
+          "matchedIds": [
+            "matrix"
+          ],
+          "highlightedMeshes": 3,
+          "dimmedMeshes": 1061,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        }
+      },
+      "inspection": {
+        "beforeInspect": {
+          "selected": null,
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "matchedIds": [],
+          "available": false
+        },
+        "duringInspect": {
+          "selected": "capsid",
+          "highlightedMeshes": 420,
+          "dimmedMeshes": 644,
+          "matchedIds": [
+            "capsid"
+          ],
+          "available": true
+        },
+        "afterInspect": {
+          "selected": null,
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "matchedIds": [],
+          "available": false
+        }
+      },
+      "density": {
+        "density": 0.85,
+        "expectedMatrixOpacity": 0.636,
+        "matrixMaterials": [
+          {
+            "name": "M_Biofilm_Matrix",
+            "variant": "base",
+            "transparent": true,
+            "opacity": 0.636,
+            "depthWrite": false
+          },
+          {
+            "name": "M_Flagellum",
+            "variant": "eps-strands",
+            "transparent": true,
+            "opacity": 0.636,
+            "depthWrite": false
+          },
+          {
+            "name": "M_Flagellum",
+            "variant": "flagella",
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          }
+        ]
+      },
+      "materials": {
+        "tier": "high",
+        "tierSource": "auto",
+        "reasons": [
+          "hardware WebGL renderer with sufficient memory and cores"
+        ],
+        "reductions": [
+          "no real transmission pass: hydrated gels use alpha blend + clearcoat/sheen instead of KHR_materials_transmission"
+        ],
+        "sourceMaterialInstances": 53,
+        "runtimeMaterialCount": 49,
+        "reusedRuntimeMaterials": 1015,
+        "unmapped": [],
+        "vertexTintedMaterials": [
+          "M_Bacteria_Rod"
+        ],
+        "vertexColorMeshes": 5,
+        "families": {
+          "pathway_board": 7,
+          "airway_mucus": 2,
+          "biofilm_rod": 2,
+          "biofilm_matrix": 1,
+          "airway_tissue": 7,
+          "host_cytoplasm": 2,
+          "virion_genome": 1,
+          "biofilm_matrix_strands": 1,
+          "biofilm_filament": 1,
+          "host_inner_membrane": 2,
+          "virion_adaptor": 1,
+          "virion_capsid": 1,
+          "virion_tail_channel": 1,
+          "virion_core": 3,
+          "virion_tail": 2,
+          "virion_decoration": 2,
+          "virion_fibre": 2,
+          "virion_portal": 1,
+          "host_outer_membrane": 3,
+          "pathway_colony": 1,
+          "airway_rod": 1,
+          "host_peptidoglycan": 1,
+          "host_pilus": 2,
+          "teaching_schematic": 2
+        }
+      },
+      "consoleLogCount": 1,
+      "consoleLogs": [
+        "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: su"
+      ]
+    },
+    "after_vertex": {
+      "base": "http://localhost:4180",
+      "note": "Material-library build served from a temp copy of dist/ with the freshly exported biofilm.glb (scripts/blender_task.py export --vertex-color ACTIVE: COLOR_0 tints, white M_Bacteria_Rod baseColorFactor) swapped in; public/assets/biofilm.glb is untouched in the repo.",
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "loadRuns": [
+        {
+          "readyMs": 1648,
+          "allAssetsMs": 1827
+        },
+        {
+          "readyMs": 313,
+          "allAssetsMs": 502
+        },
+        {
+          "readyMs": 309,
+          "allAssetsMs": 487
+        }
+      ],
+      "views": {
+        "01-airway-overview": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 25,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "airway_overview",
+          "activeZone": "airway",
+          "camera": {
+            "position": [
+              14,
+              8,
+              21
+            ],
+            "target": [
+              -3,
+              -5,
+              -1
+            ],
+            "distance": 30.692,
+            "fov": 41.112
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "02-biofilm-surface": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 12,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "biofilm_surface",
+          "activeZone": "biofilm",
+          "camera": {
+            "position": [
+              34,
+              38,
+              66
+            ],
+            "target": [
+              0,
+              9,
+              -2
+            ],
+            "distance": 81.37,
+            "fov": 29.242
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "03-phage-portrait": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 693,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "phage_portrait",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -43,
+              31,
+              62
+            ],
+            "target": [
+              -69,
+              5,
+              4.6
+            ],
+            "distance": 68.167,
+            "fov": 16.071
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "04-receptor-docking": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 695,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "receptor_docking",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -30,
+              52,
+              88
+            ],
+            "target": [
+              -67,
+              8,
+              5
+            ],
+            "distance": 100.965,
+            "fov": 23.379
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "05-envelope-cross-section": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 722,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "envelope_cross_section",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -44,
+              10,
+              34
+            ],
+            "target": [
+              -68,
+              0.5,
+              3
+            ],
+            "distance": 40.339,
+            "fov": 25.989
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "06-exploded-molecular": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 671,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "exploded_molecular",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -32,
+              40,
+              66
+            ],
+            "target": [
+              -66,
+              26,
+              4
+            ],
+            "distance": 72.083,
+            "fov": 28.072
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "07-therapeutic-pathway": {
+          "fps": 60,
+          "appFps": 60,
+          "drawCallsPerFrame": 37,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "therapeutic_pathway",
+          "activeZone": "pathway",
+          "camera": {
+            "position": [
+              0,
+              38,
+              88
+            ],
+            "target": [
+              0,
+              3,
+              -2
+            ],
+            "distance": 96.566,
+            "fov": 31.891
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "08-teaching-lifecycle": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 60,
+          "frameMsP50": 16.7,
+          "frameMsP95": 17,
+          "activeCamera": "teaching_lifecycle",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              235,
+              105,
+              190
+            ],
+            "target": [
+              165,
+              -18,
+              -95
+            ],
+            "distance": 318.204,
+            "fov": 26.991
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09-inspection-capsid": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 1066,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "phage_portrait",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -43,
+              31,
+              62
+            ],
+            "target": [
+              -69,
+              5,
+              4.6
+            ],
+            "distance": 68.167,
+            "fov": 16.071
+          },
+          "matchedIds": [
+            "capsid"
+          ],
+          "highlightedMeshes": 420,
+          "dimmedMeshes": 644,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09b-inspection-outer-membrane": {
+          "fps": 34.6,
+          "appFps": 33.8,
+          "drawCallsPerFrame": 1440,
+          "frameMsP50": 33.3,
+          "frameMsP95": 33.4,
+          "activeCamera": "envelope_cross_section",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -44,
+              10,
+              34
+            ],
+            "target": [
+              -68,
+              0.5,
+              3
+            ],
+            "distance": 40.339,
+            "fov": 25.989
+          },
+          "matchedIds": [
+            "outer_membrane"
+          ],
+          "highlightedMeshes": 19,
+          "dimmedMeshes": 1045,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09c-inspection-matrix": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 19,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "biofilm_surface",
+          "activeZone": "biofilm",
+          "camera": {
+            "position": [
+              34,
+              38,
+              66
+            ],
+            "target": [
+              0,
+              9,
+              -2
+            ],
+            "distance": 81.37,
+            "fov": 29.242
+          },
+          "matchedIds": [
+            "matrix"
+          ],
+          "highlightedMeshes": 3,
+          "dimmedMeshes": 1061,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        }
+      },
+      "inspection": {
+        "beforeInspect": {
+          "selected": null,
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "matchedIds": [],
+          "available": false
+        },
+        "duringInspect": {
+          "selected": "capsid",
+          "highlightedMeshes": 420,
+          "dimmedMeshes": 644,
+          "matchedIds": [
+            "capsid"
+          ],
+          "available": true
+        },
+        "afterInspect": {
+          "selected": null,
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "matchedIds": [],
+          "available": false
+        }
+      },
+      "density": {
+        "density": 0.85,
+        "expectedMatrixOpacity": 0.636,
+        "matrixMaterials": [
+          {
+            "name": "M_Biofilm_Matrix",
+            "variant": "base",
+            "transparent": true,
+            "opacity": 0.636,
+            "depthWrite": false
+          },
+          {
+            "name": "M_Flagellum",
+            "variant": "eps-strands",
+            "transparent": true,
+            "opacity": 0.636,
+            "depthWrite": false
+          },
+          {
+            "name": "M_Flagellum",
+            "variant": "flagella",
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          }
+        ]
+      },
+      "materials": {
+        "tier": "high",
+        "tierSource": "auto",
+        "reasons": [
+          "hardware WebGL renderer with sufficient memory and cores"
+        ],
+        "reductions": [
+          "no real transmission pass: hydrated gels use alpha blend + clearcoat/sheen instead of KHR_materials_transmission"
+        ],
+        "sourceMaterialInstances": 53,
+        "runtimeMaterialCount": 49,
+        "reusedRuntimeMaterials": 1015,
+        "unmapped": [],
+        "vertexTintedMaterials": [
+          "M_Bacteria_Rod"
+        ],
+        "vertexColorMeshes": 5,
+        "families": {
+          "pathway_board": 7,
+          "airway_mucus": 2,
+          "biofilm_rod": 2,
+          "biofilm_matrix": 1,
+          "airway_tissue": 7,
+          "host_cytoplasm": 2,
+          "virion_genome": 1,
+          "biofilm_matrix_strands": 1,
+          "biofilm_filament": 1,
+          "host_inner_membrane": 2,
+          "virion_adaptor": 1,
+          "virion_capsid": 1,
+          "virion_tail_channel": 1,
+          "virion_core": 3,
+          "virion_tail": 2,
+          "virion_decoration": 2,
+          "virion_fibre": 2,
+          "virion_portal": 1,
+          "host_outer_membrane": 3,
+          "pathway_colony": 1,
+          "airway_rod": 1,
+          "host_peptidoglycan": 1,
+          "host_pilus": 2,
+          "teaching_schematic": 2
+        }
+      },
+      "consoleLogCount": 1,
+      "consoleLogs": [
+        "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: su"
+      ]
+    },
+    "reduced": {
+      "base": "http://localhost:4173/?materials=reduced",
+      "note": "Material-library build forced to the reduced quality tier with ?materials=reduced (clearcoat=0, sheen=0, envMapIntensity clamped to <=1; roughness/emissive/alpha still applied).",
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "loadRuns": [
+        {
+          "readyMs": 1403,
+          "allAssetsMs": 1594
+        },
+        {
+          "readyMs": 329,
+          "allAssetsMs": 556
+        },
+        {
+          "readyMs": 332,
+          "allAssetsMs": 557
+        }
+      ],
+      "views": {
+        "01-airway-overview": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 25,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "airway_overview",
+          "activeZone": "airway",
+          "camera": {
+            "position": [
+              14,
+              8,
+              21
+            ],
+            "target": [
+              -3,
+              -5,
+              -1
+            ],
+            "distance": 30.692,
+            "fov": 41.112
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "02-biofilm-surface": {
+          "fps": 60,
+          "appFps": 60,
+          "drawCallsPerFrame": 12,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "biofilm_surface",
+          "activeZone": "biofilm",
+          "camera": {
+            "position": [
+              34,
+              38,
+              66
+            ],
+            "target": [
+              0,
+              9,
+              -2
+            ],
+            "distance": 81.37,
+            "fov": 29.242
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "03-phage-portrait": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 693,
+          "frameMsP50": 16.7,
+          "frameMsP95": 17,
+          "activeCamera": "phage_portrait",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -43,
+              31,
+              62
+            ],
+            "target": [
+              -69,
+              5,
+              4.6
+            ],
+            "distance": 68.167,
+            "fov": 16.071
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "04-receptor-docking": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 695,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "receptor_docking",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -30,
+              52,
+              88
+            ],
+            "target": [
+              -67,
+              8,
+              5
+            ],
+            "distance": 100.965,
+            "fov": 23.379
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "05-envelope-cross-section": {
+          "fps": 60.3,
+          "appFps": 60,
+          "drawCallsPerFrame": 722,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "envelope_cross_section",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -44,
+              10,
+              34
+            ],
+            "target": [
+              -68,
+              0.5,
+              3
+            ],
+            "distance": 40.339,
+            "fov": 25.989
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "06-exploded-molecular": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 671,
+          "frameMsP50": 16.7,
+          "frameMsP95": 17,
+          "activeCamera": "exploded_molecular",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -32,
+              40,
+              66
+            ],
+            "target": [
+              -66,
+              26,
+              4
+            ],
+            "distance": 72.083,
+            "fov": 28.072
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "07-therapeutic-pathway": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 37,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.9,
+          "activeCamera": "therapeutic_pathway",
+          "activeZone": "pathway",
+          "camera": {
+            "position": [
+              0,
+              38,
+              88
+            ],
+            "target": [
+              0,
+              3,
+              -2
+            ],
+            "distance": 96.566,
+            "fov": 31.891
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "08-teaching-lifecycle": {
+          "fps": 60.2,
+          "appFps": 60,
+          "drawCallsPerFrame": 60,
+          "frameMsP50": 16.7,
+          "frameMsP95": 17.1,
+          "activeCamera": "teaching_lifecycle",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              235,
+              105,
+              190
+            ],
+            "target": [
+              165,
+              -18,
+              -95
+            ],
+            "distance": 318.204,
+            "fov": 26.991
+          },
+          "matchedIds": [],
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09-inspection-capsid": {
+          "fps": 60.4,
+          "appFps": 60,
+          "drawCallsPerFrame": 1066,
+          "frameMsP50": 16.7,
+          "frameMsP95": 16.8,
+          "activeCamera": "phage_portrait",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -43,
+              31,
+              62
+            ],
+            "target": [
+              -69,
+              5,
+              4.6
+            ],
+            "distance": 68.167,
+            "fov": 16.071
+          },
+          "matchedIds": [
+            "capsid"
+          ],
+          "highlightedMeshes": 420,
+          "dimmedMeshes": 644,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09b-inspection-outer-membrane": {
+          "fps": 35.2,
+          "appFps": 35.6,
+          "drawCallsPerFrame": 1440,
+          "frameMsP50": 33.3,
+          "frameMsP95": 33.4,
+          "activeCamera": "envelope_cross_section",
+          "activeZone": "molecular",
+          "camera": {
+            "position": [
+              -44,
+              10,
+              34
+            ],
+            "target": [
+              -68,
+              0.5,
+              3
+            ],
+            "distance": 40.339,
+            "fov": 25.989
+          },
+          "matchedIds": [
+            "outer_membrane"
+          ],
+          "highlightedMeshes": 19,
+          "dimmedMeshes": 1045,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        },
+        "09c-inspection-matrix": {
+          "fps": 60.1,
+          "appFps": 60,
+          "drawCallsPerFrame": 19,
+          "frameMsP50": 16.7,
+          "frameMsP95": 17,
+          "activeCamera": "biofilm_surface",
+          "activeZone": "biofilm",
+          "camera": {
+            "position": [
+              34,
+              38,
+              66
+            ],
+            "target": [
+              0,
+              9,
+              -2
+            ],
+            "distance": 81.37,
+            "fov": 29.242
+          },
+          "matchedIds": [
+            "matrix"
+          ],
+          "highlightedMeshes": 3,
+          "dimmedMeshes": 1061,
+          "morphTargets": [
+            "Bind_Pilus",
+            "Miss_Unbound"
+          ]
+        }
+      },
+      "inspection": {
+        "beforeInspect": {
+          "selected": null,
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "matchedIds": [],
+          "available": false
+        },
+        "duringInspect": {
+          "selected": "capsid",
+          "highlightedMeshes": 420,
+          "dimmedMeshes": 644,
+          "matchedIds": [
+            "capsid"
+          ],
+          "available": true
+        },
+        "afterInspect": {
+          "selected": null,
+          "highlightedMeshes": 0,
+          "dimmedMeshes": 0,
+          "matchedIds": [],
+          "available": false
+        }
+      },
+      "density": {
+        "density": 0.85,
+        "expectedMatrixOpacity": 0.636,
+        "matrixMaterials": [
+          {
+            "name": "M_Biofilm_Matrix",
+            "variant": "base",
+            "transparent": true,
+            "opacity": 0.636,
+            "depthWrite": false
+          },
+          {
+            "name": "M_Flagellum",
+            "variant": "eps-strands",
+            "transparent": true,
+            "opacity": 0.636,
+            "depthWrite": false
+          },
+          {
+            "name": "M_Flagellum",
+            "variant": "flagella",
+            "transparent": false,
+            "opacity": 1,
+            "depthWrite": true
+          }
+        ]
+      },
+      "materials": {
+        "tier": "reduced",
+        "tierSource": "query",
+        "reasons": [
+          "?materials=reduced requested in URL"
+        ],
+        "reductions": [
+          "clearcoat disabled (0)",
+          "sheen disabled (0)",
+          "envMapIntensity clamped to <= 1",
+          "no real transmission pass (alpha blend only)"
+        ],
+        "sourceMaterialInstances": 53,
+        "runtimeMaterialCount": 49,
+        "reusedRuntimeMaterials": 1015,
+        "unmapped": [],
+        "vertexTintedMaterials": [
+          "M_Bacteria_Rod"
+        ],
+        "vertexColorMeshes": 5,
+        "families": {
+          "pathway_board": 7,
+          "airway_mucus": 2,
+          "biofilm_rod": 2,
+          "biofilm_matrix": 1,
+          "airway_tissue": 7,
+          "host_cytoplasm": 2,
+          "virion_genome": 1,
+          "biofilm_matrix_strands": 1,
+          "biofilm_filament": 1,
+          "host_inner_membrane": 2,
+          "virion_adaptor": 1,
+          "virion_capsid": 1,
+          "virion_tail_channel": 1,
+          "virion_core": 3,
+          "virion_tail": 2,
+          "virion_decoration": 2,
+          "virion_fibre": 2,
+          "virion_portal": 1,
+          "host_outer_membrane": 3,
+          "pathway_colony": 1,
+          "airway_rod": 1,
+          "host_peptidoglycan": 1,
+          "host_pilus": 2,
+          "teaching_schematic": 2
+        }
+      },
+      "consoleLogCount": 1,
+      "consoleLogs": [
+        "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: su"
+      ]
+    }
+  }
+}

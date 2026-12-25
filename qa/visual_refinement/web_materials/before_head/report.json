@@ -1,0 +1,1109 @@
+{
+  "label": "before_head",
+  "capturedAt": "2026-12-25T11:02:16.713Z",
+  "base": "http://localhost:4181",
+  "note": "HEAD baseline build (git archive HEAD) served from a temp static server for a material-only A/B against the material-library build; camera spec is HEAD shared/scene_spec.json (phage_portrait 56 mm, receptor_docking 48 mm)",
+  "playwright": {
+    "channel": "chrome",
+    "headless": true,
+    "args": [
+      "--use-angle=d3d11",
+      "--ignore-gpu-blocklist",
+      "--enable-gpu"
+    ],
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "deviceScaleFactor": 1
+  },
+  "biofilmGlbOverride": null,
+  "environment": {
+    "browserVersion": "159.0.8154.113",
+    "hardwareConcurrency": 8
+  },
+  "runs": [
+    {
+      "repeat": 0,
+      "wallMsToGoto": 5868,
+      "performanceNowAtHook": 1338,
+      "performanceNowAtAllAssetsLoaded": 1511,
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "assetStatuses": {
+        "airway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 27,
+          "meshes": 22,
+          "triangles": 404468,
+          "loadedBytes": 7311508
+        },
+        "biofilm": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 12,
+          "meshes": 10,
+          "triangles": 184632,
+          "loadedBytes": 3587504
+        },
+        "molecular": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 960,
+          "meshes": 930,
+          "triangles": 2018056,
+          "loadedBytes": 16861996
+        },
+        "pathway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 36,
+          "meshes": 34,
+          "triangles": 348768,
+          "loadedBytes": 8496932
+        },
+        "teaching": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 84,
+          "meshes": 68,
+          "triangles": 18080,
+          "loadedBytes": 208056
+        }
+      },
+      "firstFrame": {
+        "seconds": 2.5100999999999067,
+        "frames": 151,
+        "rafFps": 60.2,
+        "drawCalls": 3775,
+        "drawCallsPerFrame": 25,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60,
+        "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "materialsSummary": null,
+      "resources": [
+        {
+          "name": "/theme-boot.js",
+          "durationMs": 23,
+          "transferSize": 844,
+          "decodedBodySize": 544
+        },
+        {
+          "name": "/static/index-CQ7glyJ7.js",
+          "durationMs": 18,
+          "transferSize": 168517,
+          "decodedBodySize": 168217
+        },
+        {
+          "name": "/static/index-BptL-noF.css",
+          "durationMs": 28,
+          "transferSize": 56177,
+          "decodedBodySize": 55877
+        },
+        {
+          "name": "/static/three-vendor-Dk2WNJOY.js",
+          "durationMs": 22,
+          "transferSize": 664866,
+          "decodedBodySize": 664566
+        },
+        {
+          "name": "/assets/manifest.json",
+          "durationMs": 9,
+          "transferSize": 45127,
+          "decodedBodySize": 44827
+        },
+        {
+          "name": "/assets/airway.glb",
+          "durationMs": 24,
+          "transferSize": 7311808,
+          "decodedBodySize": 7311508
+        },
+        {
+          "name": "/assets/molecular.glb",
+          "durationMs": 457,
+          "transferSize": 16862296,
+          "decodedBodySize": 16861996
+        },
+        {
+          "name": "/assets/biofilm.glb",
+          "durationMs": 38,
+          "transferSize": 3587804,
+          "decodedBodySize": 3587504
+        },
+        {
+          "name": "/assets/pathway.glb",
+          "durationMs": 18,
+          "transferSize": 8497232,
+          "decodedBodySize": 8496932
+        },
+        {
+          "name": "/assets/teaching.glb",
+          "durationMs": 3,
+          "transferSize": 208356,
+          "decodedBodySize": 208056
+        }
+      ],
+      "logs": [
+        "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision"
+      ]
+    },
+    {
+      "repeat": 1,
+      "wallMsToGoto": 4857,
+      "performanceNowAtHook": 313,
+      "performanceNowAtAllAssetsLoaded": 506,
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "assetStatuses": {
+        "airway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 27,
+          "meshes": 22,
+          "triangles": 404468,
+          "loadedBytes": 7311508
+        },
+        "biofilm": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 12,
+          "meshes": 10,
+          "triangles": 184632,
+          "loadedBytes": 3587504
+        },
+        "molecular": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 960,
+          "meshes": 930,
+          "triangles": 2018056,
+          "loadedBytes": 16861996
+        },
+        "pathway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 36,
+          "meshes": 34,
+          "triangles": 348768,
+          "loadedBytes": 8496932
+        },
+        "teaching": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 84,
+          "meshes": 68,
+          "triangles": 18080,
+          "loadedBytes": 208056
+        }
+      },
+      "firstFrame": {
+        "seconds": 2.5055999999999066,
+        "frames": 151,
+        "rafFps": 60.3,
+        "drawCalls": 3775,
+        "drawCallsPerFrame": 25,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60,
+        "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "materialsSummary": null,
+      "resources": [
+        {
+          "name": "/theme-boot.js",
+          "durationMs": 13,
+          "transferSize": 844,
+          "decodedBodySize": 544
+        },
+        {
+          "name": "/static/index-BptL-noF.css",
+          "durationMs": 14,
+          "transferSize": 56177,
+          "decodedBodySize": 55877
+        },
+        {
+          "name": "/static/index-CQ7glyJ7.js",
+          "durationMs": 13,
+          "transferSize": 168517,
+          "decodedBodySize": 168217
+        },
+        {
+          "name": "/static/three-vendor-Dk2WNJOY.js",
+          "durationMs": 15,
+          "transferSize": 664866,
+          "decodedBodySize": 664566
+        },
+        {
+          "name": "/assets/manifest.json",
+          "durationMs": 4,
+          "transferSize": 45127,
+          "decodedBodySize": 44827
+        },
+        {
+          "name": "/assets/airway.glb",
+          "durationMs": 29,
+          "transferSize": 7311808,
+          "decodedBodySize": 7311508
+        },
+        {
+          "name": "/assets/molecular.glb",
+          "durationMs": 111,
+          "transferSize": 16862296,
+          "decodedBodySize": 16861996
+        },
+        {
+          "name": "/assets/biofilm.glb",
+          "durationMs": 40,
+          "transferSize": 3587804,
+          "decodedBodySize": 3587504
+        },
+        {
+          "name": "/assets/pathway.glb",
+          "durationMs": 20,
+          "transferSize": 8497232,
+          "decodedBodySize": 8496932
+        },
+        {
+          "name": "/assets/teaching.glb",
+          "durationMs": 5,
+          "transferSize": 208356,
+          "decodedBodySize": 208056
+        }
+      ],
+      "logs": []
+    },
+    {
+      "repeat": 2,
+      "wallMsToGoto": 4838,
+      "performanceNowAtHook": 300,
+      "performanceNowAtAllAssetsLoaded": 505,
+      "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "assetStatuses": {
+        "airway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 27,
+          "meshes": 22,
+          "triangles": 404468,
+          "loadedBytes": 7311508
+        },
+        "biofilm": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 12,
+          "meshes": 10,
+          "triangles": 184632,
+          "loadedBytes": 3587504
+        },
+        "molecular": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 960,
+          "meshes": 930,
+          "triangles": 2018056,
+          "loadedBytes": 16861996
+        },
+        "pathway": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 36,
+          "meshes": 34,
+          "triangles": 348768,
+          "loadedBytes": 8496932
+        },
+        "teaching": {
+          "status": "loaded",
+          "source": "glb",
+          "nodes": 84,
+          "meshes": 68,
+          "triangles": 18080,
+          "loadedBytes": 208056
+        }
+      },
+      "firstFrame": {
+        "seconds": 2.5039,
+        "frames": 151,
+        "rafFps": 60.3,
+        "drawCalls": 3775,
+        "drawCallsPerFrame": 25,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60,
+        "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "materialsSummary": null,
+      "resources": [
+        {
+          "name": "/theme-boot.js",
+          "durationMs": 11,
+          "transferSize": 844,
+          "decodedBodySize": 544
+        },
+        {
+          "name": "/static/index-CQ7glyJ7.js",
+          "durationMs": 11,
+          "transferSize": 168517,
+          "decodedBodySize": 168217
+        },
+        {
+          "name": "/static/three-vendor-Dk2WNJOY.js",
+          "durationMs": 12,
+          "transferSize": 664866,
+          "decodedBodySize": 664566
+        },
+        {
+          "name": "/static/index-BptL-noF.css",
+          "durationMs": 11,
+          "transferSize": 56177,
+          "decodedBodySize": 55877
+        },
+        {
+          "name": "/assets/manifest.json",
+          "durationMs": 4,
+          "transferSize": 45127,
+          "decodedBodySize": 44827
+        },
+        {
+          "name": "/assets/airway.glb",
+          "durationMs": 25,
+          "transferSize": 7311808,
+          "decodedBodySize": 7311508
+        },
+        {
+          "name": "/assets/molecular.glb",
+          "durationMs": 106,
+          "transferSize": 16862296,
+          "decodedBodySize": 16861996
+        },
+        {
+          "name": "/assets/biofilm.glb",
+          "durationMs": 43,
+          "transferSize": 3587804,
+          "decodedBodySize": 3587504
+        },
+        {
+          "name": "/assets/pathway.glb",
+          "durationMs": 31,
+          "transferSize": 8497232,
+          "decodedBodySize": 8496932
+        },
+        {
+          "name": "/assets/teaching.glb",
+          "durationMs": 4,
+          "transferSize": 208356,
+          "decodedBodySize": 208056
+        }
+      ],
+      "logs": []
+    }
+  ],
+  "views": [
+    {
+      "id": "01-airway-overview",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/01-airway-overview.png",
+      "bytes": 641568,
+      "sha256": "b1db97cc635d80842f5e0ba0a084777f6670ab3c3e4aaeebf2332d76f12dbfdb",
+      "perf": {
+        "rafFps": 60.3,
+        "drawCallsPerFrame": 25,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.7,
+        "appFps": 60
+      },
+      "activeCamera": "airway_overview",
+      "activeZone": "airway",
+      "camera": {
+        "position": [
+          14,
+          8,
+          21
+        ],
+        "target": [
+          -3,
+          -5,
+          -1
+        ],
+        "distance": 30.692,
+        "fov": 41.112
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 2
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "02-biofilm-surface",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/02-biofilm-surface.png",
+      "bytes": 759564,
+      "sha256": "2580009d79bd78c4c7d2689533821aa21ca3b5cddf7f92197f21084da6c036cf",
+      "perf": {
+        "rafFps": 60.4,
+        "drawCallsPerFrame": 12,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "biofilm_surface",
+      "activeZone": "biofilm",
+      "camera": {
+        "position": [
+          34,
+          38,
+          66
+        ],
+        "target": [
+          0,
+          9,
+          -2
+        ],
+        "distance": 81.37,
+        "fov": 29.242
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 4
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "03-phage-portrait",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/03-phage-portrait.png",
+      "bytes": 757161,
+      "sha256": "eddeb1bdb42ae38f654feb50c95796989f7991b7cba88c274301d693d66ecb2f",
+      "perf": {
+        "rafFps": 60.3,
+        "drawCallsPerFrame": 693,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "phage_portrait",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -54,
+          20,
+          38
+        ],
+        "target": [
+          -69,
+          4.8,
+          3.5
+        ],
+        "distance": 40.574,
+        "fov": 24.19
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 3
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "04-receptor-docking",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/04-receptor-docking.png",
+      "bytes": 584296,
+      "sha256": "713749e4a2734c49fa46cdf961541653bb80790a5ebe9f7a0dcbcd03343d1838",
+      "perf": {
+        "rafFps": 60.1,
+        "drawCallsPerFrame": 695,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.7,
+        "appFps": 60
+      },
+      "activeCamera": "receptor_docking",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -40,
+          40,
+          76
+        ],
+        "target": [
+          -67,
+          10,
+          5
+        ],
+        "distance": 81.67,
+        "fov": 28.072
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 6
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "05-envelope-cross-section",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/05-envelope-cross-section.png",
+      "bytes": 757009,
+      "sha256": "75cd74548606904a10d8880b50c195f228101dcc2057a8ae3ef7b3b7cd9e10c7",
+      "perf": {
+        "rafFps": 60.3,
+        "drawCallsPerFrame": 722,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.7,
+        "appFps": 60
+      },
+      "activeCamera": "envelope_cross_section",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -44,
+          10,
+          34
+        ],
+        "target": [
+          -68,
+          0.5,
+          3
+        ],
+        "distance": 40.339,
+        "fov": 25.989
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 4
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "06-exploded-molecular",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/06-exploded-molecular.png",
+      "bytes": 514834,
+      "sha256": "a05d3d26e7e47514fb56d3187fa236057342ff690001cd699036435d55ad4a42",
+      "perf": {
+        "rafFps": 60.2,
+        "drawCallsPerFrame": 671,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "exploded_molecular",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -32,
+          40,
+          66
+        ],
+        "target": [
+          -66,
+          26,
+          4
+        ],
+        "distance": 72.083,
+        "fov": 28.072
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 1
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "07-therapeutic-pathway",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/07-therapeutic-pathway.png",
+      "bytes": 513826,
+      "sha256": "b792c4bd7abf87b6c3c4514d6daf649c60f92f794b681e426fbaa4608fb79132",
+      "perf": {
+        "rafFps": 60.2,
+        "drawCallsPerFrame": 37,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "therapeutic_pathway",
+      "activeZone": "pathway",
+      "camera": {
+        "position": [
+          0,
+          38,
+          88
+        ],
+        "target": [
+          0,
+          3,
+          -2
+        ],
+        "distance": 96.566,
+        "fov": 31.891
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 0
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "08-teaching-lifecycle",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/08-teaching-lifecycle.png",
+      "bytes": 541364,
+      "sha256": "751a5b234e321c1a59a29fef0ab05a86b7c04b80fc7b10da59c1e1bb88986b55",
+      "perf": {
+        "rafFps": 60.1,
+        "drawCallsPerFrame": 60,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "teaching_lifecycle",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          235,
+          105,
+          190
+        ],
+        "target": [
+          165,
+          -18,
+          -95
+        ],
+        "distance": 318.204,
+        "fov": 26.992
+      },
+      "inspection": {
+        "selected": null,
+        "highlightedMeshes": 0,
+        "dimmedMeshes": 0,
+        "matchedIds": [],
+        "available": false
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 1
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": true,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": true
+      }
+    },
+    {
+      "id": "09-inspection-capsid",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/09-inspection-capsid.png",
+      "bytes": 648464,
+      "sha256": "16b56ede692a94b0763ce211386bb56fef20bb596344bcf341767e44e48a8e5e",
+      "perf": {
+        "rafFps": 60.2,
+        "drawCallsPerFrame": 1066,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "phage_portrait",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -54,
+          20,
+          38
+        ],
+        "target": [
+          -69,
+          4.8,
+          3.5
+        ],
+        "distance": 40.574,
+        "fov": 24.19
+      },
+      "inspection": {
+        "selected": "capsid",
+        "highlightedMeshes": 420,
+        "dimmedMeshes": 644,
+        "matchedIds": [
+          "capsid"
+        ],
+        "available": true
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 0
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "09b-inspection-outer-membrane",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/09b-inspection-outer-membrane.png",
+      "bytes": 717255,
+      "sha256": "16217bce0f19a6d224e109a1bd679d888c9d33117cd06804717dd7a48370179b",
+      "perf": {
+        "rafFps": 41.7,
+        "drawCallsPerFrame": 1440,
+        "frameMsP50": 16.7,
+        "frameMsP95": 33.4,
+        "appFps": 40.7
+      },
+      "activeCamera": "envelope_cross_section",
+      "activeZone": "molecular",
+      "camera": {
+        "position": [
+          -44,
+          10,
+          34
+        ],
+        "target": [
+          -68,
+          0.5,
+          3
+        ],
+        "distance": 40.339,
+        "fov": 25.989
+      },
+      "inspection": {
+        "selected": "outer_membrane",
+        "highlightedMeshes": 19,
+        "dimmedMeshes": 1045,
+        "matchedIds": [
+          "outer_membrane"
+        ],
+        "available": true
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 1
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    },
+    {
+      "id": "09c-inspection-matrix",
+      "file": "../../../Desktop/qa/visual_refinement/web_materials/before_head/09c-inspection-matrix.png",
+      "bytes": 750387,
+      "sha256": "b9fa5a004030f3a4f44d77ab55e9a4c12651451aa7da57e0000614435af5a1e7",
+      "perf": {
+        "rafFps": 60.3,
+        "drawCallsPerFrame": 19,
+        "frameMsP50": 16.7,
+        "frameMsP95": 16.8,
+        "appFps": 60
+      },
+      "activeCamera": "biofilm_surface",
+      "activeZone": "biofilm",
+      "camera": {
+        "position": [
+          34,
+          38,
+          66
+        ],
+        "target": [
+          0,
+          9,
+          -2
+        ],
+        "distance": 81.37,
+        "fov": 29.242
+      },
+      "inspection": {
+        "selected": "matrix",
+        "highlightedMeshes": 3,
+        "dimmedMeshes": 1061,
+        "matchedIds": [
+          "matrix"
+        ],
+        "available": true
+      },
+      "labels": {
+        "enabled": true,
+        "total": 22,
+        "visible": 1
+      },
+      "luz19": {
+        "rootFound": true,
+        "fibres": 6,
+        "morphTargets": [
+          "Bind_Pilus",
+          "Miss_Unbound"
+        ]
+      },
+      "lytic": {
+        "active": false,
+        "teachingNodes": 84,
+        "teachingSource": "glb",
+        "molecularContentHidden": false
+      }
+    }
+  ],
+  "inspection": {
+    "beforeInspect": {
+      "selected": null,
+      "highlightedMeshes": 0,
+      "dimmedMeshes": 0,
+      "matchedIds": [],
+      "available": false
+    },
+    "duringInspect": {
+      "selected": "capsid",
+      "highlightedMeshes": 420,
+      "dimmedMeshes": 644,
+      "matchedIds": [
+        "capsid"
+      ],
+      "available": true
+    },
+    "afterInspect": {
+      "selected": null,
+      "highlightedMeshes": 0,
+      "dimmedMeshes": 0,
+      "matchedIds": [],
+      "available": false
+    }
+  },
+  "density": {
+    "density": 0.85,
+    "expectedMatrixOpacity": 0.636,
+    "matrixMaterials": []
+  },
+  "renderer": null,
+  "hookExtraWithoutMaterials": {
+    "toneMapping": "AgX",
+    "softwareRenderer": false,
+    "pixelRatio": 1,
+    "size": [
+      1440,
+      900
+    ],
+    "docking": {
+      "rootFound": true,
+      "rootSource": "glb",
+      "position": [
+        -68.0591308314022,
+        11.306797548029728,
+        6.1940062478609885
+      ],
+      "quaternion": [
+        0.8949466435898696,
+        -0.05289151835680614,
+        0.4407489270056664,
+        -0.044870655850926255
+      ],
+      "fibres": 6,
+      "morphTargets": [
+        "Bind_Pilus",
+        "Miss_Unbound"
+      ],
+      "dnaPacked": true,
+      "dnaDelivery": true,
+      "coreChannel": true,
+      "cocktailNodes": 2,
+      "piliFull": true,
+      "piliReduced": true,
+      "exploded": false,
+      "explodeNodes": 10,
+      "sectionPartsHidden": 202
+    },
+    "lytic": {
+      "bound": true,
+      "teachingNodes": 54,
+      "attaching": 8,
+      "progeny": 14,
+      "synth": 28,
+      "patches": 4,
+      "source": "glb"
+    },
+    "phase": "polar_surface_docking",
+    "lyticPhase": "Lysis and progeny release",
+    "snapshot": {
+      "phase": "ready",
+      "error": null,
+      "loadingPercent": 100,
+      "loadingStatus": "Specimen ready",
+      "ready": true,
+      "activeDrawer": null,
+      "notesOpen": false,
+      "evidenceOpen": false,
+      "inspectorCollapsed": false
+    }
+  },
+  "materialReport": null,
+  "consoleLogsFirstRun": [
+    "console.warning: THREE.WebGLProgram: Program Info Log: (210,66-102): warning X4122: sum of 0.996094 and -2.98545e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.49272e-17 cannot be represented accurately in double precision\n(209,32-50): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision\n(210,67-85): warning X4122: sum of 1 and -1.66644e-18 cannot be represented accurately in double precision"
+  ]
+}

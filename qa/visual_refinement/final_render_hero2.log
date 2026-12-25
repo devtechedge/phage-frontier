@@ -1,0 +1,84 @@
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views airway_overview --profile hero
+00:02.906  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- airway_overview [hero] 1920x1080 64 spp state={} zone=airway -> <REPO>\renders\hero\airway_overview.png
+00:05.266  cycles           | WARNING CUEW initialization failed: Error opening the library
+07:28.672  render           | Saved: '<REPO>\renders\hero\airway_overview.tmp_render.png'
+[render] airway_overview: ok=True seconds=443.44 peakMb=2354.1 mean=0.3838 std=0.2002 bytes=2202549 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 445.614}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+[blender_task] exit=0 elapsed=449.9s log=<REPO>\qa\blender_logs\task_render_20261225_222105.log
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views biofilm_surface --profile hero
+00:02.484  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- biofilm_surface [hero] 1920x1080 64 spp state={} zone=biofilm -> <REPO>\renders\hero\biofilm_surface.png
+00:04.687  cycles           | WARNING CUEW initialization failed: Error opening the library
+03:11.937  render           | Saved: '<REPO>\renders\hero\biofilm_surface.tmp_render.png'
+[render] biofilm_surface: ok=True seconds=187.271 peakMb=2379.3 mean=0.2797 std=0.1507 bytes=2262735 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 189.442}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+[blender_task] exit=0 elapsed=193.2s log=<REPO>\qa\blender_logs\task_render_20261225_222835.log
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views phage_portrait --profile hero
+00:02.672  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- phage_portrait [hero] 1920x1080 64 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\hero\phage_portrait.png
+00:04.906  cycles           | WARNING CUEW initialization failed: Error opening the library
+01:44.640  render           | Saved: '<REPO>\renders\hero\phage_portrait.tmp_render.png'
+[render] phage_portrait: ok=True seconds=99.759 peakMb=2429.2 mean=0.4097 std=0.3147 bytes=1835358 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 102.59}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+[blender_task] exit=0 elapsed=106.3s log=<REPO>\qa\blender_logs\task_render_20261225_223148.log
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views receptor_docking --profile hero
+00:02.016  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- receptor_docking [hero] 1920x1080 64 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\hero\receptor_docking.png
+00:03.937  cycles           | WARNING CUEW initialization failed: Error opening the library
+01:11.859  render           | Saved: '<REPO>\renders\hero\receptor_docking.tmp_render.png'
+[render] receptor_docking: ok=True seconds=67.938 peakMb=2430.1 mean=0.348 std=0.3107 bytes=1665862 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 69.818}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+[blender_task] exit=0 elapsed=72.8s log=<REPO>\qa\blender_logs\task_render_20261225_223335.log
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views envelope_cross_section --profile hero
+00:02.062  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- envelope_cross_section [hero] 1920x1080 64 spp state={'dock_u': 0.86} zone=molecular -> <REPO>\renders\hero\envelope_cross_section.png
+00:04.000  cycles           | WARNING CUEW initialization failed: Error opening the library
+01:46.234  render           | Saved: '<REPO>\renders\hero\envelope_cross_section.tmp_render.png'
+[render] envelope_cross_section: ok=True seconds=102.25 peakMb=2405.8 mean=0.3322 std=0.3025 bytes=1975682 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 104.12}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+[blender_task] exit=0 elapsed=107.2s log=<REPO>\qa\blender_logs\task_render_20261225_223448.log
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views exploded_molecular --profile hero
+00:02.047  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- exploded_molecular [hero] 1920x1080 64 spp state={'explode_luz19': 1.0} zone=molecular -> <REPO>\renders\hero\exploded_molecular.png
+00:03.937  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:32.234  render           | Saved: '<REPO>\renders\hero\exploded_molecular.tmp_render.png'
+[render] exploded_molecular: ok=True seconds=28.317 peakMb=2406.0 mean=0.209 std=0.1504 bytes=1877780 exposure=1.45
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 30.171}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+[blender_task] exit=0 elapsed=33.2s log=<REPO>\qa\blender_logs\task_render_20261225_223635.log
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views teaching_lifecycle --profile hero
+00:02.031  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- teaching_lifecycle [hero] 1920x1080 64 spp state={'lytic_mode': 1, 'lytic_u': 0.95} zone=molecular -> <REPO>\renders\hero\teaching_lifecycle.png
+00:03.922  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:50.125  render           | Saved: '<REPO>\renders\hero\teaching_lifecycle.tmp_render.png'
+[render] teaching_lifecycle: ok=True seconds=46.208 peakMb=2304.9 mean=0.1688 std=0.181 bytes=1823730 exposure=0.35
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 47.973}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+[blender_task] exit=0 elapsed=50.9s log=<REPO>\qa\blender_logs\task_render_20261225_223708.log

@@ -58,6 +58,28 @@ each entry supports.
 - **Six flexible fibres:** the three fibre ORFs are gp39, gp40 and gp41.
 - **Genome:** 43,548 bp linear double-stranded DNA, GenBank `NC_010326.1`.
 
+### How the visible LUZ19 surface is generated
+
+- The 780 capsid subunits, portal, adaptor, core, tail and channel use the
+  deposited heavy-atom coordinates, not only C-alpha points. Every prototype was
+  matched back to its deposited chain by Kabsch alignment (maximum C-alpha
+  fit RMSD 0.00005 A across all 28 prototypes). The extraction is reproducible
+  with `references/structure/extract_heavy_atoms.py`; its data is
+  `blender/data/luz19_heavy_atoms.json` (52,334 non-hydrogen atoms).
+- Atoms are assigned element-aware, van der Waals-derived radii (C 0.0322,
+  N 0.0304, O 0.0294, S/P 0.0331 Blender units; the threshold-0.6 metaball
+  isosurface lands at about 0.575x the element radius, giving an effective
+  carbon radius of about 1.85 A). Hydrogen atoms are omitted because several
+  deposited entries do not contain them; no hydrogens were added.
+- Each prototype is converted once and instanced at the validated symmetry
+  transforms. Smoothing and decimation use per-group triangle budgets; the
+  saved `.blend` mesh is validated after decimation.
+- This is a **heavy-atom-derived visual molecular surface**, not an
+  electrostatic potential, a solvent-accessible surface computed by MSMS or
+  EDTSurf, or an atomistic simulation. No such executable was available in the
+  installed environment. The exact deposited coordinate values remain the
+  source of the shape.
+
 ### What is conceptual or artistic
 
 - Atomic fibre coordinates are not in the seven deposited sets used, so the
@@ -94,7 +116,7 @@ world origins so the scale jump is an explicit, labelled transition.
 | C. Molecular encounter | `PF_C_Molecular` | 1 unit = 10 nm | Gram-negative envelope, type IV pili, the 780-subunit LUZ19 capsid, portal, adaptor, internal core, short tail, six fibres and DNA |
 | D. Therapeutic pathway | `PF_D_Therapeutic_Pathway` | schematic | Five specialist-led steps and a conceptual susceptibility field |
 
-The measured cryo-EM protein envelopes are instanced from 28 prototype conformers.
+The heavy-atom-derived protein surfaces are instanced from 28 prototype conformers.
 The eight camera presets, scale bars and physical unit labels live in
 `shared/scene_spec.json`; cameras use a vertical 24 mm sensor fit so the
 Three.js field of view can be derived as `2 * atan(12 / lensMm)`.
@@ -140,7 +162,7 @@ is not a time-resolved LUZ19 movie.
 
 ## 5. Clinical evidence, plainly stated
 
-### BX004-A (Weiner et al., *Nature Communications*, 1 July 2025)
+### BX004-A (Weiner et al., *Nature Communications*, 1 July 2025; Author Correction 27 February 2026)
 
 Part 1 of a phase 1b/2a randomised, double-blind, placebo-controlled trial in
 adults with cystic fibrosis and chronic *P. aeruginosa* infection. Nine adults
@@ -150,6 +172,28 @@ safety and tolerability endpoints were met. Exploratory pharmacokinetics
 indicated delivery to the lower respiratory tract, and exploratory sputum
 density signals varied by time point. With nine participants, efficacy remains
 unproven. The cocktail is BMX-P1/BMX-P2/BMX-P3, not LUZ19.
+
+**Author Correction (27 February 2026).** The original article (DOI
+`10.1038/s41467-025-60598-4`, published 1 July 2025) has a published Author
+Correction: Weiner et al., "Author Correction: Phage therapy with nebulized
+cocktail BX004-A for chronic *Pseudomonas aeruginosa* infections in cystic
+fibrosis: a randomized first-in-human trial", *Nature Communications*,
+published **27 February 2026**, DOI `10.1038/s41467-026-70146-3`, PMID
+`41760669`, PMCID `PMC12949002`. The notice states that, in the version
+initially published, a number of samples were incorrectly included in the
+analysis that led to Fig. 2. In the Fig. 2b-d legend, synthetic CF medium
+(SCFM) sample sizes were changed from "SCFM-27" to "SCFM-6." Coordinates in
+Fig. 2b-d were removed and the image replaced; in Supplementary Fig. 1, some
+coordinates were removed; in Supplementary Data 4, the irrelevant samples were
+removed; and Source Data for Fig. 2 and Supplementary Fig. 1 were updated. The
+figures, Supplementary and Source Data were amended in the HTML and PDF versions
+of the article. The publisher states: **"The changes do not affect the results
+or conclusions of the study."** The exhibit therefore reports the correction as
+a dated erratum and does not treat it as a change to the trial's conclusions.
+The correction notice was read from the publisher-deposited PubMed Central
+record `PMC12949002`; `nature.com` returned HTTP 503 to automated fetches on
+25 December 2026, and the DOI, date and article number were verified through the
+CrossRef DOI API.
 
 ### Personalised inhaled phage therapy (Chan et al., *Nature Medicine*, 29 April 2025)
 

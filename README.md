@@ -47,6 +47,10 @@ More captures: `docs/screenshots/02-biofilm-surface.png`,
 A 20-second storyboard film is in `animation/phage_frontier_film.mp4` and
 `.webm`.
 
+> The screenshots and film on this branch were captured from the local
+> production build of `refine/phage-frontier-visual-quality`. The live
+> deployment still serves `main` until that branch is reviewed and merged.
+
 ---
 
 ## Features
@@ -57,7 +61,9 @@ A 20-second storyboard film is in `animation/phage_frontier_film.mp4` and
 - **Cryo-EM-derived LUZ19:** 780 capsid subunits (420 gp32, 240 gp48, 120
   gp47), dodecameric gp30 portal and gp33 adaptor, internal gp35/gp36/gp37
   core, short non-contractile gp34/gp38/gp29 tail, six flexible fibres and a
-  43,548 bp dsDNA genome. No T4-style contractile sheath is modelled.
+  43,548 bp dsDNA genome. No T4-style contractile sheath is modelled. Surfaces
+  are a heavy-atom-derived visual molecular surface fitted to 52,334 deposited
+  non-hydrogen atoms from CC0 entries; the fibre curves are conceptual.
 - **Eight camera presets and a scale navigator:** Airway Overview, Biofilm
   Surface, Phage Portrait, Receptor Docking, Envelope Cross-section, LUZ19
   Exploded and Cutaway, Therapeutic Pathway, and Lytic Lifecycle (Conceptual).
@@ -92,7 +98,7 @@ A 20-second storyboard film is in `animation/phage_frontier_film.mp4` and
 |---|---|
 | Frontend | Vite 7.3.8, strict TypeScript 5.9, Three.js 0.186 `WebGLRenderer`, no UI framework |
 | 3D source | Blender 5.3.1 native ARM64, procedural `bpy`, Cycles CPU + OpenImageDenoise |
-| 3D assets | Five zone-local GLBs: 2,974,004 triangles, 36,465,996 bytes, hashed manifest |
+| 3D assets | Five zone-local GLBs: 4,390,612 triangles, 49,976,428 bytes, hashed manifest |
 | Science data | CC0 RCSB PDB structures `9S9B`, `9SYS`, `9S5J`, `28SD`, `9SFD`, `9SFN`, `9S0Y`; GenBank `NC_010326.1` |
 | Simulation | Pure deterministic TypeScript; 56 golden LUZ19 docking states; separate lytic-cycle weights |
 | Tests | Vitest 4 (193 unit tests) and Playwright (24 desktop/mobile tests, 22 run + 2 project skips) |
@@ -153,10 +159,16 @@ The editable project is `project/phage_frontier.blend`.
   in the personalised inhaled series. The interface repeats this distinction in
   the structural-model card and the clinical-evidence drawer.
 - **BX004-A** (Weiner et al., *Nature Communications*, 1 July 2025,
-  NCT05010577): Part 1 of a phase 1b/2a randomised, double-blind,
-  placebo-controlled study; 9 adults with cystic fibrosis (7 active, 2 placebo),
-  alongside standard inhaled antibiotics. Safety/tolerability endpoints were met;
-  exploratory sputum changes varied and the sample is small.
+  NCT05010577; **Author Correction published 27 February 2026**, DOI
+  `10.1038/s41467-026-70146-3`): Part 1 of a phase 1b/2a randomised,
+  double-blind, placebo-controlled study; 9 adults with cystic fibrosis (7
+  active, 2 placebo), alongside standard inhaled antibiotics.
+  Safety/tolerability endpoints were met; exploratory sputum changes varied and
+  the sample is small. The correction states that some samples were incorrectly
+  included in the analysis behind Fig. 2 (legend sample size changed from
+  SCFM-27 to SCFM-6), that affected coordinates/samples were removed, and that
+  the figure, supplementary and source data were updated while the results and
+  conclusions were not affected. The exhibit cites the corrected article.
 - **Chan et al.** (*Nature Medicine*, 29 April 2025): 9 adults with cystic
   fibrosis, compassionate use, no control group, 2-3 phage cocktails in 6 and
   single phage in 3, with concurrent or recent antibiotics. Reported median
@@ -178,7 +190,9 @@ Full source register, claim ledger and access limitations:
 - [Architecture and data flow](docs/ARCHITECTURE.md)
 - [Science, scale and provenance](docs/SCIENCE.md)
 - [Quality assurance and verification](docs/QA.md)
-- [Blender render notes and critique cycles](qa/render_notes.md)
+- [Blender render notes](qa/render_notes.md) and
+  [visual critique cycles](qa/visual_refinement/critique_cycles.md)
+- [Visual refinement acceptance report](qa/visual_refinement/final_acceptance.md)
 
 ---
 

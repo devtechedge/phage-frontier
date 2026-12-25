@@ -54,9 +54,9 @@ Global Value @fullLiteral64_c705 = internal  __constant constant float 2.500000e
 
 Global Value @fullLiteral6_c214 = internal  __constant constant float 6.250000e-02, align 4
 
-00:18.953  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_32_540p_run1_vulkan.png'
+00:18.953  render           | Saved: '<MACHINE>\bench\bench_eevee_32_540p_run1_vulkan.png'
 BENCH_STEP eevee_32_540p_run1 17.005 s mean 0.2862 std 0.1976
-00:21.797  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_32_540p_run2_vulkan.png'
+00:21.797  render           | Saved: '<MACHINE>\bench\bench_eevee_32_540p_run2_vulkan.png'
 BENCH_STEP eevee_32_540p_run2 2.735 s mean 0.6837 std 0.1361
 Global Value @fullLiteral15_c1429 = internal  __constant constant float 5.000000e-01, align 4
 
@@ -102,7 +102,7 @@ Global Value @fullLiteral0_c1475 = internal  __constant constant float 2.000000e
 
 Global Value @fullLiteral24_c1501 = internal  __constant constant float 0x3FA99999A0000000, align 4
 
-00:27.250  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_eevee_rt_32_540p_vulkan.png'
+00:27.250  render           | Saved: '<MACHINE>\bench\bench_eevee_rt_32_540p_vulkan.png'
 BENCH_STEP eevee_rt_32_540p 5.339 s mean 0.6798 std 0.1306
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 

@@ -208,6 +208,16 @@ export class InspectionController {
       standard.emissive.setRGB(0, 0, 0);
       standard.emissiveIntensity = 0;
     }
+    // Dimmed meshes are near-invisible (opacity <= 0.075) yet in the molecular
+    // zone they are 1,000+ draw calls. Drop the physical-only clearcoat/sheen
+    // lobes on the clones so dimming does not multiply fragment cost.
+    const physical = clone as THREE.MeshPhysicalMaterial;
+    if (physical.isMeshPhysicalMaterial) {
+      physical.clearcoat = 0;
+      physical.clearcoatRoughness = 0;
+      physical.sheen = 0;
+    }
+    if ("envMapIntensity" in standard) standard.envMapIntensity = Math.min(0.6, standard.envMapIntensity ?? 1);
     clone.name = `${base.name}__pf_dim`;
     clone.needsUpdate = true;
     this.dimCache.set(base, clone);

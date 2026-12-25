@@ -1,0 +1,347 @@
+{
+  "note": "GLBs exported from a snapshot of the biofilm-airway candidate blend with the updated scripts/blender_task.py (EXPORT_ALPHA incl. new EPS/mucus gels, export_vertex_color=ACTIVE) into a temp directory. The snapshot is NOT project/phage_frontier.blend and public/assets was NOT modified.",
+  "sourceBlendSnapshot": {
+    "file": "phage_bio_candidate.blend (copied to temp)",
+    "bytes": 51896788,
+    "sha256": "1740839300e1cc25acdb631b817c66b814e5e9e5660e5742e237f543f3b5ebb5",
+    "builtAtLocal": "2026-12-25 16:48:38"
+  },
+  "blenderVersion": "5.3.1",
+  "exportSeconds": 6.546,
+  "peakMb": 766.4,
+  "projectBlendOnDisk": {
+    "file": "project/phage_frontier.blend",
+    "bytes": 51896277,
+    "sha256": "890550318539ac37c90ff1d84dc07716e3866daa24d8b7a80973725f50e93324",
+    "modified": "2026-12-25T11:31:36.091Z"
+  },
+  "exporterOptions": {
+    "export_format": "GLB",
+    "use_selection": true,
+    "export_apply": false,
+    "export_morph": true,
+    "export_morph_normal": true,
+    "export_try_sparse_sk": false,
+    "export_extras": true,
+    "export_cameras": false,
+    "export_lights": false,
+    "export_animations": false,
+    "export_yup": true,
+    "export_texcoords": false,
+    "export_normals": true,
+    "export_materials": "EXPORT",
+    "export_vertex_color": "ACTIVE",
+    "export_image_format": "NONE",
+    "export_gn_mesh": false
+  },
+  "materialLibrarySpecNames": 60,
+  "exportedMaterialNames": 56,
+  "unmapped": [],
+  "zones": [
+    {
+      "id": "airway",
+      "bytes": 12181632,
+      "sha256": "bc4939c5e66d6338ebde8c04a2c9e11e24063213002aa6923e515cd5dd32aa33",
+      "nodes": 20,
+      "meshes": 19,
+      "triangles": 692838,
+      "materials": [
+        "M_Airway_Biofilm_Plaque",
+        "M_Airway_Biofilm_EPS_Gel",
+        "M_Biofilm_Matrix",
+        "M_OuterMembrane_Porin",
+        "M_Epithelium_Wet",
+        "M_Epithelium_CutEdge",
+        "M_Goblet_Cell",
+        "M_Mucus_Gel",
+        "M_Mucus_Ridge_Gel",
+        "M_Neutrophil_Bg",
+        "M_SmoothMuscle",
+        "M_SmoothMuscle_CutEdge",
+        "M_Submucosa",
+        "M_Submucosa_CutEdge",
+        "M_Cilia_Macro_Illustrative",
+        "M_Cilia",
+        "M_Aerosol_Droplet"
+      ],
+      "materialCount": 17,
+      "vertexColorMeshes": [],
+      "morphMeshes": [],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    },
+    {
+      "id": "biofilm",
+      "bytes": 10702952,
+      "sha256": "e46b77ed19d10496b5611313673ea24e5f04b1e6f31c3792b4287f783522b4e5",
+      "nodes": 11,
+      "meshes": 10,
+      "triangles": 532272,
+      "materials": [
+        "M_Biofilm_Matrix",
+        "M_Biofilm_EPS_Sheet",
+        "M_Biofilm_EPS_Socket",
+        "M_Biofilm_EPS_Strand",
+        "M_Biofilm_EPS_Fibril",
+        "M_Flagellum",
+        "M_Biofilm_Substratum_Hydrated",
+        "M_Bacteria_Rod",
+        "M_TypeIV_Pilus"
+      ],
+      "materialCount": 9,
+      "vertexColorMeshes": [
+        "Biofilm_Rods_Colony_0_Mesh",
+        "Biofilm_Rods_Colony_1_Mesh",
+        "Biofilm_Rods_Colony_2_Mesh",
+        "Biofilm_Rods_Colony_3_Mesh",
+        "Biofilm_Rods_Colony_4_Mesh"
+      ],
+      "morphMeshes": [],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    },
+    {
+      "id": "molecular",
+      "bytes": 17295084,
+      "sha256": "319d8d8d0358494089f1b1a3cd96f8ea0748f701155876831c72972e465580e6",
+      "nodes": 927,
+      "meshes": 57,
+      "triangles": 2716588,
+      "materials": [
+        "M_Cytoplasm",
+        "M_LUZ19_Decor_gp48",
+        "M_LUZ19_Fibre_Protein",
+        "M_LUZ19_Adaptor_gp33",
+        "M_Ribosome",
+        "M_InnerMembrane",
+        "M_InnerMembrane_CutFace",
+        "M_OuterMembrane_LPS",
+        "M_OuterMembrane_CutFace",
+        "M_Peptidoglycan",
+        "M_LUZ19_Core_Middle_gp36",
+        "M_LUZ19_Core_Scaffold_gp35",
+        "M_LUZ19_Core_Cap_gp37",
+        "M_LUZ19_Channel_gp29",
+        "M_LUZ19_Crown_gp38",
+        "M_LUZ19_Decor_gp47",
+        "M_LUZ19_Capsid_gp32",
+        "M_LUZ19_Nozzle_gp34",
+        "M_LUZ19_Portal_gp30",
+        "M_DNA_Genome",
+        "M_LUZ19_Fibre_DistalTip",
+        "M_OuterMembrane_Porin",
+        "M_Secretin_Pore",
+        "M_TypeIV_Pilus"
+      ],
+      "materialCount": 24,
+      "vertexColorMeshes": [],
+      "morphMeshes": [
+        "LUZ19_Fibre_0_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_1_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_2_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_3_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_4_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_5_Mesh:Bind_Pilus/Miss_Unbound"
+      ],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    },
+    {
+      "id": "pathway",
+      "bytes": 8496932,
+      "sha256": "0b86a275ec269484b080f4d7cc51b338c70602eec75ce8ea52318d885260093c",
+      "nodes": 35,
+      "meshes": 34,
+      "triangles": 348768,
+      "materials": [
+        "M_Agar_Schematic",
+        "M_Plaque_Alabaster",
+        "M_Text_Ink",
+        "M_Plinth_Basalt",
+        "M_Accent_Teal",
+        "M_Accent_Terracotta",
+        "M_Plaque_Clear_Zone",
+        "M_OuterMembrane_LPS"
+      ],
+      "materialCount": 8,
+      "vertexColorMeshes": [],
+      "morphMeshes": [],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    },
+    {
+      "id": "teaching",
+      "bytes": 208056,
+      "sha256": "9ae95eb50ac3ea2db216fb422fe6c6aaa075929b9d1d65ebc11b702e64101228",
+      "nodes": 55,
+      "meshes": 7,
+      "triangles": 18080,
+      "materials": [
+        "M_Teaching_Phage_Schematic",
+        "M_OuterMembrane_LPS",
+        "M_LUZ19_Fibre_Protein",
+        "M_Teaching_Synthesis"
+      ],
+      "materialCount": 4,
+      "vertexColorMeshes": [],
+      "morphMeshes": [],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    }
+  ],
+  "newMaterialsFromExport": [
+    {
+      "name": "M_Airway_Biofilm_EPS_Gel",
+      "baseColor": [
+        0.8,
+        0.92,
+        0.88
+      ],
+      "roughness": 0.18,
+      "alpha": 0.45,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "M_Biofilm_EPS_Fibril",
+      "baseColor": [
+        0.82,
+        0.84,
+        0.66
+      ],
+      "roughness": 0.4,
+      "alpha": 0.6,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "M_Biofilm_EPS_Sheet",
+      "baseColor": [
+        0.72,
+        0.76,
+        0.56
+      ],
+      "roughness": 0.5,
+      "alpha": 0.45,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "M_Biofilm_EPS_Socket",
+      "baseColor": [
+        0.56,
+        0.62,
+        0.42
+      ],
+      "roughness": 0.52,
+      "alpha": 0.6,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "M_Biofilm_EPS_Strand",
+      "baseColor": [
+        0.74,
+        0.76,
+        0.54
+      ],
+      "roughness": 0.42,
+      "alpha": 0.55,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "M_Biofilm_Substratum_Hydrated",
+      "baseColor": [
+        0.46,
+        0.38,
+        0.24
+      ],
+      "roughness": 0.34,
+      "alpha": 1,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "M_Cilia_Macro_Illustrative",
+      "baseColor": [
+        0.94,
+        0.86,
+        0.78
+      ],
+      "roughness": 0.24,
+      "alpha": 1,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "M_Epithelium_CutEdge",
+      "baseColor": [
+        0.64,
+        0.24,
+        0.2
+      ],
+      "roughness": 0.4,
+      "alpha": 1,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "M_Mucus_Ridge_Gel",
+      "baseColor": [
+        0.76,
+        0.7,
+        0.48
+      ],
+      "roughness": 0.1,
+      "alpha": 0.6,
+      "alphaMode": "BLEND"
+    },
+    {
+      "name": "M_SmoothMuscle_CutEdge",
+      "baseColor": [
+        0.58,
+        0.17,
+        0.17
+      ],
+      "roughness": 0.44,
+      "alpha": 1,
+      "alphaMode": "OPAQUE"
+    },
+    {
+      "name": "M_Submucosa_CutEdge",
+      "baseColor": [
+        0.84,
+        0.7,
+        0.56
+      ],
+      "roughness": 0.42,
+      "alpha": 1,
+      "alphaMode": "OPAQUE"
+    }
+  ],
+  "mBacteriaRod": {
+    "name": "M_Bacteria_Rod",
+    "baseColor": [
+      1,
+      1,
+      1
+    ],
+    "roughness": 0.5,
+    "metallic": 0,
+    "alpha": 1,
+    "alphaMode": "OPAQUE",
+    "emissionColor": [
+      1,
+      1,
+      1
+    ],
+    "emissionStrength": 0,
+    "vertexTint": true,
+    "sourceBaseColor": [
+      0.2,
+      0.28,
+      0.25
+    ]
+  },
+  "observedIssuesInCandidateSnapshot": [
+    "23 Blender warnings 'Mesh ... is not valid, and may be exported wrongly' during export of the candidate molecular.glb (LUZ19 meshes); candidate 03-phage-portrait / 05-envelope-cross-section browser captures show the LUZ19 capsid and envelope as speckled point clouds. Not caused by materialLibrary (public molecular.glb renders solid, see after/03, after/05)."
+  ]
+}

@@ -1,0 +1,14 @@
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "<REPO>\blender\build.py" --
+00:01.562  cycles           | WARNING CUEW initialization failed: Error opening the library
+[build] controller + materials done (0.1s)
+[build] airway done (1.9s)
+[build] biofilm done (3.0s)
+[build] molecular bacterium done (3.7s)
+[build] LUZ19 done (5.7s, est virion tris 1880160)
+[build] pathway done (8.8s)
+Info: Saved as "phage_frontier.tmp.blend"
+[build] SUCCESS {"blend_path": "project/phage_frontier.blend", "size_mb": 50.602, "build_seconds": 11.91, "peak_rss_mb": 575.7, "objects_total": 1155, "mesh_objects": 1072, "materials": 61, "cameras": ["Cam_airway_overview", "Cam_biofilm_surface", "Cam_phage_portrait", "Cam_receptor_docking", "Cam_envelope_cross_section", "Cam_exploded_molecular", "Cam_therapeutic_pathway", "Cam_teaching_lifecycle"], "luz19_total_estimated_tris": 1880160, "luz19_unique_prototypes": 28, "base_mesh_faces_sum": 4167805}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+
+Blender quit
+[blender_task] exit=0 elapsed=13.7s log=<REPO>\qa\blender_logs\task_build_20261225_212110.log

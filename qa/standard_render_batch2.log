@@ -1,24 +1,24 @@
-[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --views teaching_lifecycle,receptor_docking,exploded_molecular,therapeutic_pathway,envelope_cross_section --profile standard
-00:05.641  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views teaching_lifecycle,receptor_docking,exploded_molecular,therapeutic_pathway,envelope_cross_section --profile standard
+00:05.641  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
-[render] --- teaching_lifecycle [standard] 1280x720 36 spp state={'lytic_mode': 1, 'lytic_u': 0.95} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\teaching_lifecycle.png
+[render] --- teaching_lifecycle [standard] 1280x720 36 spp state={'lytic_mode': 1, 'lytic_u': 0.95} zone=molecular -> <REPO>\renders\standard\teaching_lifecycle.png
 00:08.750  cycles           | WARNING CUEW initialization failed: Error opening the library
-01:33.844  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\teaching_lifecycle.tmp_render.png'
+01:33.844  render           | Saved: '<REPO>\renders\standard\teaching_lifecycle.tmp_render.png'
 [render] teaching_lifecycle: ok=True seconds=85.129 peakMb=1280.6 mean=0.1636 std=0.1744 bytes=823863 exposure=0.35
-[render] --- receptor_docking [standard] 1280x720 36 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\receptor_docking.png
-03:41.047  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\receptor_docking.tmp_render.png'
+[render] --- receptor_docking [standard] 1280x720 36 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\standard\receptor_docking.png
+03:41.047  render           | Saved: '<REPO>\renders\standard\receptor_docking.tmp_render.png'
 [render] receptor_docking: ok=True seconds=126.04 peakMb=1490.3 mean=0.344 std=0.3073 bytes=805745 exposure=0.0
-[render] --- exploded_molecular [standard] 1280x720 36 spp state={'explode_luz19': 1.0} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\exploded_molecular.png
-04:44.141  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\exploded_molecular.tmp_render.png'
+[render] --- exploded_molecular [standard] 1280x720 36 spp state={'explode_luz19': 1.0} zone=molecular -> <REPO>\renders\standard\exploded_molecular.png
+04:44.141  render           | Saved: '<REPO>\renders\standard\exploded_molecular.tmp_render.png'
 [render] exploded_molecular: ok=True seconds=61.907 peakMb=1490.3 mean=0.19 std=0.1881 bytes=865319 exposure=1.0
-[render] --- therapeutic_pathway [standard] 1280x720 36 spp state={} zone=pathway -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\therapeutic_pathway.png
-06:04.094  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\therapeutic_pathway.tmp_render.png'
+[render] --- therapeutic_pathway [standard] 1280x720 36 spp state={} zone=pathway -> <REPO>\renders\standard\therapeutic_pathway.png
+06:04.094  render           | Saved: '<REPO>\renders\standard\therapeutic_pathway.tmp_render.png'
 [render] therapeutic_pathway: ok=True seconds=78.926 peakMb=1490.3 mean=0.2501 std=0.2599 bytes=779618 exposure=0.0
-[render] --- envelope_cross_section [standard] 1280x720 36 spp state={'dock_u': 0.86} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\envelope_cross_section.png
-09:42.266  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\envelope_cross_section.tmp_render.png'
+[render] --- envelope_cross_section [standard] 1280x720 36 spp state={'dock_u': 0.86} zone=molecular -> <REPO>\renders\standard\envelope_cross_section.png
+09:42.266  render           | Saved: '<REPO>\renders\standard\envelope_cross_section.tmp_render.png'
 [render] envelope_cross_section: ok=True seconds=217.206 peakMb=1504.2 mean=0.3683 std=0.3 bytes=943990 exposure=0.0
-[render] DONE views=5 failed=0 manifest=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\render_manifest.json
+[render] DONE views=5 failed=0 manifest=<REPO>\qa\render_manifest.json
 PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 576.467}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon unregistered
-[blender_task] exit=0 elapsed=583.8s log=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\blender_logs\task_render_20261225_021839.log
+[blender_task] exit=0 elapsed=583.8s log=<REPO>\qa\blender_logs\task_render_20261225_021839.log

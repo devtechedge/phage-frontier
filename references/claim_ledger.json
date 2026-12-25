@@ -30,7 +30,7 @@
       "category": "observed_structure",
       "statement": "LUZ19 has an icosahedral capsid with 420 gp32 major capsid subunits plus 240 (81 aa, gp48) and 120 (104 aa, gp47) accessory surface protein copies = 780 subunits total.",
       "source": "luz19_cryoem (9S9B 780-meric assembly and UniProt lengths)",
-      "visual_rule": "Capsid built procedurally from cryo-EM CA-derived protein envelopes at exact symmetry positions; counts 420/240/120."
+      "visual_rule": "Capsid built from heavy-atom-derived protein surfaces at exact symmetry positions; counts 420/240/120."
     },
     {
       "id": "C04",
@@ -79,7 +79,7 @@
       "category": "conceptual_visualisation",
       "statement": "Exact atomic geometry and segmentation of the six flexible LUZ19 fibres are not in the 7 deposited PDB sets used; LUZ19 encodes three tail fibre ORFs (gp39 152 aa, gp40 301 aa, gp41 201 aa).",
       "source": "luz19_paper_abstract (six fibres, distal fibre binding) and UniProt proteome (gp39/gp40/gp41)",
-      "visual_rule": "Six curved tapered flexible fibres anchored at the gp38 crown collar with three visually distinct domain segments and globular distal tips, labelled conceptual geometry in inspection text. Fibre bundle thickness modelled ~4-5 nm."
+      "visual_rule": "Six curved tapered flexible fibres anchored at the gp38 crown collar with three visually distinct domain segments and distal tips, labelled conceptual geometry in inspection text. Fibre profile is slender (about 2-4 nm diameter)."
     },
     {
       "id": "C11",
@@ -120,7 +120,7 @@
       "id": "C16",
       "category": "clinical_observation",
       "statement": "BX004-A trial (Weiner et al., 1 Jul 2025, NCT05010577) enrolled 9 adults with CF (7 BX004-A, 2 placebo) in Part 1 of a randomised double-blind placebo-controlled phase 1b/2a study. Cocktail contained BMX-P1, BMX-P2 and BMX-P3 (not LUZ19). Primary safety/tolerability endpoints met; exploratory PK and sputum signals limited by sample size.",
-      "source": "bx004a (PMC12216271 full text verified)",
+      "source": "bx004a (PMC12216271 full text verified); see C19 for the 27 February 2026 Author Correction",
       "visual_rule": "Shown only in separate clinical evidence card with design, n, phage names and limitations. No PFU doses or nebuliser settings displayed."
     },
     {
@@ -136,6 +136,20 @@
       "statement": "Personalized phage therapy requires specialist identification of isolate, susceptibility matching, quality-assured selection/preparation, clinical/regulatory review, administration and ongoing monitoring. Würstle et al. consensus guideline (Nat Med online 21 Sep 2026) provides over 60 recommendations with 20 societies/authorities and 18 international experts.",
       "source": "guideline2026 and pkpd2024",
       "visual_rule": "Five-step therapeutic pathway panel and pathway zone label specialist-led process, variable regulatory access, and include non-medical-advice disclaimer. Never a self-service treatment recommender."
+    },
+    {
+      "id": "C19",
+      "category": "clinical_observation",
+      "statement": "The BX004-A trial report has a published Author Correction (Weiner et al., Nature Communications, 27 February 2026, DOI 10.1038/s41467-026-70146-3, PMID 41760669, PMCID PMC12949002) to the original article (DOI 10.1038/s41467-025-60598-4, 1 July 2025). In the version initially published, a number of samples were incorrectly included in the analysis that led to Fig. 2. In the Fig. 2b-d legend, synthetic CF medium (SCFM) sample sizes were changed from \"SCFM-27\" to \"SCFM-6.\" Coordinates in Fig. 2b-d were removed and the image replaced; some coordinates were removed from Supplementary Fig. 1; irrelevant samples were removed from Supplementary Data 4; and Source Data for Fig. 2 and Supplementary Fig. 1 were updated. The publisher states: \"The changes do not affect the results or conclusions of the study.\"",
+      "source": "bx004a_correction (Nature Communications Author Correction 10.1038/s41467-026-70146-3; CrossRef DOI metadata and publisher-deposited PMC12949002 verified 25 Dec 2026)",
+      "visual_rule": "Rendered verbatim in the BX004-A clinical evidence card under Reported findings and Limitations, labelled as an Author Correction dated 27 February 2026 with its own DOI and the publisher's statement that results and conclusions were not affected. Never presented as a change to the trial's conclusions; no doses, device settings or wet-lab protocols added."
+    },
+    {
+      "id": "C20",
+      "category": "observed_structure",
+      "statement": "The visible LUZ19 protein surfaces are generated from 52,334 deposited non-hydrogen atoms across 28 prototype chains matched to the deposited C-alpha coordinates with maximum fit RMSD 0.00005 A. Element-aware van der Waals-derived radii are used with Blender's metaball isosurface, then smoothed and decimated to per-group budgets. Hydrogen atoms are omitted because several deposited entries do not include them.",
+      "source": "luz19_cryoem (CC0 RCSB PDB 9S9B, 9SYS, 28SD, 9SFN, 9S0Y; references/structure/extract_heavy_atoms.py)",
+      "visual_rule": "The geometry may be described as a heavy-atom-derived visual molecular surface. Do not call it atomistic, atomic-resolution, electrostatic, or a solvent-accessible surface calculated by MSMS/EDTSurf; no such method was available or run."
     }
   ]
 }

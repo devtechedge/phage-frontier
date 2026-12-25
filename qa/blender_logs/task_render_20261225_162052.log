@@ -1,0 +1,21 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --blend <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend --views biofilm_surface,airway_overview,receptor_docking --profile draft --out-dir renders\refinement_probe --tag v3 --manifest <MACHINE>\AppData\Local\Temp\pf_bio_probe_manifest.json
+STARTED: 2026-12-25T10:50:52Z
+00:01.468  blend            | Read blend: "<MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend"
+BlenderMCP addon registered
+[render] --- biofilm_surface [draft] 800x450 16 spp state={} zone=biofilm -> <REPO>\renders\refinement_probe\draft\biofilm_surface_v3.png
+00:02.906  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:10.750  render           | Saved: '<REPO>\renders\refinement_probe\draft\biofilm_surface_v3.tmp_render.png'
+[render] biofilm_surface: ok=True seconds=7.852 peakMb=983.0 mean=0.2722 std=0.1491 bytes=433927 exposure=0.0
+[render] --- airway_overview [draft] 800x450 16 spp state={} zone=airway -> <REPO>\renders\refinement_probe\draft\airway_overview_v3.png
+00:26.031  render           | Saved: '<REPO>\renders\refinement_probe\draft\airway_overview_v3.tmp_render.png'
+[render] airway_overview: ok=True seconds=15.042 peakMb=1073.0 mean=0.3843 std=0.2022 bytes=392470 exposure=0.0
+[render] --- receptor_docking [draft] 800x450 16 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\refinement_probe\draft\receptor_docking_v3.png
+00:30.390  render           | Saved: '<REPO>\renders\refinement_probe\draft\receptor_docking_v3.tmp_render.png'
+[render] receptor_docking: ok=True seconds=4.05 peakMb=1109.6 mean=0.3642 std=0.3114 bytes=306893 exposure=0.0
+[render] DONE views=3 failed=0 manifest=<MACHINE>\AppData\Local\Temp\pf_bio_probe_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 28.654}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 30.874
+FINISHED: 2026-12-25T10:51:23Z

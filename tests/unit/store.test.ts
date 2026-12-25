@@ -35,7 +35,7 @@ describe("initial state", () => {
       compatible: true,
       resistance: false,
       biofilmDensity: 0.35,
-      showLabels: true,
+      showLabels: false,
       comparisonMode: false,
       quality: "standard",
       clinicalPanelOpen: false,
@@ -83,9 +83,9 @@ describe("initial state", () => {
     expect(a.getState()).toEqual(INITIAL_APP_STATE);
     expect(b.getState()).toEqual(INITIAL_APP_STATE);
     expect(a.getState()).not.toBe(b.getState());
-    a.setShowLabels(false);
-    expect(a.getState().showLabels).toBe(false);
-    expect(b.getState().showLabels).toBe(true);
+      a.setShowLabels(true);
+      expect(a.getState().showLabels).toBe(true);
+      expect(b.getState().showLabels).toBe(false);
     expect(a.getState()).not.toBe(b.getState());
   });
 });
@@ -96,19 +96,19 @@ describe("subscriptions and dispatch", () => {
     const seen: AppState[] = [];
     const unsubscribe = store.subscribe((state) => seen.push(state));
 
-    store.setShowLabels(false);
+    store.setShowLabels(true);
     expect(seen).toHaveLength(1);
     expect(seen[0]).toBe(store.getState());
     expect(Object.isFrozen(seen[0])).toBe(true);
 
     // No-op action: same value, no notification.
-    store.setShowLabels(false);
+    store.setShowLabels(true);
     expect(seen).toHaveLength(1);
 
     unsubscribe();
-    store.setShowLabels(true);
+    store.setShowLabels(false);
     expect(seen).toHaveLength(1);
-    expect(store.getState().showLabels).toBe(true);
+    expect(store.getState().showLabels).toBe(false);
   });
 
   it("supports multiple independent listeners and unsubscribing during dispatch", () => {

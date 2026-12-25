@@ -1,0 +1,22 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "<REPO>\blender\build.py" -- --out <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend
+STARTED: 2026-12-25T10:42:40Z
+00:01.781  cycles           | WARNING CUEW initialization failed: Error opening the library
+Traceback (most recent call last):
+  File "<REPO>\blender\build.py", line 327, in <module>
+    main()
+    ~~~~^^
+  File "<REPO>\blender\build.py", line 247, in main
+    airway_info = build_airway(mats, cols)
+  File "<REPO>\blender\model_airway.py", line 527, in build_airway
+    ico_v = ico_v * (1.0 + 0.16 * np.sin(ico_v[:, 0] * 3.1 + ico_v[:, 1] * 2.3) * np.cos(ico_v[:, 2] * 2.7))
+            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (42,3) (42,) 
+[build] controller + materials done (0.1s)
+
+Error: script failed, file: '<REPO>\blender\build.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+
+Blender quit
+EXIT_CODE: 1
+ELAPSED_SECONDS: 3.715
+FINISHED: 2026-12-25T10:42:44Z

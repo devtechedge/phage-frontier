@@ -3883,4 +3883,15 @@ html[data-theme="light"] .terminal {
   html[data-theme="light"] .cam--active {
     background: rgba(205, 228, 229, 0.94);
   }
+
+  /* Keep the specimen visible on a 390px phone: the full disclaimer lives in
+     the Clinical evidence drawer, while the headline separation stays on
+     screen. Controls also start collapsed on mobile (see app.ts). */
+  .statement__disclaimer {
+    display: none;
+  }
+
+  .masthead__title {
+    font-size: clamp(21px, 5.8vw, 27px);
+  }
 }

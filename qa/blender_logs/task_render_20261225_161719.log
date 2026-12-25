@@ -1,0 +1,18 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --blend <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend --views biofilm_surface,airway_overview --profile draft --out-dir renders\refinement_probe --tag v2 --manifest <MACHINE>\AppData\Local\Temp\pf_bio_probe_manifest.json
+STARTED: 2026-12-25T10:47:19Z
+00:01.469  blend            | Read blend: "<MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend"
+BlenderMCP addon registered
+[render] --- biofilm_surface [draft] 800x450 16 spp state={} zone=biofilm -> <REPO>\renders\refinement_probe\draft\biofilm_surface_v2.png
+00:02.922  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:10.156  render           | Saved: '<REPO>\renders\refinement_probe\draft\biofilm_surface_v2.tmp_render.png'
+[render] biofilm_surface: ok=True seconds=7.249 peakMb=986.7 mean=0.2704 std=0.1467 bytes=432902 exposure=0.0
+[render] --- airway_overview [draft] 800x450 16 spp state={} zone=airway -> <REPO>\renders\refinement_probe\draft\airway_overview_v2.png
+00:25.719  render           | Saved: '<REPO>\renders\refinement_probe\draft\airway_overview_v2.tmp_render.png'
+[render] airway_overview: ok=True seconds=15.314 peakMb=1073.5 mean=0.3846 std=0.2022 bytes=392397 exposure=0.0
+[render] DONE views=2 failed=0 manifest=<MACHINE>\AppData\Local\Temp\pf_bio_probe_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 24.027}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 26.257
+FINISHED: 2026-12-25T10:47:45Z

@@ -1,21 +1,21 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --views phage_portrait,receptor_docking,teaching_lifecycle,envelope_cross_section --profile draft
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views phage_portrait,receptor_docking,teaching_lifecycle,envelope_cross_section --profile draft
 STARTED: 2026-12-24T19:08:38Z
-00:02.125  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:02.125  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
-[render] --- phage_portrait [draft] 800x450 16 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\phage_portrait.png
+[render] --- phage_portrait [draft] 800x450 16 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\draft\phage_portrait.png
 00:03.547  cycles           | WARNING CUEW initialization failed: Error opening the library
-00:18.281  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\phage_portrait.tmp_render.png'
+00:18.281  render           | Saved: '<REPO>\renders\draft\phage_portrait.tmp_render.png'
 [render] phage_portrait: ok=True seconds=14.75 peakMb=939.5 mean=0.3984 std=0.2662 bytes=386631
-[render] --- receptor_docking [draft] 800x450 16 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\receptor_docking.png
-00:30.125  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\receptor_docking.tmp_render.png'
+[render] --- receptor_docking [draft] 800x450 16 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\draft\receptor_docking.png
+00:30.125  render           | Saved: '<REPO>\renders\draft\receptor_docking.tmp_render.png'
 [render] receptor_docking: ok=True seconds=11.464 peakMb=991.1 mean=0.2924 std=0.2553 bytes=342781
-[render] --- teaching_lifecycle [draft] 800x450 16 spp state={'lytic_mode': 1, 'lytic_u': 0.95} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\teaching_lifecycle.png
-00:40.766  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\teaching_lifecycle.tmp_render.png'
+[render] --- teaching_lifecycle [draft] 800x450 16 spp state={'lytic_mode': 1, 'lytic_u': 0.95} zone=molecular -> <REPO>\renders\draft\teaching_lifecycle.png
+00:40.766  render           | Saved: '<REPO>\renders\draft\teaching_lifecycle.tmp_render.png'
 [render] teaching_lifecycle: ok=True seconds=10.148 peakMb=991.1 mean=0.1392 std=0.1601 bytes=298787
-[render] --- envelope_cross_section [draft] 800x450 16 spp state={'dock_u': 0.86} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\envelope_cross_section.png
-00:57.344  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\envelope_cross_section.tmp_render.png'
+[render] --- envelope_cross_section [draft] 800x450 16 spp state={'dock_u': 0.86} zone=molecular -> <REPO>\renders\draft\envelope_cross_section.png
+00:57.344  render           | Saved: '<REPO>\renders\draft\envelope_cross_section.tmp_render.png'
 [render] envelope_cross_section: ok=True seconds=16.201 peakMb=991.1 mean=0.4034 std=0.2422 bytes=383807
-[render] DONE views=4 failed=0 manifest=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\render_manifest.json
+[render] DONE views=4 failed=0 manifest=<REPO>\qa\render_manifest.json
 PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 55.05}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon unregistered

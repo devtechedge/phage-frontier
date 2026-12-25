@@ -507,18 +507,18 @@ export function fibreControlPointsLocal(
   const flexPhase = 0.25 * Math.sin(state.u * Math.PI * 6.0 + index * 1.7);
   const sBind = state.sBind;
 
-  const rSearchTip = 5.4;
-  const zSearchTip = 0.7 + flexPhase;
-  const rBoundTip = 8.8;
-  const zBoundTip = -3.8 + flexPhase * 0.6;
+  const rSearchTip = 5.6;
+  const zSearchTip = 4.8 + flexPhase * 0.6;
+  const rBoundTip = 8.4;
+  const zBoundTip = 5.2 + flexPhase * 0.4;
   const rTip = lerp(rSearchTip, rBoundTip, sBind) * (1.0 - 0.25 * state.driftAway);
   const zTip = lerp(zSearchTip, zBoundTip, sBind);
 
-  const mid1: Vec3 = [1.95 * ca, 1.95 * sa, 3.15 + 0.25 * Math.sin(flexPhase * 3)];
+  const mid1: Vec3 = [1.95 * ca, 1.95 * sa, 3.6 + 0.2 * Math.sin(flexPhase * 3)];
   const mid2: Vec3 = [
     (rTip * 0.72) * ca,
     (rTip * 0.72) * sa,
-    lerp(2.6, 0.2, 0.5 * (1.0 - sBind)) + (zTip - 1.6) * 0.3,
+    zTip - lerp(1.1, 0.9, sBind),
   ];
   const tip: Vec3 = [rTip * ca, rTip * sa, zTip];
 

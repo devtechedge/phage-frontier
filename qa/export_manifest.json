@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "command": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" \"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b \"C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend\" -noaudio --python-exit-code 1 -P \"C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\scripts\\blender_task.py\" -- export",
-  "generatedAt": "2026-12-24T20:04:00Z",
+  "command": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" \"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b \"<REPO>\\project\\phage_frontier.blend\" -noaudio --python-exit-code 1 -P \"<REPO>\\scripts\\blender_task.py\" -- export",
+  "generatedAt": "2026-12-25T16:45:27Z",
   "ok": true,
   "blenderVersion": "5.3.1",
   "blenderBinary": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
   "sourceBlend": "project/phage_frontier.blend",
-  "sourceBlendAbsolute": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend",
-  "sourceSha256": "fd6480ee659e2364965ad19841e4ef367c5c05efda2a28a3115d2e4fea7de8f6",
-  "sourceBytes": 35130522,
-  "exportSeconds": 4.45,
-  "peakMb": 632.0,
+  "sourceBlendAbsolute": "<REPO>\\project\\phage_frontier.blend",
+  "sourceSha256": "57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43",
+  "sourceBytes": 53079050,
+  "exportSeconds": 4.167,
+  "peakMb": 784.9,
   "exporter": "bpy.ops.export_scene.gltf",
   "exporterOptions": {
     "export_format": "GLB",
@@ -27,23 +27,22 @@
     "export_texcoords": false,
     "export_normals": true,
     "export_materials": "EXPORT",
-    "export_vertex_color": "MATERIAL",
+    "export_vertex_color": "ACTIVE",
     "export_image_format": "NONE",
     "export_gn_mesh": false
   },
   "conversionNotes": [
     "curve LUZ19_DNA_Delivery_Path -> mesh (2968 verts, 2956 polys)",
     "curve LUZ19_DNA_Packed -> mesh (6256 verts, 6244 polys)",
-    "baked modifiers ['WAVE'] on Cilia_Band_0 (18574 verts, 35140 polys)",
-    "baked modifiers ['WAVE'] on Cilia_Band_1 (16613 verts, 31430 polys)",
-    "baked modifiers ['WAVE'] on Cilia_Band_2 (15281 verts, 28910 polys)",
-    "baked modifiers ['WAVE'] on Cilia_Band_3 (14430 verts, 27300 polys)",
-    "baked modifiers ['WAVE'] on Cilia_Band_4 (15836 verts, 29960 polys)",
-    "baked modifiers ['WAVE'] on Cilia_Band_5 (17094 verts, 32340 polys)",
-    "baked modifiers ['WAVE'] on Cilia_Band_6 (16539 verts, 31290 polys)",
-    "baked modifiers ['WAVE'] on Cilia_Band_7 (14911 verts, 28210 polys)",
-    "baked modifiers ['WAVE'] on Nebulised_Aerosol_Microdroplets (15750 verts, 24500 polys)",
-    "baked modifiers ['SMOOTH'] on Biofilm_EPS_Matrix_Domes (8386 verts, 10376 polys)"
+    "baked modifiers ['WAVE'] on Cilia_Band_0 (32027 verts, 58990 polys)",
+    "baked modifiers ['WAVE'] on Cilia_Band_1 (32054 verts, 59040 polys)",
+    "baked modifiers ['WAVE'] on Cilia_Band_2 (32027 verts, 58990 polys)",
+    "baked modifiers ['WAVE'] on Cilia_Band_3 (31897 verts, 58750 polys)",
+    "baked modifiers ['WAVE'] on Cilia_Band_4 (31539 verts, 58090 polys)",
+    "baked modifiers ['WAVE'] on Cilia_Band_5 (24824 verts, 45720 polys)",
+    "baked modifiers ['WAVE'] on Cilia_Band_6 (29693 verts, 54690 polys)",
+    "baked modifiers ['WAVE'] on Cilia_Band_7 (31870 verts, 58700 polys)",
+    "baked modifiers ['WAVE'] on Nebulised_Aerosol_Microdroplets (18900 verts, 29400 polys)"
   ],
   "exportAlphaOverrides": {
     "M_Mucus_Gel": 0.55,
@@ -51,7 +50,13 @@
     "M_Biofilm_Matrix": 0.42,
     "M_Biofilm_Matrix_Concept": 0.78,
     "M_Periplasmic_Space": 0.72,
-    "M_Plaque_Clear_Zone": 0.8
+    "M_Plaque_Clear_Zone": 0.8,
+    "M_Biofilm_EPS_Sheet": 0.45,
+    "M_Biofilm_EPS_Socket": 0.6,
+    "M_Biofilm_EPS_Strand": 0.55,
+    "M_Biofilm_EPS_Fibril": 0.6,
+    "M_Airway_Biofilm_EPS_Gel": 0.45,
+    "M_Mucus_Ridge_Gel": 0.6
   },
   "materials": [
     {
@@ -70,7 +75,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Accent_Terracotta",
@@ -88,7 +94,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Aerosol_Droplet",
@@ -106,7 +113,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Agar_Schematic",
@@ -124,16 +132,36 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Airway_Biofilm_EPS_Gel",
+      "baseColor": [
+        0.8,
+        0.92,
+        0.88
+      ],
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "alpha": 0.45,
+      "alphaMode": "BLEND",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Airway_Biofilm_Plaque",
       "baseColor": [
-        0.15,
-        0.25,
-        0.2
+        0.13,
+        0.28,
+        0.22
       ],
-      "roughness": 0.38,
+      "roughness": 0.3,
       "metallic": 0.0,
       "alpha": 1.0,
       "alphaMode": "OPAQUE",
@@ -142,16 +170,17 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Bacteria_Rod",
       "baseColor": [
-        0.2,
-        0.28,
-        0.25
+        1.0,
+        1.0,
+        1.0
       ],
-      "roughness": 0.44,
+      "roughness": 0.5,
       "metallic": 0.0,
       "alpha": 1.0,
       "alphaMode": "OPAQUE",
@@ -160,16 +189,98 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": true,
+      "sourceBaseColor": [
+        0.2,
+        0.28,
+        0.25
+      ]
+    },
+    {
+      "name": "M_Biofilm_EPS_Fibril",
+      "baseColor": [
+        0.82,
+        0.84,
+        0.66
+      ],
+      "roughness": 0.4,
+      "metallic": 0.0,
+      "alpha": 0.6,
+      "alphaMode": "BLEND",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Biofilm_EPS_Sheet",
+      "baseColor": [
+        0.72,
+        0.76,
+        0.56
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0,
+      "alpha": 0.45,
+      "alphaMode": "BLEND",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Biofilm_EPS_Socket",
+      "baseColor": [
+        0.56,
+        0.62,
+        0.42
+      ],
+      "roughness": 0.52,
+      "metallic": 0.0,
+      "alpha": 0.6,
+      "alphaMode": "BLEND",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Biofilm_EPS_Strand",
+      "baseColor": [
+        0.74,
+        0.76,
+        0.54
+      ],
+      "roughness": 0.42,
+      "metallic": 0.0,
+      "alpha": 0.55,
+      "alphaMode": "BLEND",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Biofilm_Matrix",
       "baseColor": [
-        0.6,
-        0.66,
-        0.55
+        0.64,
+        0.72,
+        0.54
       ],
-      "roughness": 0.42,
+      "roughness": 0.46,
       "metallic": 0.0,
       "alpha": 0.42,
       "alphaMode": "BLEND",
@@ -178,16 +289,17 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
-      "name": "M_Cilia",
+      "name": "M_Biofilm_Substratum_Hydrated",
       "baseColor": [
-        0.88,
-        0.74,
-        0.66
+        0.46,
+        0.38,
+        0.24
       ],
-      "roughness": 0.26,
+      "roughness": 0.34,
       "metallic": 0.0,
       "alpha": 1.0,
       "alphaMode": "OPAQUE",
@@ -196,7 +308,46 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Cilia",
+      "baseColor": [
+        0.91,
+        0.82,
+        0.74
+      ],
+      "roughness": 0.28,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alphaMode": "OPAQUE",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Cilia_Macro_Illustrative",
+      "baseColor": [
+        0.94,
+        0.86,
+        0.78
+      ],
+      "roughness": 0.24,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alphaMode": "OPAQUE",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Cytoplasm",
@@ -214,7 +365,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_DNA_Genome",
@@ -232,16 +384,17 @@
         0.55,
         0.12
       ],
-      "emissionStrength": 0.12
+      "emissionStrength": 0.12,
+      "vertexTint": false
     },
     {
       "name": "M_Epithelium_CutEdge",
       "baseColor": [
-        0.55,
-        0.18,
-        0.16
+        0.64,
+        0.24,
+        0.2
       ],
-      "roughness": 0.44,
+      "roughness": 0.4,
       "metallic": 0.0,
       "alpha": 1.0,
       "alphaMode": "OPAQUE",
@@ -250,14 +403,15 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Epithelium_Wet",
       "baseColor": [
-        0.66,
-        0.25,
-        0.22
+        0.67,
+        0.24,
+        0.2
       ],
       "roughness": 0.3,
       "metallic": 0.0,
@@ -268,16 +422,17 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Flagellum",
       "baseColor": [
-        0.5,
-        0.54,
-        0.49
+        0.55,
+        0.44,
+        0.29
       ],
-      "roughness": 0.55,
+      "roughness": 0.5,
       "metallic": 0.0,
       "alpha": 1.0,
       "alphaMode": "OPAQUE",
@@ -286,16 +441,17 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Goblet_Cell",
       "baseColor": [
-        0.84,
-        0.72,
-        0.62
+        0.9,
+        0.8,
+        0.68
       ],
-      "roughness": 0.25,
+      "roughness": 0.22,
       "metallic": 0.0,
       "alpha": 1.0,
       "alphaMode": "OPAQUE",
@@ -304,7 +460,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_InnerMembrane",
@@ -322,7 +479,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_InnerMembrane_CutFace",
@@ -340,7 +498,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Adaptor_gp33",
@@ -358,7 +517,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Capsid_gp32",
@@ -376,7 +536,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Channel_gp29",
@@ -394,7 +555,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Core_Cap_gp37",
@@ -412,7 +574,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Core_Middle_gp36",
@@ -430,7 +593,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Core_Scaffold_gp35",
@@ -448,7 +612,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Crown_gp38",
@@ -466,7 +631,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Decor_gp47",
@@ -484,7 +650,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Decor_gp48",
@@ -502,7 +669,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Fibre_DistalTip",
@@ -520,7 +688,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Fibre_Protein",
@@ -538,7 +707,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Nozzle_gp34",
@@ -556,7 +726,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_LUZ19_Portal_gp30",
@@ -574,16 +745,17 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Mucus_Gel",
       "baseColor": [
-        0.8,
-        0.72,
-        0.52
+        0.68,
+        0.62,
+        0.42
       ],
-      "roughness": 0.1,
+      "roughness": 0.15,
       "metallic": 0.0,
       "alpha": 0.55,
       "alphaMode": "BLEND",
@@ -592,7 +764,27 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Mucus_Ridge_Gel",
+      "baseColor": [
+        0.76,
+        0.7,
+        0.48
+      ],
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "alpha": 0.6,
+      "alphaMode": "BLEND",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Neutrophil_Bg",
@@ -610,7 +802,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_OuterMembrane_CutFace",
@@ -628,7 +821,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_OuterMembrane_LPS",
@@ -646,7 +840,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_OuterMembrane_Porin",
@@ -664,7 +859,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Peptidoglycan",
@@ -682,7 +878,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Periplasmic_Space",
@@ -700,7 +897,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Plaque_Alabaster",
@@ -718,7 +916,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Plaque_Clear_Zone",
@@ -736,7 +935,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Plinth_Basalt",
@@ -754,7 +954,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Ribosome",
@@ -772,7 +973,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_ScaleBar_Ivory",
@@ -790,7 +992,8 @@
         0.88,
         0.8
       ],
-      "emissionStrength": 0.25
+      "emissionStrength": 0.25,
+      "vertexTint": false
     },
     {
       "name": "M_Secretin_Pore",
@@ -808,14 +1011,72 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_SmoothMuscle",
       "baseColor": [
-        0.5,
-        0.19,
-        0.18
+        0.42,
+        0.13,
+        0.14
+      ],
+      "roughness": 0.4,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alphaMode": "OPAQUE",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_SmoothMuscle_CutEdge",
+      "baseColor": [
+        0.58,
+        0.17,
+        0.17
+      ],
+      "roughness": 0.44,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alphaMode": "OPAQUE",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Submucosa",
+      "baseColor": [
+        0.72,
+        0.55,
+        0.41
+      ],
+      "roughness": 0.46,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alphaMode": "OPAQUE",
+      "emissionColor": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "emissionStrength": 0.0,
+      "vertexTint": false
+    },
+    {
+      "name": "M_Submucosa_CutEdge",
+      "baseColor": [
+        0.84,
+        0.7,
+        0.56
       ],
       "roughness": 0.42,
       "metallic": 0.0,
@@ -826,25 +1087,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
-    },
-    {
-      "name": "M_Submucosa",
-      "baseColor": [
-        0.62,
-        0.42,
-        0.32
-      ],
-      "roughness": 0.48,
-      "metallic": 0.0,
-      "alpha": 1.0,
-      "alphaMode": "OPAQUE",
-      "emissionColor": [
-        1.0,
-        1.0,
-        1.0
-      ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Teaching_Phage_Schematic",
@@ -862,7 +1106,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Teaching_Synthesis",
@@ -880,7 +1125,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_Text_Ink",
@@ -898,16 +1144,17 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     },
     {
       "name": "M_TypeIV_Pilus",
       "baseColor": [
-        0.78,
-        0.73,
-        0.63
+        0.58,
+        0.74,
+        0.83
       ],
-      "roughness": 0.4,
+      "roughness": 0.3,
       "metallic": 0.0,
       "alpha": 1.0,
       "alphaMode": "OPAQUE",
@@ -916,7 +1163,8 @@
         1.0,
         1.0
       ],
-      "emissionStrength": 0.0
+      "emissionStrength": 0.0,
+      "vertexTint": false
     }
   ],
   "zones": [
@@ -924,30 +1172,35 @@
       "id": "airway",
       "file": "airway.glb",
       "path": "public/assets/airway.glb",
-      "absolutePath": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\public\\assets\\airway.glb",
-      "bytes": 7311508,
-      "sha256": "bde5543b68983fde39bc5a33515f9a6ce973b9468f7c057d717bc6df28fb97aa",
+      "absolutePath": "<REPO>\\public\\assets\\airway.glb",
+      "bytes": 13249908,
+      "sha256": "4979d31d7c7f4c1d5ea432c0429b919db2e1d667e2b57dd4c7e7ad19bbe2d244",
       "nodes": 20,
       "meshes": 19,
       "meshInstances": 19,
-      "triangles": 404468,
-      "uniqueTriangles": 404468,
-      "uniqueVertices": 217766,
+      "triangles": 749388,
+      "uniqueTriangles": 749388,
+      "uniqueVertices": 408540,
       "materials": [
         "M_Airway_Biofilm_Plaque",
-        "M_Biofilm_Matrix",
+        "M_Airway_Biofilm_EPS_Gel",
         "M_OuterMembrane_Porin",
         "M_Epithelium_Wet",
         "M_Epithelium_CutEdge",
         "M_Goblet_Cell",
         "M_Mucus_Gel",
+        "M_Mucus_Ridge_Gel",
         "M_Neutrophil_Bg",
         "M_SmoothMuscle",
+        "M_SmoothMuscle_CutEdge",
         "M_Submucosa",
+        "M_Submucosa_CutEdge",
+        "M_Cilia_Macro_Illustrative",
         "M_Cilia",
         "M_Aerosol_Droplet"
       ],
-      "materialCount": 12,
+      "materialCount": 16,
+      "vertexColorMeshes": [],
       "extensionsUsed": [],
       "extensionsRequired": [],
       "animations": 0,
@@ -990,7 +1243,11 @@
       "extrasKeys": [
         "nm_per_unit",
         "pf_cilia_band",
+        "pf_cilia_scale_note",
         "pf_inspect",
+        "pf_mucus_note",
+        "pf_plaque_radius_units",
+        "pf_rod_dimensions",
         "pf_role",
         "pf_zone",
         "zone_id"
@@ -999,27 +1256,27 @@
       "morphMeshes": [],
       "bounds": {
         "min": [
-          -19.0,
-          -11.613,
-          -11.584
+          -52.0,
+          -12.428,
+          -11.897
         ],
         "max": [
           19.0,
-          10.994,
-          10.591
+          11.17,
+          10.651
         ],
         "center": [
-          0.0,
-          -0.309,
-          -0.497
+          -16.5,
+          -0.629,
+          -0.623
         ],
         "size": [
-          38.0,
-          22.607,
-          22.175
+          71.0,
+          23.597,
+          22.548
         ]
       },
-      "exportSeconds": 0.786,
+      "exportSeconds": 0.896,
       "ok": true,
       "problems": [],
       "description": "Cutaway bronchial airway, ciliated epithelium, mucus, localised P. aeruginosa biofilm focus, nebulised microdroplets and immune sentinels (Zone A, 1 unit = 0.1 mm).",
@@ -1029,23 +1286,34 @@
       "id": "biofilm",
       "file": "biofilm.glb",
       "path": "public/assets/biofilm.glb",
-      "absolutePath": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\public\\assets\\biofilm.glb",
-      "bytes": 3587504,
-      "sha256": "6bed54c991fe604d8c2a4adb828b78e445f56e2b0e5e57814715285cdc6eedd5",
+      "absolutePath": "<REPO>\\public\\assets\\biofilm.glb",
+      "bytes": 10702952,
+      "sha256": "e46b77ed19d10496b5611313673ea24e5f04b1e6f31c3792b4287f783522b4e5",
       "nodes": 11,
       "meshes": 10,
       "meshInstances": 10,
-      "triangles": 184632,
-      "uniqueTriangles": 184632,
-      "uniqueVertices": 95464,
+      "triangles": 532272,
+      "uniqueTriangles": 532272,
+      "uniqueVertices": 280541,
       "materials": [
         "M_Biofilm_Matrix",
+        "M_Biofilm_EPS_Sheet",
+        "M_Biofilm_EPS_Socket",
+        "M_Biofilm_EPS_Strand",
+        "M_Biofilm_EPS_Fibril",
         "M_Flagellum",
-        "M_Mucus_Gel",
+        "M_Biofilm_Substratum_Hydrated",
         "M_Bacteria_Rod",
         "M_TypeIV_Pilus"
       ],
-      "materialCount": 5,
+      "materialCount": 9,
+      "vertexColorMeshes": [
+        "Biofilm_Rods_Colony_0_Mesh",
+        "Biofilm_Rods_Colony_1_Mesh",
+        "Biofilm_Rods_Colony_2_Mesh",
+        "Biofilm_Rods_Colony_3_Mesh",
+        "Biofilm_Rods_Colony_4_Mesh"
+      ],
       "extensionsUsed": [],
       "extensionsRequired": [],
       "animations": 0,
@@ -1078,8 +1346,13 @@
       "nodesWithExtras": 11,
       "extrasKeys": [
         "nm_per_unit",
+        "pf_eps_note",
+        "pf_eps_tris",
         "pf_inspect",
         "pf_provenance",
+        "pf_rod_count",
+        "pf_rod_dimensions",
+        "pf_role",
         "pf_zone",
         "zone_id"
       ],
@@ -1087,27 +1360,27 @@
       "morphMeshes": [],
       "bounds": {
         "min": [
-          -116.543,
-          -28.196,
-          -108.31
+          -230.0,
+          -32.462,
+          -220.0
         ],
         "max": [
-          128.265,
-          49.951,
-          100.0
+          230.0,
+          23.503,
+          220.0
         ],
         "center": [
-          5.861,
-          10.877,
-          -4.155
+          0.0,
+          -4.479,
+          0.0
         ],
         "size": [
-          244.807,
-          78.147,
-          208.31
+          460.0,
+          55.965,
+          440.0
         ]
       },
-      "exportSeconds": 0.278,
+      "exportSeconds": 0.497,
       "ok": true,
       "problems": [],
       "description": "Biofilm neighbourhood: P. aeruginosa rod colonies, heterogeneous EPS matrix domes and channels, flagella and type IV pili (Zone B, 1 unit = 100 nm).",
@@ -1117,15 +1390,15 @@
       "id": "molecular",
       "file": "molecular.glb",
       "path": "public/assets/molecular.glb",
-      "absolutePath": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\public\\assets\\molecular.glb",
-      "bytes": 16861996,
-      "sha256": "1075f1fe828c39d868b86dfacc96d5740f29b5d191cfbc624c0e2ecdbedf3952",
+      "absolutePath": "<REPO>\\public\\assets\\molecular.glb",
+      "bytes": 17271320,
+      "sha256": "235f9ec7856981d698e7e2a659de7b234620cebf44f73d4b12994376e368ca02",
       "nodes": 927,
       "meshes": 57,
       "meshInstances": 911,
-      "triangles": 2018056,
-      "uniqueTriangles": 777628,
-      "uniqueVertices": 392941,
+      "triangles": 2741812,
+      "uniqueTriangles": 799614,
+      "uniqueVertices": 403209,
       "materials": [
         "M_Cytoplasm",
         "M_LUZ19_Decor_gp48",
@@ -1153,6 +1426,7 @@
         "M_TypeIV_Pilus"
       ],
       "materialCount": 24,
+      "vertexColorMeshes": [],
       "extensionsUsed": [],
       "extensionsRequired": [],
       "animations": 0,
@@ -2369,27 +2643,27 @@
       ],
       "bounds": {
         "min": [
-          -126.498,
+          -110.0,
           -70.447,
           -153.357
         ],
         "max": [
           176.062,
           41.346,
-          36.654
+          32.597
         ],
         "center": [
-          24.782,
+          33.031,
           -14.551,
-          -58.351
+          -60.38
         ],
         "size": [
-          302.56,
+          286.062,
           111.793,
-          190.011
+          185.954
         ]
       },
-      "exportSeconds": 1.483,
+      "exportSeconds": 1.154,
       "ok": true,
       "problems": [],
       "description": "Molecular encounter: LUZ19 virion (cryo-EM-derived proteome, cutaway capsid, six morph-target fibres, DNA curves) beside the Gram-negative envelope, type IV pili, porins, secretins and companion bacterium (Zone C, 1 unit = 10 nm).",
@@ -2399,15 +2673,15 @@
       "id": "pathway",
       "file": "pathway.glb",
       "path": "public/assets/pathway.glb",
-      "absolutePath": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\public\\assets\\pathway.glb",
-      "bytes": 8496932,
-      "sha256": "0b86a275ec269484b080f4d7cc51b338c70602eec75ce8ea52318d885260093c",
+      "absolutePath": "<REPO>\\public\\assets\\pathway.glb",
+      "bytes": 8539520,
+      "sha256": "ee2d068207ca3df692717e6b575d55992ab822527aabbcca8d3649dad8166cf3",
       "nodes": 35,
       "meshes": 34,
       "meshInstances": 34,
-      "triangles": 348768,
-      "uniqueTriangles": 348768,
-      "uniqueVertices": 235314,
+      "triangles": 347908,
+      "uniqueTriangles": 347908,
+      "uniqueVertices": 237420,
       "materials": [
         "M_Agar_Schematic",
         "M_Plaque_Alabaster",
@@ -2419,6 +2693,7 @@
         "M_OuterMembrane_LPS"
       ],
       "materialCount": 8,
+      "vertexColorMeshes": [],
       "extensionsUsed": [],
       "extensionsRequired": [],
       "animations": 0,
@@ -2443,27 +2718,27 @@
         "Pathway_Disclaimer_Text",
         "Pathway_Header_Board",
         "Pathway_Header_Text",
-        "Pathway_Step_Badge_1",
-        "Pathway_Step_Badge_2",
-        "Pathway_Step_Badge_3",
-        "Pathway_Step_Badge_4",
-        "Pathway_Step_Badge_5",
+        "Pathway_Step_Accent_1",
+        "Pathway_Step_Accent_2",
+        "Pathway_Step_Accent_3",
+        "Pathway_Step_Accent_4",
+        "Pathway_Step_Accent_5",
+        "Pathway_Step_Card_1",
+        "Pathway_Step_Card_2",
+        "Pathway_Step_Card_3",
+        "Pathway_Step_Card_4",
+        "Pathway_Step_Card_5",
+        "Pathway_Step_Card_Text_0",
+        "Pathway_Step_Card_Text_1",
+        "Pathway_Step_Card_Text_2",
+        "Pathway_Step_Card_Text_3",
+        "Pathway_Step_Card_Text_4",
         "Pathway_Step_Tile_1",
         "Pathway_Step_Tile_2",
         "Pathway_Step_Tile_3",
         "Pathway_Step_Tile_4",
         "Pathway_Step_Tile_5",
         "Pathway_Sub_Header_Text",
-        "Step_Label_Text_0",
-        "Step_Label_Text_1",
-        "Step_Label_Text_2",
-        "Step_Label_Text_3",
-        "Step_Label_Text_4",
-        "Step_Num_Text_0",
-        "Step_Num_Text_1",
-        "Step_Num_Text_2",
-        "Step_Num_Text_3",
-        "Step_Num_Text_4",
         "Susceptibility_Caption",
         "Susceptibility_Zone_0",
         "Susceptibility_Zone_1",
@@ -2490,20 +2765,20 @@
         "max": [
           42.0,
           13.0,
-          26.984
+          25.052
         ],
         "center": [
           0.0,
           5.3,
-          0.992
+          0.026
         ],
         "size": [
           84.0,
           15.4,
-          51.984
+          50.052
         ]
       },
-      "exportSeconds": 0.413,
+      "exportSeconds": 0.306,
       "ok": true,
       "problems": [],
       "description": "Therapeutic pathway schematic display: basalt plinth, five step tiles, conceptual isolate-phage susceptibility plate, model-vs-evidence card and disclaimer (Zone D, conceptual).",
@@ -2513,15 +2788,15 @@
       "id": "teaching",
       "file": "teaching.glb",
       "path": "public/assets/teaching.glb",
-      "absolutePath": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\public\\assets\\teaching.glb",
-      "bytes": 208056,
-      "sha256": "9ae95eb50ac3ea2db216fb422fe6c6aaa075929b9d1d65ebc11b702e64101228",
-      "nodes": 55,
+      "absolutePath": "<REPO>\\public\\assets\\teaching.glb",
+      "bytes": 212728,
+      "sha256": "933d13924e6ca3cbc2dc24b0a70cafbd6a5eede29517278d57ed6a6d1bb21f97",
+      "nodes": 61,
       "meshes": 7,
-      "meshInstances": 54,
-      "triangles": 18080,
+      "meshInstances": 60,
+      "triangles": 19232,
       "uniqueTriangles": 12864,
-      "uniqueVertices": 7028,
+      "uniqueVertices": 7033,
       "materials": [
         "M_Teaching_Phage_Schematic",
         "M_OuterMembrane_LPS",
@@ -2529,6 +2804,7 @@
         "M_Teaching_Synthesis"
       ],
       "materialCount": 4,
+      "vertexColorMeshes": [],
       "extensionsUsed": [],
       "extensionsRequired": [],
       "animations": 0,
@@ -2572,6 +2848,12 @@
         "Teach_Progeny_Virion_11",
         "Teach_Progeny_Virion_12",
         "Teach_Progeny_Virion_13",
+        "Teach_Progeny_Virion_14",
+        "Teach_Progeny_Virion_15",
+        "Teach_Progeny_Virion_16",
+        "Teach_Progeny_Virion_17",
+        "Teach_Progeny_Virion_18",
+        "Teach_Progeny_Virion_19",
         "Teach_Synth_Unit_0",
         "Teach_Synth_Unit_1",
         "Teach_Synth_Unit_2",
@@ -2602,7 +2884,7 @@
         "Teach_Synth_Unit_27",
         "Teaching_Cell_Root"
       ],
-      "nodesWithExtras": 55,
+      "nodesWithExtras": 61,
       "extrasKeys": [
         "coordinateSpace",
         "pf_category",
@@ -2614,40 +2896,40 @@
       "morphMeshes": [],
       "bounds": {
         "min": [
-          62.004,
-          -89.569,
-          -160.894
+          60.501,
+          -92.023,
+          -162.474
         ],
         "max": [
-          275.877,
-          13.632,
-          -35.364
+          277.38,
+          46.117,
+          -33.784
         ],
         "center": [
           168.94,
-          -37.969,
+          -22.953,
           -98.129
         ],
         "size": [
-          213.873,
-          103.201,
-          125.53
+          216.878,
+          138.14,
+          128.69
         ]
       },
-      "exportSeconds": 0.086,
+      "exportSeconds": 0.061,
       "ok": true,
       "problems": [],
-      "description": "Separate generic lytic-cycle teaching bacterium (PF_C_Lytic_Teaching_Cell, 54 Teach_* objects) in MOLECULAR zone-local coordinates so it overlays molecular.glb and Cam_teaching_lifecycle works directly.",
+      "description": "Separate generic lytic-cycle teaching bacterium (PF_C_Lytic_Teaching_Cell, 60 Teach_* objects) in MOLECULAR zone-local coordinates so it overlays molecular.glb and Cam_teaching_lifecycle works directly.",
       "notes": ""
     }
   ],
   "totals": {
     "zones": 5,
     "okZones": 5,
-    "bytes": 36465996,
-    "nodes": 1048,
+    "bytes": 49976428,
+    "nodes": 1054,
     "meshes": 127,
-    "triangles": 2974004
+    "triangles": 4390612
   },
-  "notes": "All GLBs are exported from project/phage_frontier.blend in zone-local coordinates: each ZoneRoot_<zone> is moved to (0,0,0) in the export session only and the .blend is never saved. glTF is +Y up (Blender x,y,z -> x,z,-y). Extras are exported with export_extras=True; every node carries pf_zone, and the .blend's pf_* custom properties (pf_inspect, pf_category, pf_gene, pf_provenance, pf_role, pf_prototype_index, pf_section_part, pf_key, pf_default_hidden) survive as node.extras. Nodes with extras.pf_default_hidden=true are hidden in the saved .blend's default state and should start hidden in the viewer. Procedural Blender shaders cannot be represented in glTF: materials are flattened to Principled baseColor/roughness/emissive from the library's recorded pf_base_color/pf_roughness, and transmission gels get an alpha blend. No cameras, lights, animations or templates are exported. The 6 LUZ19 fibres carry morph targets (mesh.extras.targetNames: Basis, Bind_Pilus, Miss_Unbound). teaching.glb is exported in molecular zone-local coordinates (no recentring) so it overlays molecular.glb and the Cam_teaching_lifecycle camera works without remapping. Full per-node evidence lives in qa/export_manifest.json."
+  "notes": "All GLBs are exported from project/phage_frontier.blend in zone-local coordinates: each ZoneRoot_<zone> is moved to (0,0,0) in the export session only and the .blend is never saved. glTF is +Y up (Blender x,y,z -> x,z,-y). Extras are exported with export_extras=True; every node carries pf_zone, and the .blend's pf_* custom properties (pf_inspect, pf_category, pf_gene, pf_provenance, pf_role, pf_prototype_index, pf_section_part, pf_key, pf_default_hidden) survive as node.extras. Nodes with extras.pf_default_hidden=true are hidden in the saved .blend's default state and should start hidden in the viewer. Procedural Blender shaders cannot be represented in glTF: materials are flattened to Principled baseColor/roughness/emissive from the library's recorded pf_base_color/pf_roughness, and transmission gels get an alpha blend. The Blender `Col` vertex-colour attribute on the five Biofilm_Rods_Colony_* meshes is exported as glTF COLOR_0 (export_vertex_color=ACTIVE by default); M_Bacteria_Rod therefore uses a white baseColorFactor so COLOR_0 supplies the per-rod tint instead of being multiplied by the flattened base colour. Procedural micro-bump / roughness variation / SSS / clearcoat / transmission are not representable and are restored at runtime in src/scene/materialLibrary.ts. No cameras, lights, animations or templates are exported. The 6 LUZ19 fibres carry morph targets (mesh.extras.targetNames: Basis, Bind_Pilus, Miss_Unbound). teaching.glb is exported in molecular zone-local coordinates (no recentring) so it overlays molecular.glb and the Cam_teaching_lifecycle camera works without remapping. Full per-node evidence lives in qa/export_manifest.json."
 }
