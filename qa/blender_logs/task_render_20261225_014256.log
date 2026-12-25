@@ -1,6 +1,6 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --help
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --help
 STARTED: 2026-12-24T20:12:56Z
-00:03.219  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:03.219  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon registered
 usage: blender_task.py render [-h] [--blend BLEND] [--views VIEWS]

@@ -1,0 +1,66 @@
+{
+  "testedAt": "2026-12-25T10:56:00Z",
+  "blenderVersion": "5.3.1 (build 2026-12-08, hash 6dba84d904e6)",
+  "exporter": "bpy.ops.export_scene.gltf",
+  "rnaProbe": {
+    "export_vertex_color": { "type": "ENUM", "default": "MATERIAL", "items": ["MATERIAL", "ACTIVE", "NAME", "NONE"] },
+    "export_vertex_color_name": { "type": "STRING", "default": "Color" },
+    "export_all_vertex_colors": { "type": "BOOLEAN", "default": true },
+    "export_active_vertex_color_when_no_material": { "type": "BOOLEAN", "default": true }
+  },
+  "scriptChange": {
+    "file": "scripts/blender_task.py",
+    "default": "--vertex-color ACTIVE (was hard-coded export_vertex_color=\"MATERIAL\")",
+    "newOptions": ["--vertex-color MATERIAL|ACTIVE|NAME|NONE", "--vertex-color-name Col"],
+    "vertexTintDetection": "_material_uses_vertex_tint(): ShaderNodeAttribute attribute_name == 'Col' with a linked Color output -> Base Color; when COLOR_0 is exported this material's flattened baseColorFactor is white (1,1,1) and the original pf_base_color is recorded as sourceBaseColor"
+  },
+  "biofilmExportMatrix": {
+    "note": "All runs exported biofilm only to a temp --out-dir; public/assets and qa/export_manifest.json were NOT modified.",
+    "MATERIAL": {
+      "command": "python scripts/blender_task.py export --zones biofilm --vertex-color MATERIAL --out-dir <temp> --qa-out <temp>/qa.json --no-log",
+      "glbBytes": 3587504,
+      "glbSha256": "6bed54c991fe604d8c2a4adb828b78e445f56e2b0e5e57814715285cdc6eedd5",
+      "matchesPublicBaseline": true,
+      "primitivesWithColor0": ["Biofilm_Rods_Colony_0_Mesh", "Biofilm_Rods_Colony_1_Mesh", "Biofilm_Rods_Colony_2_Mesh", "Biofilm_Rods_Colony_3_Mesh", "Biofilm_Rods_Colony_4_Mesh"],
+      "color0": "UNSIGNED_BYTE VEC4 normalized; every sample decoded as 1.0,1.0,1.0,1.0 (white placeholder only)",
+      "color1": "UNSIGNED_SHORT VEC4 normalized; carries the real Blender `Col` tints (R 0.108-0.230, G 0.189-0.329, B 0.162-0.336); Three.js GLTFLoader only consumes COLOR_0 so these were invisible",
+      "materialM_Bacteria_Rod": { "baseColorFactor": [0.2, 0.28, 0.25, 1], "roughnessFactor": 0.44, "metallicFactor": 0, "emissiveFactor": [0, 0, 0] },
+      "blenderWarnings": 5,
+      "warningText": "WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material"
+    },
+    "NAME": {
+      "command": "python scripts/blender_task.py export --zones biofilm --vertex-color NAME --vertex-color-name Col --out-dir <temp> --qa-out <temp>/qa.json --no-log",
+      "glbBytes": 3333168,
+      "glbSha256": "d893c25d7217f3073e750767cfa3d11d0fa6e089c291effb3228aa3aeacab7d0",
+      "primitivesWithColor0": ["Biofilm_Rods_Colony_0_Mesh", "Biofilm_Rods_Colony_1_Mesh", "Biofilm_Rods_Colony_2_Mesh", "Biofilm_Rods_Colony_3_Mesh", "Biofilm_Rods_Colony_4_Mesh"],
+      "color0": "UNSIGNED_SHORT VEC4 normalized (12672 vertices per colony), real `Col` tints",
+      "materialM_Bacteria_Rod": { "baseColorFactor": [1, 1, 1, 1], "roughnessFactor": 0.44, "metallicFactor": 0, "emissiveFactor": [0, 0, 0] },
+      "blenderWarnings": 0
+    },
+    "ACTIVE": {
+      "command": "python scripts/blender_task.py export --zones biofilm --vertex-color ACTIVE --out-dir <temp> --qa-out <temp>/qa.json --no-log",
+      "glbBytes": 3333168,
+      "glbSha256": "d893c25d7217f3073e750767cfa3d11d0fa6e089c291effb3228aa3aeacab7d0",
+      "identicalToNameMode": true,
+      "color0": "UNSIGNED_SHORT VEC4 normalized; 24 distinct rod tints per colony (120 rods total); linear RGB ranges per colony R 0.108-0.230, G 0.190-0.329, B 0.162-0.336, A 1.0",
+      "materialM_Bacteria_Rod": { "baseColorFactor": [1, 1, 1, 1], "roughnessFactor": 0.44, "metallicFactor": 0, "emissiveFactor": [0, 0, 0] },
+      "blenderWarnings": 0,
+      "sizeDeltaVsMaterialBytes": -254336
+    }
+  },
+  "allZonesExportWithActive": {
+    "command": "python scripts/blender_task.py export --out-dir <temp> --qa-out <temp>/qa.json --no-log",
+    "ok": true,
+    "exportSeconds": 5.705,
+    "peakMb": 635.5,
+    "totalBytes": 36211660,
+    "zones": {
+      "airway": { "bytes": 7311508, "sha256": "bde5543b68983fde39bc5a33515f9a6ce973b9468f7c057d717bc6df28fb97aa", "changedVsPublic": false, "morphMeshes": 0, "vertexColorMeshes": [] },
+      "biofilm": { "bytes": 3333168, "sha256": "d893c25d7217f3073e750767cfa3d11d0fa6e089c291effb3228aa3aeacab7d0", "changedVsPublic": true, "previousBytes": 3587504, "previousSha256": "6bed54c991fe604d8c2a4adb828b78e445f56e2b0e5e57814715285cdc6eedd5", "morphMeshes": 0, "vertexColorMeshes": ["Biofilm_Rods_Colony_0_Mesh", "Biofilm_Rods_Colony_1_Mesh", "Biofilm_Rods_Colony_2_Mesh", "Biofilm_Rods_Colony_3_Mesh", "Biofilm_Rods_Colony_4_Mesh"] },
+      "molecular": { "bytes": 16861996, "sha256": "1075f1fe828c39d868b86dfacc96d5740f29b5d191cfbc624c0e2ecdbedf3952", "changedVsPublic": false, "morphMeshes": 6, "morphTargets": ["Bind_Pilus", "Miss_Unbound"], "vertexColorMeshes": [] },
+      "pathway": { "bytes": 8496932, "sha256": "0b86a275ec269484b080f4d7cc51b338c70602eec75ce8ea52318d885260093c", "changedVsPublic": false, "morphMeshes": 0, "vertexColorMeshes": [] },
+      "teaching": { "bytes": 208056, "sha256": "9ae95eb50ac3ea2db216fb422fe6c6aaa075929b9d1d65ebc11b702e64101228", "changedVsPublic": false, "morphMeshes": 0, "vertexColorMeshes": [] }
+    }
+  },
+  "extensionsPreserved": { "extensionsUsed": [], "extensionsRequired": [], "images": 0, "textures": 0, "note": "No KHR extensions are emitted by this export; no textures exist in the GLBs. Materials carry only pbrMetallicRoughness + emissiveFactor + alphaMode. Runtime additions live in src/scene/materialLibrary.ts." }
+}

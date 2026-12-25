@@ -6,12 +6,12 @@
 [build] LUZ19 done (4.0s, est virion tris 1215968)
 [build] pathway done (8.0s)
 Traceback (most recent call last):
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 325, in <module>
+  File "<REPO>\blender\build.py", line 325, in <module>
     main()
     ~~~~^^
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 257, in main
+  File "<REPO>\blender\build.py", line 257, in main
     companions = _build_companion_virions(mats, cols)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 127, in _build_companion_virions
+  File "<REPO>\blender\build.py", line 127, in _build_companion_virions
     ff_all.extend([[b + idx for idx in f] for f in f1])
                     ^
 NameError: name 'b' is not defined

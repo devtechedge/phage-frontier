@@ -1,15 +1,15 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --views airway_overview,biofilm_surface --profile draft --width 1280 --height 720 --tag 720p
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views airway_overview,biofilm_surface --profile draft --width 1280 --height 720 --tag 720p
 STARTED: 2026-12-24T19:25:38Z
-00:03.172  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:03.172  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
-[render] --- airway_overview [draft] 1280x720 16 spp state={} zone=airway -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\airway_overview_720p.png
+[render] --- airway_overview [draft] 1280x720 16 spp state={} zone=airway -> <REPO>\renders\draft\airway_overview_720p.png
 00:05.422  cycles           | WARNING CUEW initialization failed: Error opening the library
-02:46.750  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\airway_overview_720p.tmp_render.png'
+02:46.750  render           | Saved: '<REPO>\renders\draft\airway_overview_720p.tmp_render.png'
 [render] airway_overview: ok=True seconds=161.342 peakMb=1372.5 mean=0.3748 std=0.2142 bytes=872742
-[render] --- biofilm_surface [draft] 1280x720 16 spp state={} zone=biofilm -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\biofilm_surface_720p.png
-04:18.954  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\draft\biofilm_surface_720p.tmp_render.png'
+[render] --- biofilm_surface [draft] 1280x720 16 spp state={} zone=biofilm -> <REPO>\renders\draft\biofilm_surface_720p.png
+04:18.954  render           | Saved: '<REPO>\renders\draft\biofilm_surface_720p.tmp_render.png'
 [render] biofilm_surface: ok=True seconds=91.536 peakMb=1398.4 mean=0.2754 std=0.1532 bytes=1019482
-[render] DONE views=2 failed=0 manifest=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\render_manifest.json
+[render] DONE views=2 failed=0 manifest=<REPO>\qa\render_manifest.json
 PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 255.689}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon unregistered

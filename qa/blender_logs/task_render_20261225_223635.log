@@ -1,0 +1,15 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views exploded_molecular --profile hero
+STARTED: 2026-12-25T17:06:35Z
+00:02.047  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- exploded_molecular [hero] 1920x1080 64 spp state={'explode_luz19': 1.0} zone=molecular -> <REPO>\renders\hero\exploded_molecular.png
+00:03.937  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:32.234  render           | Saved: '<REPO>\renders\hero\exploded_molecular.tmp_render.png'
+[render] exploded_molecular: ok=True seconds=28.317 peakMb=2406.0 mean=0.209 std=0.1504 bytes=1877780 exposure=1.45
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 30.171}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 33.160
+FINISHED: 2026-12-25T17:07:08Z

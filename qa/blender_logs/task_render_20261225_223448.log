@@ -1,0 +1,15 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views envelope_cross_section --profile hero
+STARTED: 2026-12-25T17:04:48Z
+00:02.062  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- envelope_cross_section [hero] 1920x1080 64 spp state={'dock_u': 0.86} zone=molecular -> <REPO>\renders\hero\envelope_cross_section.png
+00:04.000  cycles           | WARNING CUEW initialization failed: Error opening the library
+01:46.234  render           | Saved: '<REPO>\renders\hero\envelope_cross_section.tmp_render.png'
+[render] envelope_cross_section: ok=True seconds=102.25 peakMb=2405.8 mean=0.3322 std=0.3025 bytes=1975682 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 104.12}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 107.188
+FINISHED: 2026-12-25T17:06:35Z

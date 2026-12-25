@@ -1,0 +1,289 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- export
+STARTED: 2026-12-25T11:50:30Z
+00:01.531  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[export] teaching cell posed at {'lytic_mode': 1, 'lytic_u': 0.95}
+[export] flattened 58 materials (vertex_color=ACTIVE)
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+17:20:34 | INFO: Starting glTF 2.0 export
+17:20:34 | INFO: Extracting primitive: Airway_Plaque_Mesh
+17:20:34 | INFO: Primitives created: 1
+17:20:34 | INFO: Extracting primitive: Airway_Biofilm_EPS_Sheath_Mesh
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Airway_Biofilm_TrueScale_Rods_Mesh
+17:20:34 | INFO: Primitives created: 1
+17:20:34 | INFO: Extracting primitive: Airway_Epithelium_Inner_Mesh
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Goblet_Mesh
+17:20:34 | INFO: Primitives created: 1
+17:20:34 | INFO: Extracting primitive: Mucus_Blanket_Mesh
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Neutrophil_0_Mesh
+17:20:34 | INFO: Primitives created: 1
+17:20:34 | INFO: Extracting primitive: Neutrophil_1_Mesh
+17:20:34 | INFO: Primitives created: 1
+17:20:34 | INFO: Extracting primitive: Airway_SmoothMuscle_Band_Mesh
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Airway_Submucosa_Layer_Mesh
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Cilia_Band_0_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Cilia_Band_1_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Cilia_Band_2_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Cilia_Band_3_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Cilia_Band_4_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Cilia_Band_5_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Cilia_Band_6_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Cilia_Band_7_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 2
+17:20:34 | INFO: Extracting primitive: Nebulised_Aerosol_Microdroplets_Mesh_ExportBaked
+17:20:34 | INFO: Primitives created: 1
+17:20:34 | INFO: Finished glTF 2.0 export in 0.6252293586730957 s
+
+[export] airway: ok=True 12181632 bytes nodes=20 meshes=19 tris=692838 mats=17 ext=[] hidden=0 morph=0 t=0.8s problems=[]
+17:20:35 | INFO: Starting glTF 2.0 export
+17:20:35 | INFO: Extracting primitive: Biofilm_EPS_Matrix_Domes_Mesh
+17:20:35 | INFO: Primitives created: 3
+17:20:35 | INFO: Extracting primitive: Biofilm_EPS_Strands_Mesh
+17:20:35 | INFO: Primitives created: 3
+17:20:35 | INFO: Extracting primitive: Biofilm_Flagella_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Biofilm_Mucus_Substratum_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Biofilm_Rods_Colony_0_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Biofilm_Rods_Colony_1_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Biofilm_Rods_Colony_2_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Biofilm_Rods_Colony_3_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Biofilm_Rods_Colony_4_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Biofilm_Pili_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Finished glTF 2.0 export in 0.4774744510650635 s
+
+[export] biofilm: ok=True 10702952 bytes nodes=11 meshes=10 tris=532272 mats=9 ext=[] hidden=0 morph=0 t=0.5s problems=[]
+17:20:35 | INFO: Starting glTF 2.0 export
+17:20:35 | INFO: Extracting primitive: Cytoplasm_Fill_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Cytoplasm_Wedge_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Cocktail_Companion_Capsid_0_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Cocktail_Companion_Fibres_0_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Cocktail_Companion_Tail_0_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Cocktail_Companion_Capsid_1_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Cocktail_Companion_Fibres_1_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Cocktail_Companion_Tail_1_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Cytoplasm_Ribosomes_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: Envelope_InnerMembrane_Keep_Mesh
+17:20:35 | INFO: Primitives created: 3
+17:20:35 | INFO: Extracting primitive: Envelope_InnerMembrane_Wedge_Mesh
+17:20:35 | INFO: Primitives created: 3
+17:20:35 | INFO: Extracting primitive: Envelope_OuterMembrane_Keep_Mesh
+17:20:35 | INFO: Primitives created: 3
+17:20:35 | INFO: Extracting primitive: Envelope_OuterMembrane_Wedge_Mesh
+17:20:35 | INFO: Primitives created: 3
+17:20:35 | INFO: Extracting primitive: Envelope_Peptidoglycan_Keep_Mesh
+17:20:35 | INFO: Primitives created: 3
+17:20:35 | INFO: Extracting primitive: Envelope_Peptidoglycan_Wedge_Mesh
+17:20:35 | INFO: Primitives created: 3
+17:20:35 | INFO: Extracting primitive: core_middle_gp36_p17_17_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: core_scaffold_gp35_p15_15_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: core_cap_gp37_p18_18_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: adaptor_gp33_p14_14_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: channel_gp29_p22_22_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: channel_gp29_p23_23_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: channel_gp29_p24_24_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: channel_gp29_p25_25_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: channel_gp29_p26_26_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: channel_gp29_p27_27_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: core_scaffold_gp35_p16_16_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: crown_gp38_p20_20_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: crown_gp38_p21_21_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: gp47_c11_11_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: gp47_c12_12_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: gp48_c7_7_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: gp48_c8_8_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: gp48_c9_9_Mesh
+17:20:35 | INFO: Primitives created: 1
+17:20:35 | INFO: Extracting primitive: gp48_c10_10_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: mcp_gp32_c0_0_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: mcp_gp32_c1_1_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: mcp_gp32_c2_2_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: mcp_gp32_c3_3_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: mcp_gp32_c4_4_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: mcp_gp32_c5_5_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: mcp_gp32_c6_6_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: nozzle_gp34_p19_19_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: portal_gp30_p13_13_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: LUZ19_DNA_Delivery_Path_ExportMesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: LUZ19_DNA_Packed_ExportMesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: LUZ19_Fibre_0_Mesh
+17:20:36 | INFO: Primitives created: 2
+17:20:36 | INFO: Extracting primitive: LUZ19_Fibre_1_Mesh
+17:20:36 | INFO: Primitives created: 2
+17:20:36 | INFO: Extracting primitive: LUZ19_Fibre_2_Mesh
+17:20:36 | INFO: Primitives created: 2
+17:20:36 | INFO: Extracting primitive: LUZ19_Fibre_3_Mesh
+17:20:36 | INFO: Primitives created: 2
+17:20:36 | INFO: Extracting primitive: LUZ19_Fibre_4_Mesh
+17:20:36 | INFO: Primitives created: 2
+17:20:36 | INFO: Extracting primitive: LUZ19_Fibre_5_Mesh
+17:20:36 | INFO: Primitives created: 2
+17:20:36 | INFO: Extracting primitive: OuterMembrane_Porins_Keep_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: OuterMembrane_Porins_Wedge_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: Reference_Bacterium_Rod_Mesh
+17:20:36 | INFO: Primitives created: 2
+17:20:36 | INFO: Extracting primitive: T4P_Secretin_Pores_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: Pili_Set_Full_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Extracting primitive: Pili_Set_Reduced_Mesh
+17:20:36 | INFO: Primitives created: 1
+17:20:36 | INFO: Finished glTF 2.0 export in 1.1509826183319092 s
+
+[export] molecular: ok=True 17295084 bytes nodes=927 meshes=57 tris=2716588 mats=24 ext=[] hidden=203 morph=6 t=1.2s problems=[]
+17:20:37 | INFO: Starting glTF 2.0 export
+17:20:37 | INFO: Extracting primitive: AgarDisc_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: ModelEvidenceCard_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Model_vs_Evidence_Text_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Pathway_Plinth_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Pathway_Disclaimer_Text_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Pathway_BackBoard_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Pathway_Header_Text_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: BadgeMesh_0
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: BadgeMesh_1
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: BadgeMesh_2
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: BadgeMesh_3
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: BadgeMesh_4
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: StepTile_0_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: StepTile_1_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: StepTile_2_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: StepTile_3_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: StepTile_4_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Pathway_Sub_Header_Text_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Label_Text_0_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Label_Text_1_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Label_Text_2_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Label_Text_3_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Label_Text_4_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Num_Text_0_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Num_Text_1_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Num_Text_2_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Num_Text_3_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Step_Num_Text_4_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Susceptibility_Caption_Mesh.001
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: SpotMesh_0
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: SpotMesh_1
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: SpotMesh_2
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: SpotMesh_3
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: SpotMesh_4
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Finished glTF 2.0 export in 0.29407453536987305 s
+
+[export] pathway: ok=True 8496932 bytes nodes=35 meshes=34 tris=348768 mats=8 ext=[] hidden=0 morph=0 t=0.3s problems=[]
+17:20:37 | INFO: Starting glTF 2.0 export
+17:20:37 | INFO: Extracting primitive: Proto_Teach_AttachCapsid
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Teach_Patch_0_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Teach_Patch_1_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Teach_Patch_2_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Teach_Patch_3_Mesh
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Extracting primitive: Proto_Teach_MiniPhage
+17:20:37 | INFO: Primitives created: 2
+17:20:37 | INFO: Extracting primitive: Proto_Synth_Unit
+17:20:37 | INFO: Primitives created: 1
+17:20:37 | INFO: Finished glTF 2.0 export in 0.04687690734863281 s
+
+[export] teaching: ok=True 208056 bytes nodes=55 meshes=7 tris=18080 mats=4 ext=[] hidden=0 morph=0 t=0.1s problems=[]
+[export] wrote <REPO>\public\assets\manifest.json and <REPO>\qa\export_manifest.json; total 48884656 bytes, 4.0s, peak 772.6 MB
+PF_TASK_RESULT {"command": "export", "ok": true, "exitCode": 0, "seconds": 4.946}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 7.157
+FINISHED: 2026-12-25T11:50:37Z

@@ -1,0 +1,17 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "<REPO>\blender\build.py" -- --out <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend
+STARTED: 2026-12-25T10:33:46Z
+00:01.656  cycles           | WARNING CUEW initialization failed: Error opening the library
+[build] controller + materials done (0.1s)
+[build] airway done (0.8s)
+[build] biofilm done (1.2s)
+[build] molecular bacterium done (2.0s)
+[build] LUZ19 done (5.6s, est virion tris 1895584)
+[build] pathway done (8.9s)
+Info: Saved as "phage_bio_candidate.tmp.blend"
+[build] SUCCESS {"blend_path": "<MACHINE>\\AppData\\Local\\Temp\\phage_bio_candidate.blend", "size_mb": 38.954, "build_seconds": 12.08, "peak_rss_mb": 552.7, "objects_total": 1149, "mesh_objects": 1066, "materials": 60, "cameras": ["Cam_airway_overview", "Cam_biofilm_surface", "Cam_phage_portrait", "Cam_receptor_docking", "Cam_envelope_cross_section", "Cam_exploded_molecular", "Cam_therapeutic_pathway", "Cam_teaching_lifecycle"], "luz19_total_estimated_tris": 1895584, "luz19_unique_prototypes": 28, "base_mesh_faces_sum": 3771549}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+
+Blender quit
+EXIT_CODE: 0
+ELAPSED_SECONDS: 13.966
+FINISHED: 2026-12-25T10:34:00Z

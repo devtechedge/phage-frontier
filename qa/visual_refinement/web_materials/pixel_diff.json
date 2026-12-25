@@ -1,0 +1,401 @@
+{
+  "generatedAt": "2026-12-25",
+  "method": "PIL ImageChops.difference on RGB screenshots (1440x900). meanAbsDiff = mean of the three channel means; pctPixelsChanged = share of pixels with any channel difference > 8/255; meanLuminance from ITU-R 601 grey mean.",
+  "pairs": {
+    "before_head->after": {
+      "01-airway-overview.png": {
+        "meanAbsDiff": 4.131,
+        "maxDiff": 63,
+        "pctPixelsChangedGt8": 30.22,
+        "meanLuminanceBefore": 73.78,
+        "meanLuminanceAfter": 77.81
+      },
+      "02-biofilm-surface.png": {
+        "meanAbsDiff": 5.301,
+        "maxDiff": 72,
+        "pctPixelsChangedGt8": 30.98,
+        "meanLuminanceBefore": 77.62,
+        "meanLuminanceAfter": 82.81
+      },
+      "03-phage-portrait.png": {
+        "meanAbsDiff": 21.607,
+        "maxDiff": 220,
+        "pctPixelsChangedGt8": 40.16,
+        "meanLuminanceBefore": 66.4,
+        "meanLuminanceAfter": 69.55
+      },
+      "04-receptor-docking.png": {
+        "meanAbsDiff": 16.213,
+        "maxDiff": 229,
+        "pctPixelsChangedGt8": 20.65,
+        "meanLuminanceBefore": 40.47,
+        "meanLuminanceAfter": 47.37
+      },
+      "05-envelope-cross-section.png": {
+        "meanAbsDiff": 3.731,
+        "maxDiff": 115,
+        "pctPixelsChangedGt8": 24.88,
+        "meanLuminanceBefore": 61.22,
+        "meanLuminanceAfter": 64.87
+      },
+      "06-exploded-molecular.png": {
+        "meanAbsDiff": 0.616,
+        "maxDiff": 60,
+        "pctPixelsChangedGt8": 3.88,
+        "meanLuminanceBefore": 26.64,
+        "meanLuminanceAfter": 27.22
+      },
+      "07-therapeutic-pathway.png": {
+        "meanAbsDiff": 4.56,
+        "maxDiff": 70,
+        "pctPixelsChangedGt8": 28.03,
+        "meanLuminanceBefore": 62.67,
+        "meanLuminanceAfter": 67.19
+      },
+      "08-teaching-lifecycle.png": {
+        "meanAbsDiff": 2.72,
+        "maxDiff": 81,
+        "pctPixelsChangedGt8": 20.58,
+        "meanLuminanceBefore": 52.53,
+        "meanLuminanceAfter": 55.05
+      },
+      "09-inspection-capsid.png": {
+        "meanAbsDiff": 7.31,
+        "maxDiff": 211,
+        "pctPixelsChangedGt8": 21.69,
+        "meanLuminanceBefore": 41.7,
+        "meanLuminanceAfter": 41.41
+      },
+      "09b-inspection-outer-membrane.png": {
+        "meanAbsDiff": 1.78,
+        "maxDiff": 38,
+        "pctPixelsChangedGt8": 11.36,
+        "meanLuminanceBefore": 54.44,
+        "meanLuminanceAfter": 56.15
+      },
+      "09c-inspection-matrix.png": {
+        "meanAbsDiff": 1.363,
+        "maxDiff": 27,
+        "pctPixelsChangedGt8": 0.46,
+        "meanLuminanceBefore": 54.17,
+        "meanLuminanceAfter": 55.38
+      }
+    },
+    "after->after_vertex": {
+      "01-airway-overview.png": {
+        "meanAbsDiff": 0.0,
+        "maxDiff": 1,
+        "pctPixelsChangedGt8": 0.0,
+        "meanLuminanceBefore": 77.81,
+        "meanLuminanceAfter": 77.81
+      },
+      "02-biofilm-surface.png": {
+        "meanAbsDiff": 1.66,
+        "maxDiff": 87,
+        "pctPixelsChangedGt8": 7.32,
+        "meanLuminanceBefore": 82.81,
+        "meanLuminanceAfter": 81.43
+      },
+      "03-phage-portrait.png": {
+        "meanAbsDiff": 0.084,
+        "maxDiff": 204,
+        "pctPixelsChangedGt8": 0.21,
+        "meanLuminanceBefore": 69.55,
+        "meanLuminanceAfter": 69.54
+      },
+      "04-receptor-docking.png": {
+        "meanAbsDiff": 0.169,
+        "maxDiff": 178,
+        "pctPixelsChangedGt8": 0.47,
+        "meanLuminanceBefore": 47.37,
+        "meanLuminanceAfter": 47.37
+      },
+      "05-envelope-cross-section.png": {
+        "meanAbsDiff": 0.058,
+        "maxDiff": 108,
+        "pctPixelsChangedGt8": 0.2,
+        "meanLuminanceBefore": 64.87,
+        "meanLuminanceAfter": 64.87
+      },
+      "06-exploded-molecular.png": {
+        "meanAbsDiff": 0.036,
+        "maxDiff": 116,
+        "pctPixelsChangedGt8": 0.09,
+        "meanLuminanceBefore": 27.22,
+        "meanLuminanceAfter": 27.22
+      },
+      "07-therapeutic-pathway.png": {
+        "meanAbsDiff": 0.0,
+        "maxDiff": 0,
+        "pctPixelsChangedGt8": 0.0,
+        "meanLuminanceBefore": 67.19,
+        "meanLuminanceAfter": 67.19
+      },
+      "08-teaching-lifecycle.png": {
+        "meanAbsDiff": 0.029,
+        "maxDiff": 80,
+        "pctPixelsChangedGt8": 0.1,
+        "meanLuminanceBefore": 55.05,
+        "meanLuminanceAfter": 55.05
+      },
+      "09-inspection-capsid.png": {
+        "meanAbsDiff": 0.0,
+        "maxDiff": 0,
+        "pctPixelsChangedGt8": 0.0,
+        "meanLuminanceBefore": 41.41,
+        "meanLuminanceAfter": 41.41
+      },
+      "09b-inspection-outer-membrane.png": {
+        "meanAbsDiff": 0.014,
+        "maxDiff": 49,
+        "pctPixelsChangedGt8": 0.07,
+        "meanLuminanceBefore": 56.15,
+        "meanLuminanceAfter": 56.16
+      },
+      "09c-inspection-matrix.png": {
+        "meanAbsDiff": 0.53,
+        "maxDiff": 49,
+        "pctPixelsChangedGt8": 0.0,
+        "meanLuminanceBefore": 55.38,
+        "meanLuminanceAfter": 54.89
+      }
+    },
+    "before_head->after_vertex": {
+      "01-airway-overview.png": {
+        "meanAbsDiff": 4.131,
+        "maxDiff": 63,
+        "pctPixelsChangedGt8": 30.22,
+        "meanLuminanceBefore": 73.78,
+        "meanLuminanceAfter": 77.81
+      },
+      "02-biofilm-surface.png": {
+        "meanAbsDiff": 3.856,
+        "maxDiff": 73,
+        "pctPixelsChangedGt8": 19.47,
+        "meanLuminanceBefore": 77.62,
+        "meanLuminanceAfter": 81.43
+      },
+      "03-phage-portrait.png": {
+        "meanAbsDiff": 21.611,
+        "maxDiff": 228,
+        "pctPixelsChangedGt8": 40.15,
+        "meanLuminanceBefore": 66.4,
+        "meanLuminanceAfter": 69.54
+      },
+      "04-receptor-docking.png": {
+        "meanAbsDiff": 16.214,
+        "maxDiff": 219,
+        "pctPixelsChangedGt8": 20.66,
+        "meanLuminanceBefore": 40.47,
+        "meanLuminanceAfter": 47.37
+      },
+      "05-envelope-cross-section.png": {
+        "meanAbsDiff": 3.727,
+        "maxDiff": 66,
+        "pctPixelsChangedGt8": 24.92,
+        "meanLuminanceBefore": 61.22,
+        "meanLuminanceAfter": 64.87
+      },
+      "06-exploded-molecular.png": {
+        "meanAbsDiff": 0.627,
+        "maxDiff": 85,
+        "pctPixelsChangedGt8": 3.9,
+        "meanLuminanceBefore": 26.64,
+        "meanLuminanceAfter": 27.22
+      },
+      "07-therapeutic-pathway.png": {
+        "meanAbsDiff": 4.56,
+        "maxDiff": 70,
+        "pctPixelsChangedGt8": 28.03,
+        "meanLuminanceBefore": 62.67,
+        "meanLuminanceAfter": 67.19
+      },
+      "08-teaching-lifecycle.png": {
+        "meanAbsDiff": 2.723,
+        "maxDiff": 85,
+        "pctPixelsChangedGt8": 20.58,
+        "meanLuminanceBefore": 52.53,
+        "meanLuminanceAfter": 55.05
+      },
+      "09-inspection-capsid.png": {
+        "meanAbsDiff": 7.31,
+        "maxDiff": 211,
+        "pctPixelsChangedGt8": 21.69,
+        "meanLuminanceBefore": 41.7,
+        "meanLuminanceAfter": 41.41
+      },
+      "09b-inspection-outer-membrane.png": {
+        "meanAbsDiff": 1.78,
+        "maxDiff": 47,
+        "pctPixelsChangedGt8": 11.35,
+        "meanLuminanceBefore": 54.44,
+        "meanLuminanceAfter": 56.16
+      },
+      "09c-inspection-matrix.png": {
+        "meanAbsDiff": 0.898,
+        "maxDiff": 51,
+        "pctPixelsChangedGt8": 0.4,
+        "meanLuminanceBefore": 54.17,
+        "meanLuminanceAfter": 54.89
+      }
+    },
+    "before_head->reduced": {
+      "01-airway-overview.png": {
+        "meanAbsDiff": 3.841,
+        "maxDiff": 31,
+        "pctPixelsChangedGt8": 27.85,
+        "meanLuminanceBefore": 73.78,
+        "meanLuminanceAfter": 77.55
+      },
+      "02-biofilm-surface.png": {
+        "meanAbsDiff": 4.231,
+        "maxDiff": 107,
+        "pctPixelsChangedGt8": 25.29,
+        "meanLuminanceBefore": 77.62,
+        "meanLuminanceAfter": 81.71
+      },
+      "03-phage-portrait.png": {
+        "meanAbsDiff": 21.404,
+        "maxDiff": 221,
+        "pctPixelsChangedGt8": 39.74,
+        "meanLuminanceBefore": 66.4,
+        "meanLuminanceAfter": 69.26
+      },
+      "04-receptor-docking.png": {
+        "meanAbsDiff": 16.119,
+        "maxDiff": 229,
+        "pctPixelsChangedGt8": 20.39,
+        "meanLuminanceBefore": 40.47,
+        "meanLuminanceAfter": 47.22
+      },
+      "05-envelope-cross-section.png": {
+        "meanAbsDiff": 3.469,
+        "maxDiff": 79,
+        "pctPixelsChangedGt8": 24.07,
+        "meanLuminanceBefore": 61.22,
+        "meanLuminanceAfter": 64.61
+      },
+      "06-exploded-molecular.png": {
+        "meanAbsDiff": 0.596,
+        "maxDiff": 85,
+        "pctPixelsChangedGt8": 3.7,
+        "meanLuminanceBefore": 26.64,
+        "meanLuminanceAfter": 27.2
+      },
+      "07-therapeutic-pathway.png": {
+        "meanAbsDiff": 3.599,
+        "maxDiff": 35,
+        "pctPixelsChangedGt8": 26.03,
+        "meanLuminanceBefore": 62.67,
+        "meanLuminanceAfter": 66.23
+      },
+      "08-teaching-lifecycle.png": {
+        "meanAbsDiff": 2.527,
+        "maxDiff": 82,
+        "pctPixelsChangedGt8": 20.43,
+        "meanLuminanceBefore": 52.53,
+        "meanLuminanceAfter": 54.99
+      },
+      "09-inspection-capsid.png": {
+        "meanAbsDiff": 7.303,
+        "maxDiff": 211,
+        "pctPixelsChangedGt8": 21.63,
+        "meanLuminanceBefore": 41.7,
+        "meanLuminanceAfter": 41.4
+      },
+      "09b-inspection-outer-membrane.png": {
+        "meanAbsDiff": 1.818,
+        "maxDiff": 48,
+        "pctPixelsChangedGt8": 11.84,
+        "meanLuminanceBefore": 54.44,
+        "meanLuminanceAfter": 56.2
+      },
+      "09c-inspection-matrix.png": {
+        "meanAbsDiff": 1.391,
+        "maxDiff": 51,
+        "pctPixelsChangedGt8": 0.13,
+        "meanLuminanceBefore": 54.17,
+        "meanLuminanceAfter": 55.51
+      }
+    },
+    "before_head->candidate": {
+      "01-airway-overview.png": {
+        "meanAbsDiff": 22.541,
+        "maxDiff": 210,
+        "pctPixelsChangedGt8": 38.12,
+        "meanLuminanceBefore": 73.78,
+        "meanLuminanceAfter": 96.02
+      },
+      "02-biofilm-surface.png": {
+        "meanAbsDiff": 20.59,
+        "maxDiff": 188,
+        "pctPixelsChangedGt8": 54.81,
+        "meanLuminanceBefore": 77.62,
+        "meanLuminanceAfter": 93.04
+      },
+      "03-phage-portrait.png": {
+        "meanAbsDiff": 20.316,
+        "maxDiff": 210,
+        "pctPixelsChangedGt8": 37.21,
+        "meanLuminanceBefore": 66.4,
+        "meanLuminanceAfter": 63.94
+      },
+      "04-receptor-docking.png": {
+        "meanAbsDiff": 14.259,
+        "maxDiff": 221,
+        "pctPixelsChangedGt8": 19.23,
+        "meanLuminanceBefore": 40.47,
+        "meanLuminanceAfter": 44.25
+      },
+      "05-envelope-cross-section.png": {
+        "meanAbsDiff": 9.447,
+        "maxDiff": 195,
+        "pctPixelsChangedGt8": 27.49,
+        "meanLuminanceBefore": 61.22,
+        "meanLuminanceAfter": 59.78
+      },
+      "06-exploded-molecular.png": {
+        "meanAbsDiff": 4.439,
+        "maxDiff": 193,
+        "pctPixelsChangedGt8": 5.21,
+        "meanLuminanceBefore": 26.64,
+        "meanLuminanceAfter": 22.71
+      },
+      "07-therapeutic-pathway.png": {
+        "meanAbsDiff": 4.556,
+        "maxDiff": 69,
+        "pctPixelsChangedGt8": 28.03,
+        "meanLuminanceBefore": 62.67,
+        "meanLuminanceAfter": 67.19
+      },
+      "08-teaching-lifecycle.png": {
+        "meanAbsDiff": 2.723,
+        "maxDiff": 124,
+        "pctPixelsChangedGt8": 20.58,
+        "meanLuminanceBefore": 52.53,
+        "meanLuminanceAfter": 55.05
+      },
+      "09-inspection-capsid.png": {
+        "meanAbsDiff": 8.426,
+        "maxDiff": 211,
+        "pctPixelsChangedGt8": 19.94,
+        "meanLuminanceBefore": 41.7,
+        "meanLuminanceAfter": 38.0
+      },
+      "09b-inspection-outer-membrane.png": {
+        "meanAbsDiff": 6.22,
+        "maxDiff": 162,
+        "pctPixelsChangedGt8": 16.84,
+        "meanLuminanceBefore": 54.44,
+        "meanLuminanceAfter": 50.84
+      },
+      "09c-inspection-matrix.png": {
+        "meanAbsDiff": 34.323,
+        "maxDiff": 200,
+        "pctPixelsChangedGt8": 53.95,
+        "meanLuminanceBefore": 54.17,
+        "meanLuminanceAfter": 61.06
+      }
+    }
+  }
+}

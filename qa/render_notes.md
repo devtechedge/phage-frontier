@@ -1,5 +1,11 @@
 # THE PHAGE FRONTIER - Render and Visual QA Notes
 
+> **Baseline pass note (2026-12-25):** This document records the first build and
+> critique cycles. The later visual-refinement pass is documented in
+> `qa/visual_refinement/baseline_audit.md`, `art_direction.md`,
+> `critique_cycles.md`, `final_acceptance.md` and `docs/QA.md`; where numbers
+> differ, the later manifest and QA report are authoritative.
+
 Author: Blender technical artist (task-1). All timings were measured on the target laptop
 (ASUS Vivobook 16, Qualcomm Snapdragon X X1-26-100, 8 cores, 16 GB RAM, Windows-on-ARM64) with
 **Blender 5.3.1** (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`, hash `6dba84d904e6`).

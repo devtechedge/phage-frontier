@@ -1,0 +1,591 @@
+{
+  "schemaVersion": 1,
+  "tool": "qa/visual_refinement/privacy_scan.py",
+  "generatedAt": "2026-12-26T00:16:18+05:30",
+  "repository": {
+    "name": "phage-frontier",
+    "branch": "refine/phage-frontier-visual-quality",
+    "headCommit": "6a0f6aa3dc7bc13fd4b834b68229c7c6fdf82104",
+    "headCommitShort": "6a0f6aa",
+    "branchUpstream": "",
+    "workingTreeModifiedTracked": 404,
+    "untrackedCount": 0
+  },
+  "scope": {
+    "files": "tracked files only, from `git ls-files -z`, read from the current working tree",
+    "excluded": [
+      "untracked files (listed separately under untrackedAdvisory)",
+      "git history (reported separately under history; not rewritten)"
+    ],
+    "trackedFiles": 486,
+    "scannedFiles": 486,
+    "textFiles": 331,
+    "binaryFiles": 155,
+    "missingTrackedFiles": []
+  },
+  "identityTokens": {
+    "profileName": "D****** M*****",
+    "shortProfileAlias": "D*****~1",
+    "workspaceName": "W******** A***",
+    "note": "Tokens are masked. The scan derives them at runtime from the local profile and repository path; the script contains no literal profile name or workspace path."
+  },
+  "sanitizationMapping": [
+    {
+      "id": "repo_root",
+      "scope": "Absolute repository root path",
+      "match": "<HOME>/<PROFILE>/<WORKSPACE>/2026-12-24-22-41-09/phage-frontier",
+      "matchForms": "case-insensitive; single backslash, forward slash and JSON-escaped double backslash separators",
+      "replace": "<REPO>"
+    },
+    {
+      "id": "repo_root_short",
+      "scope": "Repository root path with 8.3 short profile alias",
+      "match": "<HOME>/<SHORT_PROFILE>/<WORKSPACE>/2026-12-24-22-41-09/phage-frontier",
+      "matchForms": "case-insensitive; single backslash, forward slash and JSON-escaped double backslash separators",
+      "replace": "<REPO>"
+    },
+    {
+      "id": "tilde_repo_root",
+      "scope": "Tilde-abbreviated repository root path (deploy logs)",
+      "match": "~/<WORKSPACE>/2026-12-24-22-41-09/phage-frontier",
+      "matchForms": "case-insensitive; single backslash, forward slash and JSON-escaped double backslash separators",
+      "replace": "<REPO>"
+    },
+    {
+      "id": "workspace_root",
+      "scope": "Absolute workspace directory containing the repository",
+      "match": "<HOME>/<PROFILE>/<WORKSPACE>/2026-12-24-22-41-09",
+      "matchForms": "case-insensitive; single backslash, forward slash and JSON-escaped double backslash separators",
+      "replace": "<MACHINE>"
+    },
+    {
+      "id": "workspace_root_short",
+      "scope": "Workspace directory with 8.3 short profile alias",
+      "match": "<HOME>/<SHORT_PROFILE>/<WORKSPACE>/2026-12-24-22-41-09",
+      "matchForms": "case-insensitive; single backslash, forward slash and JSON-escaped double backslash separators",
+      "replace": "<MACHINE>"
+    },
+    {
+      "id": "home_profile",
+      "scope": "Local user profile directory",
+      "match": "<HOME>/<PROFILE>",
+      "matchForms": "case-insensitive; single backslash, forward slash and JSON-escaped double backslash separators",
+      "replace": "<MACHINE>"
+    },
+    {
+      "id": "home_profile_short",
+      "scope": "Local user profile directory with 8.3 short alias",
+      "match": "<HOME>/<SHORT_PROFILE>",
+      "matchForms": "case-insensitive; single backslash, forward slash and JSON-escaped double backslash separators",
+      "replace": "<MACHINE>"
+    },
+    {
+      "id": "generic_user_profile",
+      "scope": "Any remaining local profile path prefix, including 8.3 short aliases",
+      "match": "<HOME>/<PROFILE>",
+      "matchForms": "case-insensitive; single backslash, forward slash and JSON-escaped double backslash separators",
+      "replace": "<MACHINE>",
+      "pattern": "(?i)\\b[A-Za-z]:[\\\\/]{1,2}Users[\\\\/]{1,2}[^\\\\/\\r\\n\"'<>|]+"
+    }
+  ],
+  "summary": {
+    "filesWithFindings": 3,
+    "textFilesWithFindings": 3,
+    "binaryFilesWithFindings": 0,
+    "totalHits": 4,
+    "linesWithHits": 4,
+    "privacyHits": 0,
+    "credentialValueHits": 0,
+    "credentialNameReferenceHits": 4,
+    "realCredentialsFound": false,
+    "incident": false,
+    "families": {
+      "credential_name_reference": {
+        "kind": "reference",
+        "description": "Bare credential environment-variable name; NOT a secret value",
+        "hits": 4,
+        "files": 3
+      }
+    },
+    "filesNeedingSanitization": [],
+    "filesNeedingCredentialRotation": [],
+    "binaryFilesToStripMetadata": [],
+    "binaryFilesManual": [],
+    "filesForReview": [],
+    "filesReferenceOnly": [
+      ".env.example",
+      "docs/QA.md",
+      "qa/visual_refinement/final_acceptance.md"
+    ]
+  },
+  "files": [
+    {
+      "path": ".env.example",
+      "binary": false,
+      "bytes": 282,
+      "sha256": "b730d75a5dbef4ce286a2bb8b010e9df56da9efee67d5d4ecd59b5714c63bfff",
+      "hitCount": 1,
+      "linesWithHits": 1,
+      "families": {
+        "credential_name_reference": 1
+      },
+      "kinds": {
+        "reference": 1
+      },
+      "hits": [
+        {
+          "line": 2,
+          "family": "credential_name_reference",
+          "kind": "reference",
+          "matchCount": 1,
+          "maskedHint": "VERCEL_**** (name only, no value)"
+        }
+      ],
+      "proposedReplacements": {},
+      "proposedRuleIds": [],
+      "action": "reference_only",
+      "note": "Credential environment-variable name only; no value present. No sanitisation required."
+    },
+    {
+      "path": "docs/QA.md",
+      "binary": false,
+      "bytes": 22569,
+      "sha256": "8f63d90df64d57f20f95f629f186a2e79bfe27ba50e8d394d08ee70eb8a8453b",
+      "hitCount": 2,
+      "linesWithHits": 2,
+      "families": {
+        "credential_name_reference": 2
+      },
+      "kinds": {
+        "reference": 2
+      },
+      "hits": [
+        {
+          "line": 316,
+          "family": "credential_name_reference",
+          "kind": "reference",
+          "matchCount": 1,
+          "maskedHint": "VERCEL_**** (name only, no value)"
+        },
+        {
+          "line": 337,
+          "family": "credential_name_reference",
+          "kind": "reference",
+          "matchCount": 1,
+          "maskedHint": "VERCEL_**** (name only, no value)"
+        }
+      ],
+      "proposedReplacements": {},
+      "proposedRuleIds": [],
+      "action": "reference_only",
+      "note": "Credential environment-variable name only; no value present. No sanitisation required."
+    },
+    {
+      "path": "qa/visual_refinement/final_acceptance.md",
+      "binary": false,
+      "bytes": 14358,
+      "sha256": "d2be925123e4b3687f58bccd55b8865a3c7a91544ad6ff35fd6c94ec7b62849f",
+      "hitCount": 1,
+      "linesWithHits": 1,
+      "families": {
+        "credential_name_reference": 1
+      },
+      "kinds": {
+        "reference": 1
+      },
+      "hits": [
+        {
+          "line": 52,
+          "family": "credential_name_reference",
+          "kind": "reference",
+          "matchCount": 1,
+          "maskedHint": "VERCEL_**** (name only, no value)"
+        }
+      ],
+      "proposedReplacements": {},
+      "proposedRuleIds": [],
+      "action": "reference_only",
+      "note": "Credential environment-variable name only; no value present. No sanitisation required."
+    }
+  ],
+  "mappingDryRun": {
+    "filesTested": 0,
+    "totalReplacements": 0,
+    "replacementsByRule": {},
+    "residualPrivacyHits": 0,
+    "residualReferenceHits": 0,
+    "jsonFilesTested": 0,
+    "jsonFilesValidAfter": 0
+  },
+  "spotCheck": [
+    {
+      "path": "qa/export_manifest.json",
+      "label": "Blender export manifest",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/render_manifest.json",
+      "label": "Render manifest",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/blender_logs/",
+      "label": "Blender validation/build/export/render logs (directory)",
+      "directory": true,
+      "trackedFiles": 160,
+      "filesWithHits": 0,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "actions": []
+    },
+    {
+      "path": "public/assets/manifest.json",
+      "label": "Public asset manifest",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/build_summary.json",
+      "label": "Blender build summary",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "docs/QA.md",
+      "label": "QA report",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 2,
+      "linesWithHits": 2,
+      "families": {
+        "credential_name_reference": 2
+      },
+      "action": "reference_only"
+    },
+    {
+      "path": "README.md",
+      "label": "README",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "docs/screenshots/capture-report.json",
+      "label": "Screenshot capture report",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/scene_validation.json",
+      "label": "Scene validation",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/blockout_renders.json",
+      "label": "Blockout renders",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/hero_render_batch.log",
+      "label": "Hero render batch log",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/standard_render_batch.log",
+      "label": "Standard render batch log 1",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/standard_render_batch2.log",
+      "label": "Standard render batch log 2",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/standard_render_batch3.log",
+      "label": "Standard render batch log 3",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/vercel_deploy.log",
+      "label": "Vercel deploy log",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "qa/vercel_deploy_final.log",
+      "label": "Vercel deploy final log",
+      "directory": false,
+      "tracked": true,
+      "binary": false,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "action": "none"
+    },
+    {
+      "path": "renders/",
+      "label": "Final render plates (directory, PNG metadata)",
+      "directory": true,
+      "trackedFiles": 34,
+      "filesWithHits": 0,
+      "hits": 0,
+      "linesWithHits": 0,
+      "families": {},
+      "actions": []
+    }
+  ],
+  "history": {
+    "enabled": true,
+    "method": "git log --all -S <token> (pickaxe: commits that change the occurrence count of the token)",
+    "commitsInAllRefs": 83,
+    "historyRewritten": false,
+    "sensitivePathStringsInEarlierCommits": true,
+    "tokens": [
+      {
+        "label": "local profile name",
+        "tokenMasked": "D****** M*****",
+        "matchingCommits": 6,
+        "commits": [
+          {
+            "hash": "ec0ac26d882d",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add 15 final production screenshots including light theme"
+          },
+          {
+            "hash": "7e256c88f595",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add final production screenshots and storyboard film"
+          },
+          {
+            "hash": "07a7c4588b20",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "ac2be95bd072",
+            "date": "2026-12-25",
+            "subject": "feat(renders): add final Cycles hero and standard plates"
+          },
+          {
+            "hash": "ca52469e7b55",
+            "date": "2026-12-24",
+            "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
+          },
+          {
+            "hash": "0abf21abd894",
+            "date": "2026-12-24",
+            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
+          }
+        ]
+      },
+      {
+        "label": "short profile alias",
+        "tokenMasked": "D*****~1",
+        "matchingCommits": 0,
+        "commits": []
+      },
+      {
+        "label": "workspace folder name",
+        "tokenMasked": "W******** A***",
+        "matchingCommits": 8,
+        "commits": [
+          {
+            "hash": "ec0ac26d882d",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add 15 final production screenshots including light theme"
+          },
+          {
+            "hash": "dd6645341662",
+            "date": "2026-12-25",
+            "subject": "docs: add README and final QA report"
+          },
+          {
+            "hash": "77b1c8996bb6",
+            "date": "2026-12-25",
+            "subject": "feat(qa): verify production deployment and record E2E evidence"
+          },
+          {
+            "hash": "7e256c88f595",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add final production screenshots and storyboard film"
+          },
+          {
+            "hash": "07a7c4588b20",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "ac2be95bd072",
+            "date": "2026-12-25",
+            "subject": "feat(renders): add final Cycles hero and standard plates"
+          },
+          {
+            "hash": "ca52469e7b55",
+            "date": "2026-12-24",
+            "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
+          },
+          {
+            "hash": "0abf21abd894",
+            "date": "2026-12-24",
+            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
+          }
+        ]
+      },
+      {
+        "label": "generic profile prefix (backslash)",
+        "tokenMasked": "<HOME>/<PROFILE>",
+        "matchingCommits": 3,
+        "commits": [
+          {
+            "hash": "07a7c4588b20",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "ac2be95bd072",
+            "date": "2026-12-25",
+            "subject": "feat(renders): add final Cycles hero and standard plates"
+          },
+          {
+            "hash": "0abf21abd894",
+            "date": "2026-12-24",
+            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
+          }
+        ]
+      },
+      {
+        "label": "generic profile prefix (JSON-escaped)",
+        "tokenMasked": "<HOME>/<PROFILE>",
+        "matchingCommits": 4,
+        "commits": [
+          {
+            "hash": "ec0ac26d882d",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add 15 final production screenshots including light theme"
+          },
+          {
+            "hash": "7e256c88f595",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add final production screenshots and storyboard film"
+          },
+          {
+            "hash": "07a7c4588b20",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "ca52469e7b55",
+            "date": "2026-12-24",
+            "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
+          }
+        ]
+      }
+    ],
+    "conclusion": "Sensitive path strings remain in earlier commits; history was not rewritten. The current working tree is the surface to sanitise."
+  },
+  "untrackedAdvisory": {
+    "note": "Untracked, non-ignored files at scan time. Outside the tracked-file totals; they will be included once committed.",
+    "untrackedTotal": 0,
+    "filesWithHits": []
+  },
+  "recommendations": [
+    "Sanitise text QA manifests and logs with the mapping above after final renders: replace the local profile prefix and repository root with <MACHINE> / <REPO>.",
+    "Strip PNG text metadata (itEXt/tEXt chunks) from tracked render plates or rewrite the File value to <REPO>/project/phage_frontier.blend; never text-replace bytes inside a PNG.",
+    "Do not rewrite git history unless the owner explicitly requests it; earlier commits keep the local path strings.",
+    "Re-run this scan after final renders and before publishing; verify credentialValueHits stays 0 and filesNeedingSanitization is empty."
+  ],
+  "rescanAfterFinalRenders": [
+    "qa/render_manifest.json",
+    "qa/export_manifest.json",
+    "qa/scene_validation.json",
+    "qa/build_summary.json",
+    "qa/blockout_renders.json",
+    "qa/blender_logs/**",
+    "qa/hero_render_batch.log",
+    "qa/standard_render_batch.log",
+    "qa/standard_render_batch2.log",
+    "qa/standard_render_batch3.log",
+    "qa/vercel_deploy.log",
+    "docs/screenshots/capture-report.json",
+    "renders/**/*.png (PNG itEXt/tEXt metadata)",
+    "qa/visual_refinement/** (new files before commit)"
+  ],
+  "selfCheck": {
+    "clean": true,
+    "hits": []
+  }
+}

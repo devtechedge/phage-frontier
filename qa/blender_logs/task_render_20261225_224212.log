@@ -1,0 +1,15 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views therapeutic_pathway --profile standard
+STARTED: 2026-12-25T17:12:12Z
+00:01.719  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- therapeutic_pathway [standard] 1280x720 36 spp state={} zone=pathway -> <REPO>\renders\standard\therapeutic_pathway.png
+00:03.359  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:13.125  render           | Saved: '<REPO>\renders\standard\therapeutic_pathway.tmp_render.png'
+[render] therapeutic_pathway: ok=True seconds=9.775 peakMb=1417.2 mean=0.1669 std=0.202 bytes=736193 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 11.176}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 13.693
+FINISHED: 2026-12-25T17:12:25Z

@@ -1,0 +1,127 @@
+{
+  "note": "Validation export of a snapshot of the rebuilt project/phage_frontier.blend (copied while no writer was active) to a temp directory with scripts/blender_task.py export (vertex_color=ACTIVE, EXPORT_ALPHA incl. new EPS/mucus gels). public/assets and qa/export_manifest.json were NOT overwritten by web-fidelity.",
+  "projectBlend": {
+    "file": "project/phage_frontier.blend",
+    "bytes": 51896277,
+    "sha256": "890550318539ac37c90ff1d84dc07716e3866daa24d8b7a80973725f50e93324",
+    "modified": "2026-12-25T11:31:36.091Z"
+  },
+  "blobSnapshotSha256": "890550318539ac37c90ff1d84dc07716e3866daa24d8b7a80973725f50e93324",
+  "command": "python scripts/blender_task.py export --blend <snapshot> --out-dir <temp> --qa-out <temp>/qa.json --no-log",
+  "ok": true,
+  "exportSeconds": 4.243,
+  "peakMb": 771.6,
+  "exportedMaterialNames": 56,
+  "unmappedAgainstMaterialLibrary": [],
+  "materialLibrarySpecNames": 60,
+  "zones": [
+    {
+      "id": "airway",
+      "file": "airway.glb",
+      "bytes": 12181632,
+      "sha256": "cf19c42f560d093ffdb82f88bb55e6d5e704902eed0bedf90e5096355b715c32",
+      "triangles": 692838,
+      "meshes": 19,
+      "materialCount": 17,
+      "vertexColorMeshes": [],
+      "morphMeshes": [],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    },
+    {
+      "id": "biofilm",
+      "file": "biofilm.glb",
+      "bytes": 10702952,
+      "sha256": "e46b77ed19d10496b5611313673ea24e5f04b1e6f31c3792b4287f783522b4e5",
+      "triangles": 532272,
+      "meshes": 10,
+      "materialCount": 9,
+      "vertexColorMeshes": [
+        "Biofilm_Rods_Colony_0_Mesh",
+        "Biofilm_Rods_Colony_1_Mesh",
+        "Biofilm_Rods_Colony_2_Mesh",
+        "Biofilm_Rods_Colony_3_Mesh",
+        "Biofilm_Rods_Colony_4_Mesh"
+      ],
+      "morphMeshes": [],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    },
+    {
+      "id": "molecular",
+      "file": "molecular.glb",
+      "bytes": 17295084,
+      "sha256": "319d8d8d0358494089f1b1a3cd96f8ea0748f701155876831c72972e465580e6",
+      "triangles": 2716588,
+      "meshes": 57,
+      "materialCount": 24,
+      "vertexColorMeshes": [],
+      "morphMeshes": [
+        "LUZ19_Fibre_0_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_1_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_2_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_3_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_4_Mesh:Bind_Pilus/Miss_Unbound",
+        "LUZ19_Fibre_5_Mesh:Bind_Pilus/Miss_Unbound"
+      ],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    },
+    {
+      "id": "pathway",
+      "file": "pathway.glb",
+      "bytes": 8496932,
+      "sha256": "0b86a275ec269484b080f4d7cc51b338c70602eec75ce8ea52318d885260093c",
+      "triangles": 348768,
+      "meshes": 34,
+      "materialCount": 8,
+      "vertexColorMeshes": [],
+      "morphMeshes": [],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    },
+    {
+      "id": "teaching",
+      "file": "teaching.glb",
+      "bytes": 208056,
+      "sha256": "9ae95eb50ac3ea2db216fb422fe6c6aaa075929b9d1d65ebc11b702e64101228",
+      "triangles": 18080,
+      "meshes": 7,
+      "materialCount": 4,
+      "vertexColorMeshes": [],
+      "morphMeshes": [],
+      "extensionsUsed": [],
+      "images": 0,
+      "textures": 0
+    }
+  ],
+  "identicalToCandidateSnapshot": {
+    "airway": false,
+    "biofilm": true,
+    "molecular": true,
+    "pathway": true,
+    "teaching": true
+  },
+  "blenderWarnings": {
+    "count": 23,
+    "text": "WARNING: Mesh <name> is not valid, and may be exported wrongly",
+    "meshes": [
+      "portal_gp30_p13_13_Mesh",
+      "adaptor_gp33_p14_14_Mesh",
+      "core_scaffold_gp35_p15_15_Mesh",
+      "core_scaffold_gp35_p16_16_Mesh",
+      "core_middle_gp36_p17_17_Mesh",
+      "core_cap_gp37_p18_18_Mesh",
+      "nozzle_gp34_p19_19_Mesh",
+      "crown_gp38_p20_20_Mesh",
+      "crown_gp38_p21_21_Mesh",
+      "mcp_gp32_c0_0_Mesh..c6_6_Mesh (7)",
+      "gp48_c7_7_Mesh..c10_10_Mesh (4)",
+      "gp47_c11_11_Mesh..c12_12_Mesh (2)"
+    ]
+  }
+}

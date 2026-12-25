@@ -1,0 +1,15 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views biofilm_surface --profile standard
+STARTED: 2026-12-25T17:09:44Z
+00:01.734  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- biofilm_surface [standard] 1280x720 36 spp state={} zone=biofilm -> <REPO>\renders\standard\biofilm_surface.png
+00:03.359  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:48.844  render           | Saved: '<REPO>\renders\standard\biofilm_surface.tmp_render.png'
+[render] biofilm_surface: ok=True seconds=45.501 peakMb=1438.4 mean=0.2798 std=0.1503 bytes=1045084 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 46.907}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 49.425
+FINISHED: 2026-12-25T17:10:34Z

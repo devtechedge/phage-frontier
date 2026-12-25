@@ -1,0 +1,27 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b <MACHINE>\AppData\Local\Temp\phage_refine_candidate.blend -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --blend <MACHINE>\AppData\Local\Temp\phage_refine_candidate.blend --views airway_overview,phage_portrait,receptor_docking,therapeutic_pathway,teaching_lifecycle --profile draft --out-dir renders\refinement_probe --tag cand2 --manifest <MACHINE>\AppData\Local\Temp\pf_candidate_render_manifest.json
+STARTED: 2026-12-25T15:08:34Z
+00:01.531  blend            | Read blend: "<MACHINE>\AppData\Local\Temp\phage_refine_candidate.blend"
+BlenderMCP addon registered
+[render] --- airway_overview [draft] 800x450 16 spp state={} zone=airway -> <REPO>\renders\refinement_probe\draft\airway_overview_cand2.png
+00:03.031  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:17.469  render           | Saved: '<REPO>\renders\refinement_probe\draft\airway_overview_cand2.tmp_render.png'
+[render] airway_overview: ok=True seconds=14.438 peakMb=1008.4 mean=0.3807 std=0.2002 bytes=404309 exposure=0.0
+[render] --- phage_portrait [draft] 800x450 16 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\refinement_probe\draft\phage_portrait_cand2.png
+00:21.781  render           | Saved: '<REPO>\renders\refinement_probe\draft\phage_portrait_cand2.tmp_render.png'
+[render] phage_portrait: ok=True seconds=4.023 peakMb=1082.7 mean=0.4111 std=0.3145 bytes=346340 exposure=0.0
+[render] --- receptor_docking [draft] 800x450 16 spp state={'dock_u': 0.52, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\refinement_probe\draft\receptor_docking_cand2.png
+00:25.469  render           | Saved: '<REPO>\renders\refinement_probe\draft\receptor_docking_cand2.tmp_render.png'
+[render] receptor_docking: ok=True seconds=3.43 peakMb=1090.5 mean=0.3487 std=0.3107 bytes=311484 exposure=0.0
+[render] --- therapeutic_pathway [draft] 800x450 16 spp state={} zone=pathway -> <REPO>\renders\refinement_probe\draft\therapeutic_pathway_cand2.png
+00:28.203  render           | Saved: '<REPO>\renders\refinement_probe\draft\therapeutic_pathway_cand2.tmp_render.png'
+[render] therapeutic_pathway: ok=True seconds=2.499 peakMb=1090.5 mean=0.2522 std=0.2597 bytes=333333 exposure=0.0
+[render] --- teaching_lifecycle [draft] 800x450 16 spp state={'lytic_mode': 1, 'lytic_u': 0.95} zone=molecular -> <REPO>\renders\refinement_probe\draft\teaching_lifecycle_cand2.png
+00:31.422  render           | Saved: '<REPO>\renders\refinement_probe\draft\teaching_lifecycle_cand2.tmp_render.png'
+[render] teaching_lifecycle: ok=True seconds=2.97 peakMb=1090.5 mean=0.1686 std=0.1802 bytes=350981 exposure=0.35
+[render] DONE views=5 failed=0 manifest=<MACHINE>\AppData\Local\Temp\pf_candidate_render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 29.571}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 31.889
+FINISHED: 2026-12-25T15:09:06Z

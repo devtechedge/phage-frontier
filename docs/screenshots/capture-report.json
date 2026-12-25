@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-24T23:32:07.483Z",
-  "baseUrl": "https://phage-frontier.vercel.app",
+  "capturedAt": "2026-12-25T16:54:35.733Z",
+  "baseUrl": "http://localhost:4173",
   "softwareGL": false,
   "initialPhase": "ready",
   "assetNotice": null,
@@ -10,24 +10,24 @@
       "status": "loaded",
       "source": "glb",
       "file": "airway.glb",
-      "nodes": 27,
-      "meshes": 22,
-      "triangles": 404468,
+      "nodes": 45,
+      "meshes": 31,
+      "triangles": 749388,
       "error": null,
-      "loadedBytes": 7311508,
-      "totalBytes": 7311508
+      "loadedBytes": 13249908,
+      "totalBytes": 13249908
     },
     "biofilm": {
       "id": "biofilm",
       "status": "loaded",
       "source": "glb",
       "file": "biofilm.glb",
-      "nodes": 12,
-      "meshes": 10,
-      "triangles": 184632,
+      "nodes": 18,
+      "meshes": 14,
+      "triangles": 532272,
       "error": null,
-      "loadedBytes": 3587504,
-      "totalBytes": 3587504
+      "loadedBytes": 10702952,
+      "totalBytes": 10702952
     },
     "molecular": {
       "id": "molecular",
@@ -36,10 +36,10 @@
       "file": "molecular.glb",
       "nodes": 960,
       "meshes": 930,
-      "triangles": 2018056,
+      "triangles": 2741812,
       "error": null,
-      "loadedBytes": 16861996,
-      "totalBytes": 16861996
+      "loadedBytes": 17271320,
+      "totalBytes": 17271320
     },
     "pathway": {
       "id": "pathway",
@@ -48,22 +48,22 @@
       "file": "pathway.glb",
       "nodes": 36,
       "meshes": 34,
-      "triangles": 348768,
+      "triangles": 347908,
       "error": null,
-      "loadedBytes": 8496932,
-      "totalBytes": 8496932
+      "loadedBytes": 8539520,
+      "totalBytes": 8539520
     },
     "teaching": {
       "id": "teaching",
       "status": "loaded",
       "source": "glb",
       "file": "teaching.glb",
-      "nodes": 84,
-      "meshes": 68,
-      "triangles": 18080,
+      "nodes": 102,
+      "meshes": 80,
+      "triangles": 19232,
       "error": null,
-      "loadedBytes": 208056,
-      "totalBytes": 208056
+      "loadedBytes": 212728,
+      "totalBytes": 212728
     }
   },
   "logs": [
@@ -72,11 +72,11 @@
   "records": [
     {
       "name": "01-airway-overview",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\01-airway-overview.png",
+      "file": "<REPO>\\docs\\screenshots\\01-airway-overview.png",
       "width": 1440,
       "height": 900,
-      "bytes": 641568,
-      "sha256": "b1db97cc635d80842f5e0ba0a084777f6670ab3c3e4aaeebf2332d76f12dbfdb",
+      "bytes": 775742,
+      "sha256": "2d9a5aa630edd19e4ad959615b9a1b881984281faebfe5dceee1a26e9f25b630",
       "state": {
         "theme": "dark",
         "activeCamera": "airway_overview",
@@ -92,11 +92,11 @@
     },
     {
       "name": "02-biofilm-surface",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\02-biofilm-surface.png",
+      "file": "<REPO>\\docs\\screenshots\\02-biofilm-surface.png",
       "width": 1440,
       "height": 900,
-      "bytes": 759584,
-      "sha256": "5a1d0c5ef691a4a6e30a0dfb5d7f3eec082fb274522ae88118269270e9bd0230",
+      "bytes": 815714,
+      "sha256": "5a35ae6a620da1128035345b47747e5bb30cec97a54b4dc2f59d5af3b86ce7a1",
       "state": {
         "theme": "dark",
         "activeCamera": "biofilm_surface",
@@ -112,11 +112,11 @@
     },
     {
       "name": "03-phage-portrait",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\03-phage-portrait.png",
+      "file": "<REPO>\\docs\\screenshots\\03-phage-portrait.png",
       "width": 1440,
       "height": 900,
-      "bytes": 757267,
-      "sha256": "e0e6d02778e801f4952e122eeb1915c6023eed8d68b41033b03c84c34c3d23a5",
+      "bytes": 660029,
+      "sha256": "2919ebe10b30fbca2d3f3bf1afd1a80d5173df36f7359e0f5c2c340abcae7ccb",
       "state": {
         "theme": "dark",
         "activeCamera": "phage_portrait",
@@ -132,11 +132,11 @@
     },
     {
       "name": "04-receptor-docking",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\04-receptor-docking.png",
+      "file": "<REPO>\\docs\\screenshots\\04-receptor-docking.png",
       "width": 1440,
       "height": 900,
-      "bytes": 586406,
-      "sha256": "66710bc583adf51de187e53d64fbd2485d770c3c98feb4de25ea70a764f8e54a",
+      "bytes": 534427,
+      "sha256": "ad7c83c31a066ef6e38e6d34fcae93c3f3e6e9d1f5e5a9c05ebc6381a8ddcd71",
       "state": {
         "theme": "dark",
         "activeCamera": "receptor_docking",
@@ -152,11 +152,11 @@
     },
     {
       "name": "05-envelope-cross-section",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\05-envelope-cross-section.png",
+      "file": "<REPO>\\docs\\screenshots\\05-envelope-cross-section.png",
       "width": 1440,
       "height": 900,
-      "bytes": 757285,
-      "sha256": "45ea35280d7baff9d106d16a7f21b96e53ad620a797c686e1c63b4875204859e",
+      "bytes": 724564,
+      "sha256": "24e56f0ffe5208e0d86b7759acb836662dbab4ea78f6893113beacd4ccbf90c4",
       "state": {
         "theme": "dark",
         "activeCamera": "envelope_cross_section",
@@ -172,11 +172,11 @@
     },
     {
       "name": "06-exploded-molecular",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\06-exploded-molecular.png",
+      "file": "<REPO>\\docs\\screenshots\\06-exploded-molecular.png",
       "width": 1440,
       "height": 900,
-      "bytes": 514853,
-      "sha256": "96a6907807d7ab08a73e1e959fe6ed22ac548290fb88acbe2df9b2a16319a2b7",
+      "bytes": 433905,
+      "sha256": "acdd990df73dbb2847bb7259eb082d87e7a77eae763cad5225c0b3da3f67ab39",
       "state": {
         "theme": "dark",
         "activeCamera": "exploded_molecular",
@@ -192,11 +192,11 @@
     },
     {
       "name": "07-therapeutic-pathway",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\07-therapeutic-pathway.png",
+      "file": "<REPO>\\docs\\screenshots\\07-therapeutic-pathway.png",
       "width": 1440,
       "height": 900,
-      "bytes": 513807,
-      "sha256": "f06501d3b5877170c1ca095eb7d86d9cd39bdacc00108980c429da67d8a51446",
+      "bytes": 419632,
+      "sha256": "e09f60335bcead5019e731ae4f86e780c00a029750c7a7626aadc5f27a4b6c26",
       "state": {
         "theme": "dark",
         "activeCamera": "therapeutic_pathway",
@@ -212,11 +212,11 @@
     },
     {
       "name": "08-teaching-lifecycle",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\08-teaching-lifecycle.png",
+      "file": "<REPO>\\docs\\screenshots\\08-teaching-lifecycle.png",
       "width": 1440,
       "height": 900,
-      "bytes": 541418,
-      "sha256": "ff21ac19c5a3b1157a62d454385301d679b978dc910f2f014e599c914f57704a",
+      "bytes": 528726,
+      "sha256": "678dc09ec6f9ba97e58fcd5392f5e6ab2819fa91a2e01eac0293e007fb895295",
       "state": {
         "theme": "dark",
         "activeCamera": "teaching_lifecycle",
@@ -232,11 +232,11 @@
     },
     {
       "name": "09-inspection-capsid",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\09-inspection-capsid.png",
+      "file": "<REPO>\\docs\\screenshots\\09-inspection-capsid.png",
       "width": 1440,
       "height": 900,
-      "bytes": 648383,
-      "sha256": "37e90a9e5087a10073a6e7e84f2c3311b646d2e41686e8b51504fa88455f328d",
+      "bytes": 604368,
+      "sha256": "9eda9e3d696fe8eda01f024a780fdc9ae239b96664d4f5ab3781d9542e6f2722",
       "state": {
         "theme": "dark",
         "activeCamera": "phage_portrait",
@@ -252,11 +252,11 @@
     },
     {
       "name": "10-clinical-evidence",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\10-clinical-evidence.png",
+      "file": "<REPO>\\docs\\screenshots\\10-clinical-evidence.png",
       "width": 1440,
       "height": 900,
-      "bytes": 457158,
-      "sha256": "28d892f68563dc57f2ac0e77f0be568ea4e933cc9d780c96aec9083a4b11a3a1",
+      "bytes": 409985,
+      "sha256": "c6dbdfed994967d4b5f2ee565e3e5fe87594d2add443004bfa7e0febee9e7304",
       "state": {
         "theme": "dark",
         "activeCamera": "phage_portrait",
@@ -272,19 +272,19 @@
     },
     {
       "name": "11-mobile-airway",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\11-mobile-airway.png",
+      "file": "<REPO>\\docs\\screenshots\\11-mobile-airway.png",
       "width": 390,
       "height": 844,
-      "bytes": 228711,
-      "sha256": "fcc81162fc3c55177a336a36879c99960959a827f5ed81b7b692b6a81d386055",
+      "bytes": 237347,
+      "sha256": "63254953159d32a5625cce47d30847e50316db414a0aa589357939f499d5533b",
       "state": {
         "theme": "dark",
         "activeCamera": "airway_overview",
         "activeZone": "airway",
         "inspectId": null,
-        "dockingU": 0.48,
+        "dockingU": 0,
         "lyticMode": false,
-        "lyticU": 0.95,
+        "lyticU": 0,
         "compatible": true,
         "resistance": false,
         "biofilmDensity": 0.35
@@ -292,11 +292,11 @@
     },
     {
       "name": "12-mobile-docking",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\12-mobile-docking.png",
+      "file": "<REPO>\\docs\\screenshots\\12-mobile-docking.png",
       "width": 390,
       "height": 844,
-      "bytes": 207817,
-      "sha256": "299f9e01878386633beab78614ccdea1db3b557f5ae990ebb3cf9944ae9c92d1",
+      "bytes": 185929,
+      "sha256": "062f29688cad4ac11281933a732803754e5ef88226e3ee987c8486e59beacb05",
       "state": {
         "theme": "dark",
         "activeCamera": "receptor_docking",
@@ -304,7 +304,7 @@
         "inspectId": null,
         "dockingU": 0.62,
         "lyticMode": false,
-        "lyticU": 0.95,
+        "lyticU": 0,
         "compatible": true,
         "resistance": false,
         "biofilmDensity": 0.35
@@ -312,19 +312,19 @@
     },
     {
       "name": "13-light-phage-portrait",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\13-light-phage-portrait.png",
+      "file": "<REPO>\\docs\\screenshots\\13-light-phage-portrait.png",
       "width": 1440,
       "height": 900,
-      "bytes": 723737,
-      "sha256": "a630532163b65143a7ac6dcac00fb474673076d33b6dfd2b49455f38d186b8bb",
+      "bytes": 674859,
+      "sha256": "7a0cc8acebc2d1a3d1bf9c2d4266e8c7d67487771a41556b1dbd97c626ab6043",
       "state": {
         "theme": "light",
         "activeCamera": "phage_portrait",
         "activeZone": "molecular",
         "inspectId": null,
-        "dockingU": 0.62,
+        "dockingU": 0.48,
         "lyticMode": false,
-        "lyticU": 0.95,
+        "lyticU": 0,
         "compatible": true,
         "resistance": false,
         "biofilmDensity": 0.35
@@ -332,19 +332,19 @@
     },
     {
       "name": "14-light-clinical-evidence",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\14-light-clinical-evidence.png",
+      "file": "<REPO>\\docs\\screenshots\\14-light-clinical-evidence.png",
       "width": 1440,
       "height": 900,
-      "bytes": 510836,
-      "sha256": "3a47ecb8a3e6850d8433fd9da3e099629d4d5f1d5d1541542b2ab3a53dc26179",
+      "bytes": 472099,
+      "sha256": "5480eeec39d8ab93d10114864dd97aa85b95df6904925dd3ef3cb13c51e74434",
       "state": {
         "theme": "light",
         "activeCamera": "phage_portrait",
         "activeZone": "molecular",
         "inspectId": null,
-        "dockingU": 0.62,
+        "dockingU": 0.48,
         "lyticMode": false,
-        "lyticU": 0.95,
+        "lyticU": 0,
         "compatible": true,
         "resistance": false,
         "biofilmDensity": 0.35
@@ -352,19 +352,19 @@
     },
     {
       "name": "15-mobile-light-airway",
-      "file": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\docs\\screenshots\\15-mobile-light-airway.png",
+      "file": "<REPO>\\docs\\screenshots\\15-mobile-light-airway.png",
       "width": 390,
       "height": 844,
-      "bytes": 192265,
-      "sha256": "ae72fea696b8ac081f1baeb62ec1b3214aa7f797bda97ab452f3d8b0983fd49a",
+      "bytes": 210605,
+      "sha256": "564a1100b6336827a47462f132b3122c62f63756e420b4c5a0ddcf925370e476",
       "state": {
         "theme": "light",
         "activeCamera": "airway_overview",
         "activeZone": "airway",
         "inspectId": null,
-        "dockingU": 0.62,
+        "dockingU": 0,
         "lyticMode": false,
-        "lyticU": 0.95,
+        "lyticU": 0,
         "compatible": true,
         "resistance": false,
         "biofilmDensity": 0.35

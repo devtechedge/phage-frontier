@@ -1,0 +1,60 @@
+[blender_task] exec: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- validate
+00:01.469  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[validate] ok   blend.filepath: loaded=<REPO>\project\phage_frontier.blend expected=<REPO>\project\phage_frontier.blend
+[validate] ok   blend.sha256: 04e92e35725a129563edfed1e3ce528b56483f0b376a9c19513fb5d05845cc76
+[validate] ok   blend.size: 53060086 bytes
+[validate] ok   blender.version: 5.3.1 (C:\Program Files\Blender Foundation\Blender 5.3\blender.exe)
+[validate] ok   scene.name: Phage_Frontier
+[validate] ok   scene.engine: engine=CYCLES device=CPU
+[validate] ok   scene.device_cpu: cycles.device=CPU
+[validate] ok   scene.resolution: 1280x720 @ 100%
+[validate] ok   scene.color_management: view=AgX look=AgX - Medium High Contrast exposure=0.0
+[validate] ok   scene.frame_range: 1-288 @ 24 fps
+[validate] ok   scene.default_camera: Cam_airway_overview
+[validate] ok   scene.compositor: effects=['PF_RestrainedFinish']
+[validate] ok   scene.world: PF_World
+[validate] ok   scene.embedded_texts: texts=['CLINICAL_EVIDENCE.json', 'README_PHAGE_FRONTIER', 'SCENE_SPEC.json', 'SOURCES.md']
+[validate] ok   scene.no_external_libraries: libraries=0
+[validate] ok   scene.no_image_textures: file_images=[]
+[validate] ok   scene.timeline_markers: markers=[('Airway context', 1, 'Cam_airway_overview'), ('Biofilm neighbourhood', 49, 'Cam_biofilm_surface'), ('LUZ19 portrait', 97, 'Cam_phage_portrait'), ('Fibre and pili docking', 129, 'Cam_receptor_docking'), ('Envelope channel and genome', 177, 'Cam_envelope_cross_section'), ('Therapeutic pathway', 241, 'Cam_therapeutic_pathway')]
+[validate] ok   collections.required: 29 required, missing=[]
+[validate] ok   collections.expected_counts: mismatches={}
+[validate] ok   collections.hierarchy: bad=[]
+[validate] ok   collections.templates_hidden: hide_render=True excluded=True
+[validate] ok   collections.teaching_gated_by_drivers: collection.hide_render=False; every Teach_* object is gated on PF_Controller.lytic_mode
+[validate] ok   objects.total: objects=1155 types={'MESH': 1072, 'EMPTY': 28, 'CAMERA': 8, 'LIGHT': 17, 'CURVE': 2, 'META': 28}
+[validate] ok   objects.mesh_count: mesh=1072
+[validate] ok   objects.camera_count: cameras=8
+[validate] ok   objects.light_count: lights=17
+[validate] ok   objects.template_count: metaballs=28
+[validate] ok   cameras.8_presets: keys=['airway_overview', 'biofilm_surface', 'phage_portrait', 'receptor_docking', 'envelope_cross_section', 'exploded_molecular', 'therapeutic_pathway', 'teaching_lifecycle']; errors=[]
+[validate] ok   cameras.scale_bars: scale bar objects=28
+[validate] ok   zones.roots: errors=[]
+[validate] ok   controller.properties: defaults={'dock_u': 0.0, 'lytic_u': 0.0, 'compatible': 1, 'resistance': 0, 'biofilm_density': 0.35, 'explode_luz19': 0.0, 'cutaway_luz19': 1, 'envelope_cutaway': 1, 'show_labels': 1, 'comparison_mode': 0, 'lytic_mode': 0, 'quality_tier': 1}; errors=[]
+[validate] ok   drivers.dag_stages: stages=['PF_S1', 'PF_S2', 'PF_S3', 'PF_S4', 'PF_S5', 'PF_Derived']; errors=[]
+[validate] ok   drivers.simple_expressions_only: non_simple=[] total_drivers=3418
+[validate] ok   drivers.no_object_self_dependencies: self_deps=[]
+[validate] ok   drivers.count: total_drivers=3418 objects_with_drivers=943
+[validate] ok   drivers.functional_propagation: hover=-64.50,-8.85,24.25 -> docked=-69.85,-4.78,5.28; u=0.7 g_dock=0.969 s_bind=1.000 s_channel=0.884 s_genome=0.000; u=0.9 s_genome=0.670; non-compatible g_dock=0.000; lytic u=0.95 ads=1.000 lysis=0.768; errors=[]
+[validate] ok   materials.required: required=47 present=59 missing=[]
+[validate] ok   materials.all_renderable_objects_have_materials: no_material=[] none_slots=[]
+[validate] ok   materials.procedural_only: materials=59 procedural (no image textures), uniform vertex-tint base via Col
+[validate] ok   transforms.finite: errors=[]
+[validate] ok   geometry.finite_vertices: unique_meshes=165 errors=[]
+[validate] ok   geometry.populated: unique_meshes=165 unique_tris=2712332 instanced_polys=4167805
+[validate] ok   objects.key_objects: checked=69 missing=[]
+[validate] ok   objects.luz19_root_parent: parent=ZoneRoot_molecular
+[validate] ok   objects.fibres_six_shapekeyed: errors=[]
+[validate] ok   scientific.guardrail_texts: errors=[]
+[validate] ok   scientific.luz19_invariants: hasContractileSheath=False fibres=6 genomeBp=43548
+[validate] ok   scientific.no_contractile_sheath_geometry: bad_names=[] (EPS sheath is biofilm matrix, allowed)
+[validate] ok   scientific.viewport_labels_hidden_from_render: labels=11 all hide_render=True
+[validate] ok   objects.teaching_cell_in_molecular_zone: errors=[] (world = ZoneRoot_molecular (2000,0,0) + local (165,95,-32.5))
+[validate] ok   lighting.17_lights_positive: lights=17 errors=[]
+[validate] ok   lighting.haze_excluded_from_glb: Airway_Lumen_Atmospheric_Haze present in .blend for render; export excludes it (volume material is not glTF-representable)
+[validate] wrote <REPO>\qa\scene_validation.json ok=True
+PF_TASK_RESULT {"command": "validate", "ok": true, "exitCode": 0, "seconds": 2.038}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+[blender_task] exit=0 elapsed=4.1s log=<REPO>\qa\blender_logs\task_validate_20261225_212124.log

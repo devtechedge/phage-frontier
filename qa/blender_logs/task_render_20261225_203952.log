@@ -1,0 +1,15 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b <MACHINE>\AppData\Local\Temp\pf_airway_closeup2.blend -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --blend <MACHINE>\AppData\Local\Temp\pf_airway_closeup2.blend --views airway_overview --profile draft --out-dir renders\refinement_probe --tag closeup2 --manifest <MACHINE>\AppData\Local\Temp\pf_closeup2_manifest.json
+STARTED: 2026-12-25T15:09:52Z
+00:01.500  blend            | Read blend: "<MACHINE>\AppData\Local\Temp\pf_airway_closeup2.blend"
+BlenderMCP addon registered
+[render] --- airway_overview [draft] 800x450 16 spp state={} zone=airway -> <REPO>\renders\refinement_probe\draft\airway_overview_closeup2.png
+00:02.984  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:24.218  render           | Saved: '<REPO>\renders\refinement_probe\draft\airway_overview_closeup2.tmp_render.png'
+[render] airway_overview: ok=True seconds=21.246 peakMb=1008.3 mean=0.3545 std=0.1784 bytes=512164 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<MACHINE>\AppData\Local\Temp\pf_closeup2_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 22.455}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 24.678
+FINISHED: 2026-12-25T15:10:17Z

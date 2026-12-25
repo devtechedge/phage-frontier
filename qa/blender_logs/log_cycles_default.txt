@@ -1,7 +1,7 @@
 00:02.078  cycles           | WARNING CUEW initialization failed: Error opening the library
-00:28.125  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_cycles_32_540p_denoise_default.png'
+00:28.125  render           | Saved: '<MACHINE>\bench\bench_cycles_32_540p_denoise_default.png'
 BENCH_STEP cycles_32_540p_denoise 26.06 s mean 0.3765 std 0.1862
-03:38.516  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\bench\bench_cycles_64_1080p_denoise_default.png'
+03:38.516  render           | Saved: '<MACHINE>\bench\bench_cycles_64_1080p_denoise_default.png'
 BENCH_STEP cycles_64_1080p_denoise 190.273 s mean 0.3756 std 0.1864
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 

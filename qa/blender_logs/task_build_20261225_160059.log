@@ -1,0 +1,27 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "<REPO>\blender\build.py" -- --out <MACHINE>\AppData\Local\Temp\phage_bio_candidate.blend
+STARTED: 2026-12-25T10:30:59Z
+00:01.563  cycles           | WARNING CUEW initialization failed: Error opening the library
+Traceback (most recent call last):
+  File "<REPO>\blender\build.py", line 327, in <module>
+    main()
+    ~~~~^^
+  File "<REPO>\blender\build.py", line 249, in main
+    bio_info = build_biofilm_zone(mats, cols)
+  File "<REPO>\blender\model_bacteria.py", line 935, in build_biofilm_zone
+    eps_obj = eps.build("Biofilm_EPS_Matrix_Domes", eps_mats, col_mat, root)
+  File "<REPO>\blender\model_bacteria.py", line 561, in build
+    me = mesh_with_material_slots(name + "_Mesh", verts, tris, mats, mids, smooth=True)
+  File "<REPO>\blender\geometry_utils.py", line 268, in mesh_with_material_slots
+    if len(mats) > 1 and mat_indices:
+                         ^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+[build] controller + materials done (0.1s)
+[build] airway done (0.7s)
+
+Error: script failed, file: '<REPO>\blender\build.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+
+Blender quit
+EXIT_CODE: 1
+ELAPSED_SECONDS: 2.859
+FINISHED: 2026-12-25T10:31:02Z

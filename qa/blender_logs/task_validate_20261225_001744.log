@@ -1,8 +1,8 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- validate
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- validate
 STARTED: 2026-12-24T18:47:44Z
-00:02.094  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:02.094  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
-[validate] ok   blend.filepath: loaded=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend expected=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend
+[validate] ok   blend.filepath: loaded=<REPO>\project\phage_frontier.blend expected=<REPO>\project\phage_frontier.blend
 [validate] ok   blend.sha256: 4b05330d11955065586bf405ad7fda1bff2884bb8852eeafb61447bef6750d0f
 [validate] ok   blend.size: 32434935 bytes
 [validate] ok   blender.version: 5.3.1 (C:\Program Files\Blender Foundation\Blender 5.3\blender.exe)
@@ -53,7 +53,7 @@ BlenderMCP addon registered
 [validate] ok   scientific.viewport_labels_hidden_from_render: labels=11 all hide_render=True
 [validate] ok   lighting.16_lights_positive: lights=16 errors=[]
 [validate] ok   lighting.haze_excluded_from_glb: Airway_Lumen_Atmospheric_Haze present in .blend for render; export excludes it (volume material is not glTF-representable)
-[validate] wrote C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\scene_validation.json ok=False
+[validate] wrote <REPO>\qa\scene_validation.json ok=False
 PF_TASK_RESULT {"command": "validate", "ok": false, "exitCode": 1, "seconds": 2.3}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon unregistered

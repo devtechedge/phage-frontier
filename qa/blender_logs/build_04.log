@@ -4,12 +4,12 @@
 [build] biofilm done (0.8s)
 Traceback (most recent call last):
 [build] molecular bacterium done (1.6s)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 325, in <module>
+  File "<REPO>\blender\build.py", line 325, in <module>
     main()
     ~~~~^^
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 253, in main
+  File "<REPO>\blender\build.py", line 253, in main
     luz_info = build_luz19(mats, cols)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\model_luz19.py", line 143, in build_luz19
+  File "<REPO>\blender\model_luz19.py", line 143, in build_luz19
     assert pi not in proto_group, f"prototype {pi} reused across groups"
            ^^^^^^^^^^^^^^^^^^^^^
 AssertionError: prototype 0 reused across groups

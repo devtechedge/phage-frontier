@@ -1,11 +1,11 @@
 {
-  "blend_path": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend",
-  "size_mb": 33.503,
-  "build_seconds": 11.92,
-  "peak_rss_mb": 488.4,
-  "objects_total": 1149,
-  "mesh_objects": 1066,
-  "materials": 51,
+  "blend_path": "project/phage_frontier.blend",
+  "size_mb": 50.62,
+  "build_seconds": 13.15,
+  "peak_rss_mb": 612.7,
+  "objects_total": 1155,
+  "mesh_objects": 1072,
+  "materials": 61,
   "cameras": [
     "Cam_airway_overview",
     "Cam_biofilm_surface",
@@ -16,7 +16,7 @@
     "Cam_therapeutic_pathway",
     "Cam_teaching_lifecycle"
   ],
-  "luz19_total_estimated_tris": 1215968,
+  "luz19_total_estimated_tris": 1880160,
   "luz19_unique_prototypes": 28,
-  "base_mesh_faces_sum": 2685558
+  "base_mesh_faces_sum": 4166510
 }

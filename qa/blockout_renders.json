@@ -1,6 +1,6 @@
 [
   {
-    "output": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\renders\\blockout\\blockout_airway_overview.png",
+    "output": "<REPO>\\renders\\blockout\\blockout_airway_overview.png",
     "camera": "Cam_airway_overview",
     "ok": true,
     "width": 800,
@@ -15,7 +15,7 @@
     "camera_key": "airway_overview"
   },
   {
-    "output": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\renders\\blockout\\blockout_biofilm_surface.png",
+    "output": "<REPO>\\renders\\blockout\\blockout_biofilm_surface.png",
     "camera": "Cam_biofilm_surface",
     "ok": true,
     "width": 800,
@@ -30,7 +30,7 @@
     "camera_key": "biofilm_surface"
   },
   {
-    "output": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\renders\\blockout\\blockout_phage_portrait.png",
+    "output": "<REPO>\\renders\\blockout\\blockout_phage_portrait.png",
     "camera": "Cam_phage_portrait",
     "ok": true,
     "width": 800,
@@ -45,7 +45,7 @@
     "camera_key": "phage_portrait"
   },
   {
-    "output": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\renders\\blockout\\blockout_receptor_docking.png",
+    "output": "<REPO>\\renders\\blockout\\blockout_receptor_docking.png",
     "camera": "Cam_receptor_docking",
     "ok": true,
     "width": 800,
@@ -60,7 +60,7 @@
     "camera_key": "receptor_docking"
   },
   {
-    "output": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\renders\\blockout\\blockout_envelope_cross_section.png",
+    "output": "<REPO>\\renders\\blockout\\blockout_envelope_cross_section.png",
     "camera": "Cam_envelope_cross_section",
     "ok": true,
     "width": 800,
@@ -75,7 +75,7 @@
     "camera_key": "envelope_cross_section"
   },
   {
-    "output": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\renders\\blockout\\blockout_exploded_molecular.png",
+    "output": "<REPO>\\renders\\blockout\\blockout_exploded_molecular.png",
     "camera": "Cam_exploded_molecular",
     "ok": false,
     "width": 800,
@@ -90,7 +90,7 @@
     "camera_key": "exploded_molecular"
   },
   {
-    "output": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\renders\\blockout\\blockout_therapeutic_pathway.png",
+    "output": "<REPO>\\renders\\blockout\\blockout_therapeutic_pathway.png",
     "camera": "Cam_therapeutic_pathway",
     "ok": true,
     "width": 800,

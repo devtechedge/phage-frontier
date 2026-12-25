@@ -1,0 +1,15 @@
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views phage_portrait --profile standard
+STARTED: 2026-12-25T17:10:34Z
+00:01.719  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
+BlenderMCP addon registered
+[render] --- phage_portrait [standard] 1280x720 36 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\standard\phage_portrait.png
+00:03.328  cycles           | WARNING CUEW initialization failed: Error opening the library
+00:26.719  render           | Saved: '<REPO>\renders\standard\phage_portrait.tmp_render.png'
+[render] phage_portrait: ok=True seconds=23.401 peakMb=1474.8 mean=0.4104 std=0.3146 bytes=845028 exposure=0.0
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
+PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 24.797}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
+BlenderMCP addon unregistered
+EXIT_CODE: 0
+ELAPSED_SECONDS: 27.309
+FINISHED: 2026-12-25T17:11:01Z

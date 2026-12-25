@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "command": "validate",
-  "generatedAt": "2026-12-24T20:03:52Z",
+  "generatedAt": "2026-12-25T16:45:20Z",
   "ok": true,
   "blenderVersion": "5.3.1",
   "blenderBinary": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
   "blend": {
     "path": "project/phage_frontier.blend",
-    "absolutePath": "C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend",
-    "bytes": 35130522,
-    "sha256": "fd6480ee659e2364965ad19841e4ef367c5c05efda2a28a3115d2e4fea7de8f6"
+    "absolutePath": "<REPO>\\project\\phage_frontier.blend",
+    "bytes": 53079050,
+    "sha256": "57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43"
   },
   "summary": {
     "checks": 52,
@@ -18,36 +18,36 @@
     "warnings": 0
   },
   "counts": {
-    "objects": 1149,
-    "meshObjects": 1066,
+    "objects": 1155,
+    "meshObjects": 1072,
     "empties": 28,
     "cameras": 8,
     "lights": 17,
     "metaballTemplates": 28,
     "curves": 2,
     "collections": 29,
-    "materials": 49,
+    "materials": 59,
     "uniqueMeshes": 165,
-    "uniqueMeshTriangles": 1997640,
-    "instancedPolygons": 2685558,
-    "drivers": 3370,
-    "objectsWithDrivers": 937
+    "uniqueMeshTriangles": 2711472,
+    "instancedPolygons": 4166510,
+    "drivers": 3418,
+    "objectsWithDrivers": 943
   },
   "checks": [
     {
       "id": "blend.filepath",
       "ok": true,
-      "detail": "loaded=C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend expected=C:\\Users\\Devayan Mandal\\WorkBuddy AI\\2026-12-24-22-41-09\\phage-frontier\\project\\phage_frontier.blend"
+      "detail": "loaded=<REPO>\\project\\phage_frontier.blend expected=<REPO>\\project\\phage_frontier.blend"
     },
     {
       "id": "blend.sha256",
       "ok": true,
-      "detail": "fd6480ee659e2364965ad19841e4ef367c5c05efda2a28a3115d2e4fea7de8f6"
+      "detail": "57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43"
     },
     {
       "id": "blend.size",
       "ok": true,
-      "detail": "35130522 bytes"
+      "detail": "53079050 bytes"
     },
     {
       "id": "blender.version",
@@ -147,12 +147,12 @@
     {
       "id": "objects.total",
       "ok": true,
-      "detail": "objects=1149 types={'MESH': 1066, 'EMPTY': 28, 'CAMERA': 8, 'LIGHT': 17, 'CURVE': 2, 'META': 28}"
+      "detail": "objects=1155 types={'MESH': 1072, 'EMPTY': 28, 'CAMERA': 8, 'LIGHT': 17, 'CURVE': 2, 'META': 28}"
     },
     {
       "id": "objects.mesh_count",
       "ok": true,
-      "detail": "mesh=1066"
+      "detail": "mesh=1072"
     },
     {
       "id": "objects.camera_count",
@@ -197,7 +197,7 @@
     {
       "id": "drivers.simple_expressions_only",
       "ok": true,
-      "detail": "non_simple=[] total_drivers=3370"
+      "detail": "non_simple=[] total_drivers=3418"
     },
     {
       "id": "drivers.no_object_self_dependencies",
@@ -207,7 +207,7 @@
     {
       "id": "drivers.count",
       "ok": true,
-      "detail": "total_drivers=3370 objects_with_drivers=937"
+      "detail": "total_drivers=3418 objects_with_drivers=943"
     },
     {
       "id": "drivers.functional_propagation",
@@ -217,7 +217,7 @@
     {
       "id": "materials.required",
       "ok": true,
-      "detail": "required=47 present=49 missing=[]"
+      "detail": "required=47 present=59 missing=[]"
     },
     {
       "id": "materials.all_renderable_objects_have_materials",
@@ -227,7 +227,7 @@
     {
       "id": "materials.procedural_only",
       "ok": true,
-      "detail": "materials=49 procedural (no image textures), uniform vertex-tint base via Col"
+      "detail": "materials=59 procedural (no image textures), uniform vertex-tint base via Col"
     },
     {
       "id": "transforms.finite",
@@ -242,7 +242,7 @@
     {
       "id": "geometry.populated",
       "ok": true,
-      "detail": "unique_meshes=165 unique_tris=1997640 instanced_polys=2685558"
+      "detail": "unique_meshes=165 unique_tris=2711472 instanced_polys=4166510"
     },
     {
       "id": "objects.key_objects",

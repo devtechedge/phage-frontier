@@ -1,12 +1,12 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --views exploded_molecular,teaching_lifecycle --profile draft
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --views exploded_molecular,teaching_lifecycle --profile draft
 STARTED: 2026-12-24T19:38:21Z
-00:03.890  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:03.890  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 Traceback (most recent call last):
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 2083, in main
+  File "<REPO>\scripts\blender_task.py", line 2083, in main
     return main_blender(our)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 2066, in main_blender
+  File "<REPO>\scripts\blender_task.py", line 2066, in main_blender
     rc = cmd_render(args)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py", line 1181, in cmd_render
+  File "<REPO>\scripts\blender_task.py", line 1181, in cmd_render
     base_exposure = float(scene.view_settings.exposure)
                           ^^^^^
 NameError: name 'scene' is not defined. Did you mean: '_scene'?

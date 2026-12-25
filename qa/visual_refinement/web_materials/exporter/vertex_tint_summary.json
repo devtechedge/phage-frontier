@@ -1,0 +1,105 @@
+{
+  "file": "biofilm.glb (temp export with scripts/blender_task.py export --vertex-color ACTIVE)",
+  "colonies": [
+    {
+      "mesh": "Biofilm_Rods_Colony_0_Mesh",
+      "material": "M_Bacteria_Rod",
+      "count": 12672,
+      "componentType": 5123,
+      "normalized": true,
+      "min": [
+        0.108,
+        0.2004,
+        0.1711,
+        1
+      ],
+      "max": [
+        0.2005,
+        0.329,
+        0.328,
+        1
+      ],
+      "distinctRodTints": 24
+    },
+    {
+      "mesh": "Biofilm_Rods_Colony_1_Mesh",
+      "material": "M_Bacteria_Rod",
+      "count": 12672,
+      "componentType": 5123,
+      "normalized": true,
+      "min": [
+        0.1227,
+        0.2056,
+        0.1624,
+        1
+      ],
+      "max": [
+        0.2074,
+        0.3243,
+        0.3359,
+        1
+      ],
+      "distinctRodTints": 24
+    },
+    {
+      "mesh": "Biofilm_Rods_Colony_2_Mesh",
+      "material": "M_Bacteria_Rod",
+      "count": 12672,
+      "componentType": 5123,
+      "normalized": true,
+      "min": [
+        0.1097,
+        0.1895,
+        0.1669,
+        1
+      ],
+      "max": [
+        0.2122,
+        0.3242,
+        0.3331,
+        1
+      ],
+      "distinctRodTints": 24
+    },
+    {
+      "mesh": "Biofilm_Rods_Colony_3_Mesh",
+      "material": "M_Bacteria_Rod",
+      "count": 12672,
+      "componentType": 5123,
+      "normalized": true,
+      "min": [
+        0.118,
+        0.1958,
+        0.1714,
+        1
+      ],
+      "max": [
+        0.2045,
+        0.3239,
+        0.3281,
+        1
+      ],
+      "distinctRodTints": 24
+    },
+    {
+      "mesh": "Biofilm_Rods_Colony_4_Mesh",
+      "material": "M_Bacteria_Rod",
+      "count": 12672,
+      "componentType": 5123,
+      "normalized": true,
+      "min": [
+        0.1156,
+        0.2076,
+        0.17,
+        1
+      ],
+      "max": [
+        0.2302,
+        0.3236,
+        0.2906,
+        1
+      ],
+      "distinctRodTints": 24
+    }
+  ]
+}

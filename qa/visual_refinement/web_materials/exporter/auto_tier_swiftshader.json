@@ -1,0 +1,66 @@
+{
+  "capturedAt": "2026-12-25T11:08:39.768Z",
+  "scenario": "software WebGL (SwiftShader) -> automatic reduced tier, no query parameter",
+  "webglRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "ready": true,
+  "tier": "reduced",
+  "tierSource": "auto",
+  "softwareRenderer": true,
+  "deviceMemoryGb": 16,
+  "hardwareConcurrency": 8,
+  "reasons": [
+    "software WebGL renderer detected"
+  ],
+  "reductions": [
+    "clearcoat disabled (0)",
+    "sheen disabled (0)",
+    "envMapIntensity clamped to <= 1",
+    "no real transmission pass (alpha blend only)"
+  ],
+  "unmapped": [],
+  "runtimeMaterialCount": 12,
+  "samples": {
+    "M_Epithelium_Wet": {
+      "roughness": 0.22,
+      "clearcoat": 0,
+      "sheen": 0,
+      "envMapIntensity": 1,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "transparent": false,
+      "opacity": 1
+    },
+    "M_Mucus_Gel": {
+      "roughness": 0.05,
+      "clearcoat": 0,
+      "sheen": 0,
+      "envMapIntensity": 1,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "transparent": true,
+      "opacity": 0.55
+    },
+    "M_Aerosol_Droplet": {
+      "roughness": 0.02,
+      "clearcoat": 0,
+      "sheen": 0,
+      "envMapIntensity": 1,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "transparent": true,
+      "opacity": 0.4
+    },
+    "M_OuterMembrane_Porin_airwayRods": {
+      "roughness": 0.44,
+      "clearcoat": 0,
+      "sheen": 0,
+      "envMapIntensity": 1,
+      "emissive": "#000000",
+      "emissiveIntensity": 1,
+      "transparent": false,
+      "opacity": 1
+    }
+  },
+  "fpsNote": "SwiftShader software rendering is not a performance target; this run only verifies tier selection.",
+  "consoleErrors": []
+}

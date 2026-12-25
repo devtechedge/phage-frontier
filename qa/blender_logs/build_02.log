@@ -1,11 +1,11 @@
 00:01.593  cycles           | WARNING CUEW initialization failed: Error opening the library
 Traceback (most recent call last):
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 325, in <module>
+  File "<REPO>\blender\build.py", line 325, in <module>
     main()
     ~~~~^^
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py", line 249, in main
+  File "<REPO>\blender\build.py", line 249, in main
     bio_info = build_biofilm_zone(mats, cols)
-  File "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\model_bacteria.py", line 490, in build_biofilm_zone
+  File "<REPO>\blender\model_bacteria.py", line 490, in build_biofilm_zone
     me_base = mesh_from_arrays("Biofilm_Mucus_Substratum_Mesh", np.array(verts, dtype=np.float32), np.array(tris, dtype=np.int32), mat=mats["mucus"], smooth=True)
               ^^^^^^^^^^^^^^^^
 NameError: name 'mesh_from_arrays' is not defined
