@@ -21,10 +21,28 @@
       "id": "bx004a",
       "title": "Inhaled three-phage cocktail BX004-A (early-stage randomised trial)",
       "evidenceStage": "Phase 1b/2a Part 1, exploratory clinical evidence",
-      "citation": "Weiner et al., Nature Communications, 1 July 2025",
+      "citation": "Weiner et al., Nature Communications, 1 July 2025 (Author Correction: 27 February 2026)",
       "doi": "10.1038/s41467-025-60598-4",
       "url": "https://www.nature.com/articles/s41467-025-60598-4",
       "pmcid": "PMC12216271",
+      "authorCorrection": {
+        "title": "Author Correction: Phage therapy with nebulized cocktail BX004-A for chronic Pseudomonas aeruginosa infections in cystic fibrosis: a randomized first-in-human trial",
+        "citation": "Weiner et al., Nature Communications, published 27 February 2026",
+        "doi": "10.1038/s41467-026-70146-3",
+        "url": "https://www.nature.com/articles/s41467-026-70146-3",
+        "pmid": "41760669",
+        "pmcid": "PMC12949002",
+        "publishedOn": "2026-02-27",
+        "correctsDoi": "10.1038/s41467-025-60598-4",
+        "summary": "In the version of the article initially published, a number of samples were incorrectly included in the analysis that led to Fig. 2. In the Fig. 2b-d legend, synthetic CF medium (SCFM) sample sizes were changed from \"SCFM-27\" to \"SCFM-6.\" Coordinates in Fig. 2b-d have been removed and the image replaced. In Supplementary Fig. 1, some coordinates were removed. In Supplementary Data 4, the irrelevant samples were removed, and Source Data for Fig. 2 and Supplementary Fig. 1 have been updated. The figures, Supplementary and Source Data have been amended in the HTML and PDF versions of the article. The changes do not affect the results or conclusions of the study.",
+        "publisherStatement": "The changes do not affect the results or conclusions of the study.",
+        "conclusionsAffected": false,
+        "verifiedFrom": [
+          "CrossRef DOI metadata for 10.1038/s41467-026-70146-3 (fetched 25 Dec 2026)",
+          "PubMed Central record PMC12949002 / PMID 41760669, publisher-deposited correction notice (fetched 25 Dec 2026)"
+        ],
+        "accessNote": "nature.com returned HTTP 503 to automated fetches on 25 Dec 2026; the correction notice text was read from the PubMed Central deposit PMC12949002 and the DOI, publication date and article number were verified through the CrossRef DOI API."
+      },
       "registry": "NCT05010577",
       "population": "Adults with cystic fibrosis and chronic Pseudomonas aeruginosa pulmonary infection, aged 18 or older, also receiving standard inhaled antibiotics.",
       "design": "Randomised, double-blind, placebo-controlled, multicentre first-in-human study; Part 1 of a phase 1b/2a trial.",
@@ -34,12 +52,14 @@
       "reportedFindings": [
         "Met the primary endpoints of safety and tolerability in this small study.",
         "Exploratory pharmacokinetics indicated phage delivery to the lower respiratory tract.",
-        "A potential reduction in sputum P. aeruginosa density was noted in the phage arm on exploratory endpoints, but changes varied across time points and the very small sample size (n=9) prevents definitive efficacy conclusions."
+        "A potential reduction in sputum P. aeruginosa density was noted in the phage arm on exploratory endpoints, but changes varied across time points and the very small sample size (n=9) prevents definitive efficacy conclusions.",
+        "Author Correction (Nature Communications, 27 February 2026; DOI 10.1038/s41467-026-70146-3): in the version initially published, a number of samples were incorrectly included in the analysis that led to Fig. 2. In the Fig. 2b-d legend, synthetic CF medium (SCFM) sample sizes were changed from \"SCFM-27\" to \"SCFM-6.\" Coordinates in Fig. 2b-d were removed and the image replaced; some coordinates were removed from Supplementary Fig. 1; irrelevant samples were removed from Supplementary Data 4; and Source Data for Fig. 2 and Supplementary Fig. 1 were updated. The publisher states: \"The changes do not affect the results or conclusions of the study.\""
       ],
       "limitations": [
         "Only 9 participants in Part 1 (7 active, 2 placebo), so efficacy is exploratory.",
         "Conducted alongside background inhaled antibiotics.",
-        "Clinical context for this exhibit, not proof that phage therapy is routine standard of care."
+        "Clinical context for this exhibit, not proof that phage therapy is routine standard of care.",
+        "Author Correction published 27 February 2026 (DOI 10.1038/s41467-026-70146-3; original article DOI 10.1038/s41467-025-60598-4): corrected sample inclusion in the Fig. 2 analysis, the Fig. 2b-d legend (SCFM-27 to SCFM-6), Fig. 2b-d coordinates, Supplementary Fig. 1 coordinates, Supplementary Data 4 samples and the related Source Data. The publisher states the results and conclusions were not affected."
       ]
     },
     {

@@ -66,6 +66,27 @@ Downloaded archive SHA-256 checksums: `references/structure/cif_sources_manifest
   - Three-phage composition and TEM morphology from paper Fig. 1 legend: **BMX-P1** (genus *Bruynoghevirus*, icosahedral head ~55 x 52 nm, short tail ~14 x 11 nm, 44,725 bp genome), **BMX-P2** (genus *Pbunavirus*, head ~71 x 66 nm, long contractile tail ~131 x 18 nm, 65,780 bp genome), **BMX-P3** (genus *Pakpunavirus*, head ~70 x 64 nm, rigid contractile tail ~119 nm, 90,869 bp genome). **None is LUZ19.**
   - Primary endpoints of **safety and tolerability met**; exploratory PK showed efficient delivery to lower respiratory tract; potential reduction in sputum bacterial burden in phage arm on exploratory endpoints, with day-to-day p-value variability (e.g. day 2 p=9e-4, day 8 p=0.486, day 15 p=0.029) and explicit small-sample limitation.
 - **Licence handling:** Paper is licensed CC BY-NC-ND 4.0. We use factual summaries only and **reproduce zero figures or adapted images**. Administration PFU doses from the paper are intentionally omitted from our UI and public docs in compliance with the project brief's no-doses rule.
+- **Author Correction:** The article has a published Author Correction, recorded under `[bx004a_correction]` below. It corrects sample inclusion and figure/supplementary/source data only; the publisher states the results and conclusions were not affected.
+
+### [bx004a_correction] Author Correction to the BX004-A trial report
+
+- **Title:** Author Correction: Phage therapy with nebulized cocktail BX004-A for chronic Pseudomonas aeruginosa infections in cystic fibrosis: a randomized first-in-human trial
+- **Authors:** Weiner I, Kahan-Hanum M, Buchstab N, et al.
+- **Journal / date:** *Nature Communications*, published **27 February 2026** (volume 17, article 2057)
+- **DOI:** `10.1038/s41467-026-70146-3`
+- **URL:** https://www.nature.com/articles/s41467-026-70146-3
+- **PMID / PMCID:** `41760669` / `PMC12949002`
+- **Corrects:** DOI `10.1038/s41467-025-60598-4`, published online **1 July 2025**
+- **Verified facts used (exact correction notice text):**
+  - "In the version of the article initially published, a number of samples were incorrectly included in the analysis that led to Fig. 2."
+  - In the Fig. 2b-d legend, synthetic CF medium (SCFM) sample sizes were changed from "SCFM-27" to "SCFM-6."
+  - "Coordinates in Fig. 2b-d have been removed and the image replaced."
+  - "In Supplementary Fig. 1, some coordinates were removed."
+  - "In Supplementary Data 4, the irrelevant samples were removed, and Source Data for Fig. 2 and Supplementary Fig. 1 have been updated."
+  - "The figures, Supplementary and Source Data have been amended in the HTML and PDF versions of the article."
+  - "The changes do not affect the results or conclusions of the study." (publisher's statement)
+- **Interpretation in this exhibit:** The correction is shown as a separate, dated correction notice in the BX004-A evidence card. It does not change the trial design, sample size, endpoints or the conclusions summarised by the exhibit. No doses, device settings or wet-lab protocols are taken from it.
+- **Access note (verified 25 Dec 2026):** `nature.com` returned HTTP 503 to automated fetches on 25 December 2026. The correction notice text was read from the publisher-deposited PubMed Central record `PMC12949002` (PMID `41760669`). The correction DOI, title, 27 February 2026 publication date, volume 17, article number 2057 and its `update-to` relation to `10.1038/s41467-025-60598-4` were verified through the CrossRef DOI API (`https://api.crossref.org/works/10.1038/s41467-026-70146-3`) and the Europe PMC record. Quotation marks and en dashes in the notice are rendered here with ASCII quotes and hyphens.
 
 ### [chan2025] Personalized nebulised inhaled phage therapy in CF
 
