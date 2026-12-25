@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "tool": "qa/visual_refinement/privacy_scan.py",
-  "generatedAt": "2026-12-26T00:16:18+05:30",
+  "generatedAt": "2026-12-26T00:20:10+05:30",
   "repository": {
     "name": "phage-frontier",
     "branch": "refine/phage-frontier-visual-quality",
-    "headCommit": "6a0f6aa3dc7bc13fd4b834b68229c7c6fdf82104",
-    "headCommitShort": "6a0f6aa",
-    "branchUpstream": "",
-    "workingTreeModifiedTracked": 404,
+    "headCommit": "3a089a51444270473e4420662ea5dcc06f4bfe82",
+    "headCommitShort": "3a089a5",
+    "branchUpstream": "origin/refine/phage-frontier-visual-quality",
+    "workingTreeModifiedTracked": 0,
     "untrackedCount": 0
   },
   "scope": {
@@ -149,8 +149,8 @@
     {
       "path": "docs/QA.md",
       "binary": false,
-      "bytes": 22569,
-      "sha256": "8f63d90df64d57f20f95f629f186a2e79bfe27ba50e8d394d08ee70eb8a8453b",
+      "bytes": 22618,
+      "sha256": "9eb586e823a7d3b99a728b2eb892fde46215e44b2afe616f376f47e19a3a657f",
       "hitCount": 2,
       "linesWithHits": 2,
       "families": {
@@ -168,7 +168,7 @@
           "maskedHint": "VERCEL_**** (name only, no value)"
         },
         {
-          "line": 337,
+          "line": 336,
           "family": "credential_name_reference",
           "kind": "reference",
           "matchCount": 1,
@@ -183,8 +183,8 @@
     {
       "path": "qa/visual_refinement/final_acceptance.md",
       "binary": false,
-      "bytes": 14358,
-      "sha256": "d2be925123e4b3687f58bccd55b8865a3c7a91544ad6ff35fd6c94ec7b62849f",
+      "bytes": 14588,
+      "sha256": "2f82ee2850ac80e95c60af545adea0da0c4060d1e0750f938729b6875ccd68c7",
       "hitCount": 1,
       "linesWithHits": 1,
       "families": {
@@ -195,7 +195,7 @@
       },
       "hits": [
         {
-          "line": 52,
+          "line": 55,
           "family": "credential_name_reference",
           "kind": "reference",
           "matchCount": 1,
@@ -411,15 +411,20 @@
   "history": {
     "enabled": true,
     "method": "git log --all -S <token> (pickaxe: commits that change the occurrence count of the token)",
-    "commitsInAllRefs": 83,
+    "commitsInAllRefs": 89,
     "historyRewritten": false,
     "sensitivePathStringsInEarlierCommits": true,
     "tokens": [
       {
         "label": "local profile name",
         "tokenMasked": "D****** M*****",
-        "matchingCommits": 6,
+        "matchingCommits": 7,
         "commits": [
+          {
+            "hash": "f3636162abb3",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
           {
             "hash": "ec0ac26d882d",
             "date": "2026-12-25",
@@ -461,8 +466,18 @@
       {
         "label": "workspace folder name",
         "tokenMasked": "W******** A***",
-        "matchingCommits": 8,
+        "matchingCommits": 10,
         "commits": [
+          {
+            "hash": "c781ff0ffee0",
+            "date": "2026-12-26",
+            "subject": "docs: update QA, architecture and README for the visual refinement"
+          },
+          {
+            "hash": "f3636162abb3",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
           {
             "hash": "ec0ac26d882d",
             "date": "2026-12-25",
@@ -508,8 +523,13 @@
       {
         "label": "generic profile prefix (backslash)",
         "tokenMasked": "<HOME>/<PROFILE>",
-        "matchingCommits": 3,
+        "matchingCommits": 4,
         "commits": [
+          {
+            "hash": "f3636162abb3",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
           {
             "hash": "07a7c4588b20",
             "date": "2026-12-25",
@@ -530,8 +550,13 @@
       {
         "label": "generic profile prefix (JSON-escaped)",
         "tokenMasked": "<HOME>/<PROFILE>",
-        "matchingCommits": 4,
+        "matchingCommits": 5,
         "commits": [
+          {
+            "hash": "f3636162abb3",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
           {
             "hash": "ec0ac26d882d",
             "date": "2026-12-25",

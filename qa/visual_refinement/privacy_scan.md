@@ -1,7 +1,7 @@
 # Public privacy scan
 
-- Generated: `2026-12-26T00:16:18+05:30` by `qa/visual_refinement/privacy_scan.py`
-- Repository snapshot: branch `refine/phage-frontier-visual-quality`, HEAD `6a0f6aa`, 404 modified tracked file(s), 0 untracked file(s)
+- Generated: `2026-12-26T00:20:10+05:30` by `qa/visual_refinement/privacy_scan.py`
+- Repository snapshot: branch `refine/phage-frontier-visual-quality`, HEAD `3a089a5`, 0 modified tracked file(s), 0 untracked file(s)
 - Scope: **486 of 486 tracked files** scanned from `git ls-files -z` (331 text, 155 binary). Untracked files are advisory only.
 - Machine-readable result: `qa/visual_refinement/privacy_scan.json`
 
@@ -81,15 +81,15 @@ None.
 
 ## Earlier commits (history not rewritten)
 
-Method: git log --all -S <token> (pickaxe: commits that change the occurrence count of the token). Commits across all refs: 83.
+Method: git log --all -S <token> (pickaxe: commits that change the occurrence count of the token). Commits across all refs: 89.
 
 | Token | Matching commits | Earliest | Latest |
 |---|---:|---|---|
-| local profile name (`D****** M*****`) | 6 | 0abf21abd894 2026-12-24 | ec0ac26d882d 2026-12-25 |
+| local profile name (`D****** M*****`) | 7 | 0abf21abd894 2026-12-24 | f3636162abb3 2026-12-26 |
 | short profile alias (`D*****~1`) | 0 | - | - |
-| workspace folder name (`W******** A***`) | 8 | 0abf21abd894 2026-12-24 | ec0ac26d882d 2026-12-25 |
-| generic profile prefix (backslash) (`<HOME>/<PROFILE>`) | 3 | 0abf21abd894 2026-12-24 | 07a7c4588b20 2026-12-25 |
-| generic profile prefix (JSON-escaped) (`<HOME>/<PROFILE>`) | 4 | ca52469e7b55 2026-12-24 | ec0ac26d882d 2026-12-25 |
+| workspace folder name (`W******** A***`) | 10 | 0abf21abd894 2026-12-24 | c781ff0ffee0 2026-12-26 |
+| generic profile prefix (backslash) (`<HOME>/<PROFILE>`) | 4 | 0abf21abd894 2026-12-24 | f3636162abb3 2026-12-26 |
+| generic profile prefix (JSON-escaped) (`<HOME>/<PROFILE>`) | 5 | ca52469e7b55 2026-12-24 | f3636162abb3 2026-12-26 |
 
 **Conclusion:** Sensitive path strings remain in earlier commits; history was not rewritten. The current working tree is the surface to sanitise.
 
