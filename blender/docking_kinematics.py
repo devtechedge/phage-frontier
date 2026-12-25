@@ -241,22 +241,49 @@ def compute_docking_state(u: float, compatible: bool = True, biofilm_density: fl
 
 
 def fibre_control_points_local(idx: int, state: dict) -> list:
+    """Four guide points for fibre `idx` in virion-local units (1 unit = 10 nm).
+
+    +Z points from the capsid centre through the tail toward the host surface.
+    The fibres emerge at the adaptor/tail collar (z ~ 3.35) and reach outward
+    and toward the host (increasing z), so when the virion docks the distal
+    binding domains meet type IV pili on the outer membrane instead of arching
+    back over the capsid.
+    """
     ang = idx * (math.pi / 3.0) + 0.26
     ca, sa = math.cos(ang), math.sin(ang)
     base = [1.05 * ca, 1.05 * sa, 3.35]
     flex_phase = 0.25 * math.sin(state["u"] * math.pi * 6.0 + idx * 1.7)
     s_bind = state["sBind"]
-    r_search_tip = 5.4
-    z_search_tip = 0.7 + flex_phase
-    r_bound_tip = 8.8
-    z_bound_tip = -3.8 + flex_phase * 0.6
+    r_search_tip = 5.6
+    z_search_tip = 4.8 + flex_phase * 0.6
+    r_bound_tip = 8.4
+    z_bound_tip = 5.2 + flex_phase * 0.4
     r_tip = lerp(r_search_tip, r_bound_tip, s_bind) * (1.0 - 0.25 * state["driftAway"])
     z_tip = lerp(z_search_tip, z_bound_tip, s_bind)
 
-    mid1 = [1.95 * ca, 1.95 * sa, 3.15 + 0.25 * math.sin(flex_phase * 3)]
-    mid2 = [(r_tip * 0.72) * ca, (r_tip * 0.72) * sa, lerp(2.6, 0.2, 0.5 * (1.0 - s_bind)) + (z_tip - 1.6) * 0.3]
+    mid1 = [1.95 * ca, 1.95 * sa, 3.60 + 0.20 * math.sin(flex_phase * 3)]
+    mid2 = [(r_tip * 0.72) * ca, (r_tip * 0.72) * sa, z_tip - lerp(1.10, 0.90, s_bind)]
     tip = [r_tip * ca, r_tip * sa, z_tip]
     return [base, mid1, mid2, tip]
+
+
+def fibre_tip_world(idx: int, state: dict) -> list:
+    """Tip of fibre `idx` in Blender zone-local coordinates for a docking state."""
+    tip = fibre_control_points_local(idx, state)[3]
+    rx, ry, rz = state["rotEulerLocal"]
+    cx, sx = math.cos(rx), math.sin(rx)
+    cy, sy = math.cos(ry), math.sin(ry)
+    cz, sz = math.cos(rz), math.sin(rz)
+    x, y, z = tip
+    # R = Rz @ Ry @ Rx
+    y1 = y * cx - z * sx
+    z1 = y * sx + z * cx
+    x2 = x * cy + z1 * sy
+    z2 = -x * sy + z1 * cy
+    x3 = x2 * cz - y1 * sz
+    y3 = x2 * sz + y1 * cz
+    o = state["originLocal"]
+    return [o[0] + x3, o[1] + y3, o[2] + z2]
 
 
 def core_eject_offset_local(z_pre_nm: float) -> float:

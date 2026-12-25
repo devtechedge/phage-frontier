@@ -662,20 +662,21 @@ describe("fibre geometry", () => {
 
       expectClose(points[1][0], 1.95 * Math.cos(ang), `mid1[${i}].x`, 1e-12);
       expectClose(points[1][1], 1.95 * Math.sin(ang), `mid1[${i}].y`, 1e-12);
-      expectClose(points[1][2], 3.15 + 0.25 * Math.sin(flexPhase * 3), `mid1[${i}].z`, 1e-12);
+      expectClose(points[1][2], 3.6 + 0.2 * Math.sin(flexPhase * 3), `mid1[${i}].z`, 1e-12);
 
-      expectClose(points[2][0], 5.4 * 0.72 * Math.cos(ang), `mid2[${i}].x`, 1e-12);
-      expectClose(points[2][1], 5.4 * 0.72 * Math.sin(ang), `mid2[${i}].y`, 1e-12);
+      expectClose(points[2][0], 5.6 * 0.72 * Math.cos(ang), `mid2[${i}].x`, 1e-12);
+      expectClose(points[2][1], 5.6 * 0.72 * Math.sin(ang), `mid2[${i}].y`, 1e-12);
+      const zTipSearch = 4.8 + 0.25 * Math.sin(0 * Math.PI * 6 + i * 1.7) * 0.6;
       expectClose(
         points[2][2],
-        lerp(2.6, 0.2, 0.5) + (0.7 + flexPhase - 1.6) * 0.3,
+        zTipSearch - lerp(1.1, 0.9, 0),
         `mid2[${i}].z`,
         1e-12,
       );
 
-      expectClose(points[3][0], 5.4 * Math.cos(ang), `tip[${i}].x`, 1e-12);
-      expectClose(points[3][1], 5.4 * Math.sin(ang), `tip[${i}].y`, 1e-12);
-      expectClose(points[3][2], 0.7 + flexPhase, `tip[${i}].z`, 1e-12);
+      expectClose(points[3][0], 5.6 * Math.cos(ang), `tip[${i}].x`, 1e-12);
+      expectClose(points[3][1], 5.6 * Math.sin(ang), `tip[${i}].y`, 1e-12);
+      expectClose(points[3][2], zTipSearch, `tip[${i}].z`, 1e-12);
       expect(tips[i]).toEqual(points[3]);
     }
   });
@@ -683,14 +684,16 @@ describe("fibre geometry", () => {
   it("tips spread to the bound radius at full docking and retract on drift", () => {
     const docked = computeDockingState(1.0, true, 0.35, false);
     for (const tip of fibreTipsLocal(docked)) {
-      expect(Math.hypot(tip[0], tip[1])).toBeCloseTo(8.8, 12);
-      expect(tip[2]).toBeLessThan(0);
+      expect(Math.hypot(tip[0], tip[1])).toBeCloseTo(8.4, 12);
+      // +Z is from the capsid through the tail toward the host surface: bound tips
+      // reach past the tail collar (3.35) toward the outer membrane.
+      expect(tip[2]).toBeGreaterThan(3.35);
     }
 
     const drifted = computeDockingState(1.0, false, 0.35, false);
     expect(drifted.driftAway).toBeGreaterThan(0.98);
     for (const tip of fibreTipsLocal(drifted)) {
-      expect(Math.hypot(tip[0], tip[1])).toBeLessThan(5.4);
+      expect(Math.hypot(tip[0], tip[1])).toBeLessThan(5.6);
     }
   });
 

@@ -25,6 +25,8 @@ def get_or_create_micro_group() -> bpy.types.NodeTree:
     s_scale.default_value = 28.0
     s_bump = ng.interface.new_socket(name="Bump Strength", in_out="INPUT", socket_type="NodeSocketFloat")
     s_bump.default_value = 0.16
+    s_bdist = ng.interface.new_socket(name="Bump Distance", in_out="INPUT", socket_type="NodeSocketFloat")
+    s_bdist.default_value = 0.025
 
     ng.interface.new_socket(name="Color", in_out="OUTPUT", socket_type="NodeSocketColor")
     ng.interface.new_socket(name="Roughness", in_out="OUTPUT", socket_type="NodeSocketFloat")
@@ -85,8 +87,8 @@ def get_or_create_micro_group() -> bpy.types.NodeTree:
 
     bump = nodes.new("ShaderNodeBump")
     bump.location = (120, -220)
-    bump.inputs["Distance"].default_value = 0.025
     links.new(gi.outputs["Bump Strength"], bump.inputs["Strength"])
+    links.new(gi.outputs["Bump Distance"], bump.inputs["Distance"])
     links.new(noise.outputs["Fac"], bump.inputs["Height"])
     links.new(bump.outputs["Normal"], go.inputs["Normal"])
     return ng
@@ -110,6 +112,7 @@ def make_material(
     micro=True,
     micro_scale=28.0,
     bump_strength=0.14,
+    bump_distance=0.025,
     rough_var=0.08,
     vertex_tint=False,
 ) -> bpy.types.Material:
@@ -148,6 +151,7 @@ def make_material(
         grp.inputs["Roughness Variation"].default_value = rough_var
         grp.inputs["Micro Scale"].default_value = micro_scale
         grp.inputs["Bump Strength"].default_value = bump_strength
+        grp.inputs["Bump Distance"].default_value = bump_distance
         if vertex_tint:
             nt.links.new(base_color_out, grp.inputs["Base Color"])
         else:
@@ -173,28 +177,49 @@ def make_material(
 def build_material_library() -> dict:
     mats = {}
     # Airway tissue (1 unit = 0.1 mm)
-    # Cycle 2 natural-history pass: richer rose tissue, wetter coat, finer micro-relief and lighter cilia
-    # so the mucosal surface reads as living, moist epithelium rather than matte clay.
-    mats["epithelium"] = make_material("M_Epithelium_Wet", (0.66, 0.25, 0.22), roughness=0.30, sss=0.55, sss_radius=(1.0, 0.35, 0.22), sss_scale=0.075, coat=0.75, coat_roughness=0.08, micro_scale=48.0, bump_strength=0.28, rough_var=0.12)
-    mats["epithelium_edge"] = make_material("M_Epithelium_CutEdge", (0.55, 0.18, 0.16), roughness=0.44, sss=0.35, sss_scale=0.06, micro_scale=40.0, bump_strength=0.1)
-    mats["submucosa"] = make_material("M_Submucosa", (0.62, 0.42, 0.32), roughness=0.48, sss=0.38, sss_scale=0.09, micro_scale=16.0)
-    mats["muscle"] = make_material("M_SmoothMuscle", (0.50, 0.19, 0.18), roughness=0.42, sss=0.35, sss_scale=0.07, micro_scale=32.0)
-    mats["goblet"] = make_material("M_Goblet_Cell", (0.84, 0.72, 0.62), roughness=0.25, sss=0.62, sss_scale=0.06, coat=0.5, micro=False)
-    mats["cilia"] = make_material("M_Cilia", (0.88, 0.74, 0.66), roughness=0.26, sss=0.38, sss_scale=0.03, coat=0.35, micro=False)
-    mats["mucus"] = make_material("M_Mucus_Gel", (0.80, 0.72, 0.52), roughness=0.10, transmission=0.62, ior=1.36, sss=0.2, sss_scale=0.08, coat=0.55, coat_roughness=0.08, micro_scale=9.0, bump_strength=0.08)
+    # Visual refinement pass: each wall layer keeps its own hue family so the cut edge reads as
+    # epithelium (rose) / submucosa (warm ivory-peach) / smooth muscle (deep crimson) instead of
+    # three near-identical pinks. Wet coat + finer micro-relief keeps the surface alive, not clay.
+    mats["epithelium"] = make_material("M_Epithelium_Wet", (0.67, 0.24, 0.20), roughness=0.30, sss=0.55, sss_radius=(1.0, 0.30, 0.19), sss_scale=0.075, coat=0.55, coat_roughness=0.16, micro_scale=78.0, bump_strength=0.55, bump_distance=0.14, rough_var=0.22)
+    mats["epithelium_edge"] = make_material("M_Epithelium_CutEdge", (0.64, 0.24, 0.20), roughness=0.40, sss=0.40, sss_radius=(1.0, 0.32, 0.22), sss_scale=0.06, coat=0.25, micro_scale=44.0, bump_strength=0.12)
+    mats["submucosa"] = make_material("M_Submucosa", (0.72, 0.55, 0.41), roughness=0.46, sss=0.42, sss_radius=(1.0, 0.6, 0.4), sss_scale=0.09, coat=0.18, micro_scale=18.0, bump_strength=0.2, rough_var=0.14)
+    mats["submucosa_edge"] = make_material("M_Submucosa_CutEdge", (0.84, 0.70, 0.56), roughness=0.42, sss=0.38, sss_scale=0.07, micro_scale=22.0, bump_strength=0.14)
+    mats["muscle"] = make_material("M_SmoothMuscle", (0.42, 0.13, 0.14), roughness=0.40, sss=0.38, sss_radius=(1.0, 0.3, 0.25), sss_scale=0.07, coat=0.22, micro_scale=40.0, bump_strength=0.34, rough_var=0.14)
+    mats["muscle_edge"] = make_material("M_SmoothMuscle_CutEdge", (0.58, 0.17, 0.17), roughness=0.44, sss=0.32, sss_scale=0.06, micro_scale=30.0, bump_strength=0.16)
+    mats["goblet"] = make_material("M_Goblet_Cell", (0.90, 0.80, 0.68), roughness=0.22, sss=0.62, sss_scale=0.06, coat=0.55, coat_roughness=0.10, micro=False)
+    # Cilia are deliberately split into two levels:
+    #   M_Cilia                   - true-scale-ish fine cilia (0.25-0.5 um diameter), sub-pixel at overview
+    #   M_Cilia_Macro_Illustrative - the dense, legible macro fringe. It is an ILLUSTRATIVE
+    #     exaggeration (~2 um thick x 10-13 um long vs a real ~0.25 um x 6-7 um cilium) and is named
+    #     accordingly; the 0.5 mm scale bar is unaffected.
+    mats["cilia"] = make_material("M_Cilia", (0.91, 0.82, 0.74), roughness=0.28, sss=0.38, sss_scale=0.03, coat=0.32, micro=False)
+    mats["cilia_macro"] = make_material("M_Cilia_Macro_Illustrative", (0.94, 0.86, 0.78), roughness=0.24, sss=0.42, sss_scale=0.03, coat=0.38, micro=False)
+    # Hydrated, uneven airway mucus: more transmission + roughness breakup than the old glossy cream coat.
+    mats["mucus"] = make_material("M_Mucus_Gel", (0.68, 0.62, 0.42), roughness=0.15, transmission=0.70, ior=1.35, sss=0.36, sss_radius=(1.0, 0.8, 0.5), sss_scale=0.09, coat=0.42, coat_roughness=0.10, micro_scale=7.5, bump_strength=0.16, rough_var=0.24)
+    mats["mucus_ridge"] = make_material("M_Mucus_Ridge_Gel", (0.76, 0.70, 0.48), roughness=0.10, transmission=0.60, ior=1.36, sss=0.42, sss_scale=0.10, coat=0.58, coat_roughness=0.08, micro_scale=9.0, bump_strength=0.12, rough_var=0.20)
     mats["aerosol_drop"] = make_material("M_Aerosol_Droplet", (0.92, 0.97, 1.0), roughness=0.03, transmission=0.96, ior=1.333, coat=0.4, micro=False)
     # Localised P. aeruginosa plaque: deeper olive-teal than the mucus so the focus reads as bacterial
     # colony material against the warm gel; dedicated material keeps the OM material free to change.
-    mats["biofilm_plaque"] = make_material("M_Airway_Biofilm_Plaque", (0.15, 0.25, 0.20), roughness=0.38, sss=0.30, sss_radius=(0.55, 1.0, 0.5), sss_scale=0.10, coat=0.35, coat_roughness=0.20, micro_scale=34.0, bump_strength=0.42, rough_var=0.16)
+    mats["biofilm_plaque"] = make_material("M_Airway_Biofilm_Plaque", (0.13, 0.28, 0.22), roughness=0.30, sss=0.32, sss_radius=(0.5, 1.0, 0.45), sss_scale=0.09, coat=0.50, coat_roughness=0.14, micro_scale=36.0, bump_strength=0.50, rough_var=0.20)
+    # hydrated, cool, glassy EPS gel for the airway plaque sheath (kept distinct from the warm mucus)
+    mats["airway_eps"] = make_material("M_Airway_Biofilm_EPS_Gel", (0.80, 0.92, 0.88), roughness=0.18, transmission=0.62, ior=1.35, sss=0.42, sss_scale=0.10, coat=0.50, coat_roughness=0.08, micro_scale=18.0, bump_strength=0.10, rough_var=0.16)
     mats["neutrophil"] = make_material("M_Neutrophil_Bg", (0.66, 0.56, 0.58), roughness=0.42, sss=0.5, sss_scale=0.06, transmission=0.1, micro_scale=14.0)
 
     # Biofilm & bacteria (olive-sage desaturated, never neon green)
-    # Cycle 2: deeper olive/teal-grey rods, matte-wet EPS instead of shrink-wrapped gloss,
-    # higher roughness variation so the colony reads as soft wet organic matter.
-    mats["bacteria"] = make_material("M_Bacteria_Rod", (0.20, 0.28, 0.25), roughness=0.44, sss=0.30, sss_radius=(0.55, 1.0, 0.5), sss_scale=0.45, coat=0.22, coat_roughness=0.28, micro_scale=2.4, bump_strength=0.26, rough_var=0.16, vertex_tint=True)
-    mats["matrix"] = make_material("M_Biofilm_Matrix", (0.60, 0.66, 0.55), roughness=0.42, transmission=0.78, ior=1.34, sss=0.25, sss_scale=1.2, coat=0.10, coat_roughness=0.30, micro_scale=3.0, bump_strength=0.12, rough_var=0.20)
+    # Visual refinement pass: outer-membrane bump/roughness only via material (no geometry change);
+    # EPS split into hydrated sheet / denser socket / viscoelastic strand / fine fibril materials so the
+    # matrix has genuinely varying thickness and opacity and never reads as one glassy pearl.
+    mats["bacteria"] = make_material("M_Bacteria_Rod", (0.20, 0.28, 0.25), roughness=0.50, sss=0.34, sss_radius=(0.55, 1.0, 0.5), sss_scale=0.36, coat=0.12, coat_roughness=0.34, micro_scale=20.0, bump_strength=0.85, bump_distance=0.35, rough_var=0.26, vertex_tint=True)
+    mats["matrix"] = make_material("M_Biofilm_Matrix", (0.64, 0.72, 0.54), roughness=0.46, transmission=0.46, ior=1.36, sss=0.56, sss_scale=1.3, coat=0.08, coat_roughness=0.32, micro_scale=2.6, bump_strength=0.26, rough_var=0.26)
     mats["matrix_concept"] = make_material("M_Biofilm_Matrix_Concept", (0.60, 0.66, 0.56), roughness=0.40, transmission=0.62, ior=1.34, sss=0.24, sss_scale=0.9, coat=0.10, alpha=0.78, micro_scale=3.0, bump_strength=0.10, rough_var=0.18)
-    mats["flagellum"] = make_material("M_Flagellum", (0.50, 0.54, 0.49), roughness=0.55, sss=0.2, sss_scale=0.2, micro=False)
+    mats["eps_sheet"] = make_material("M_Biofilm_EPS_Sheet", (0.72, 0.76, 0.56), roughness=0.50, transmission=0.48, ior=1.35, sss=0.55, sss_scale=1.4, coat=0.06, coat_roughness=0.32, micro_scale=2.0, bump_strength=0.22, rough_var=0.28)
+    mats["eps_socket"] = make_material("M_Biofilm_EPS_Socket", (0.56, 0.62, 0.42), roughness=0.52, transmission=0.16, ior=1.37, sss=0.60, sss_scale=1.1, coat=0.06, coat_roughness=0.34, micro_scale=3.4, bump_strength=0.30, rough_var=0.24)
+    mats["eps_strand"] = make_material("M_Biofilm_EPS_Strand", (0.74, 0.76, 0.54), roughness=0.42, transmission=0.36, ior=1.36, sss=0.55, sss_scale=0.9, coat=0.12, coat_roughness=0.28, micro_scale=3.2, bump_strength=0.14, rough_var=0.18)
+    mats["eps_fibril"] = make_material("M_Biofilm_EPS_Fibril", (0.82, 0.84, 0.66), roughness=0.40, transmission=0.28, ior=1.36, sss=0.50, sss_scale=0.7, coat=0.14, coat_roughness=0.30, micro_scale=5.0, bump_strength=0.12, rough_var=0.14)
+    mats["biofilm_substratum"] = make_material("M_Biofilm_Substratum_Hydrated", (0.46, 0.38, 0.24), roughness=0.34, transmission=0.26, ior=1.36, sss=0.40, sss_scale=0.9, coat=0.42, coat_roughness=0.22, micro_scale=5.0, bump_strength=0.36, bump_distance=0.10, rough_var=0.26)
+    # Flagella: warm buff protein tubes (heavier, longer, helical). Type IV pili: cool ice-blue fine
+    # filaments (much thinner and shorter) so the two appendage classes never read as one kind of wire.
+    mats["flagellum"] = make_material("M_Flagellum", (0.55, 0.44, 0.29), roughness=0.50, sss=0.30, sss_scale=0.2, coat=0.14, micro=False)
     mats["agar"] = make_material("M_Agar_Schematic", (0.72, 0.64, 0.46), roughness=0.62, sss=0.18, sss_scale=0.3, micro_scale=14.0, bump_strength=0.06)
     mats["plaque_clear"] = make_material("M_Plaque_Clear_Zone", (0.86, 0.82, 0.67), roughness=0.2, sss=0.2, transmission=0.25, coat=0.3, micro=False)
 
@@ -209,7 +234,7 @@ def build_material_library() -> dict:
     mats["cytoplasm"] = make_material("M_Cytoplasm", (0.50, 0.44, 0.33), roughness=0.45, sss=0.55, sss_scale=1.2, micro_scale=2.0)
     mats["ribosome"] = make_material("M_Ribosome", (0.72, 0.69, 0.60), roughness=0.45, micro=False)
     mats["secretin"] = make_material("M_Secretin_Pore", (0.70, 0.58, 0.40), roughness=0.34, sss=0.2, sss_scale=0.12, coat=0.2, micro_scale=10.0)
-    mats["pilus"] = make_material("M_TypeIV_Pilus", (0.78, 0.73, 0.63), roughness=0.40, sss=0.25, sss_scale=0.12, micro=False)
+    mats["pilus"] = make_material("M_TypeIV_Pilus", (0.58, 0.74, 0.83), roughness=0.30, sss=0.25, sss_scale=0.12, coat=0.38, micro=False)
 
     # LUZ19 protein assemblies (cryo-EM segmented palette, satin matte, restrained)
     mats["mcp"] = make_material("M_LUZ19_Capsid_gp32", (0.45, 0.65, 0.65), roughness=0.38, sss=0.2, sss_radius=(0.8, 1.0, 0.95), sss_scale=0.11, coat=0.12, micro_scale=6.0, bump_strength=0.08, rough_var=0.06)

@@ -24,6 +24,8 @@ with open(REPO_ROOT / "shared" / "clinical_evidence.json", "r", encoding="utf-8"
     CLINICAL = json.load(_f)
 with open(DATA_DIR / "luz19_spec.json", "r", encoding="utf-8") as _f:
     LUZ19_SPEC = json.load(_f)
+_heavy_path = DATA_DIR / "luz19_heavy_atoms.json"
+LUZ19_HEAVY_ATOMS = json.loads(_heavy_path.read_text(encoding="utf-8")) if _heavy_path.exists() else None
 
 ZONES = SCENE_SPEC["zones"]
 CAMERAS_SPEC = SCENE_SPEC["cameras"]

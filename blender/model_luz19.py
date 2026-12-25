@@ -61,17 +61,56 @@ GROUP_TO_GENE = {
 }
 
 
-def _eval_metaball_to_mesh(proto_id, ca_local_units, col_tmp, mat, is_small=False):
+ELEMENT_METABALL_RADII = {
+    # Blender's threshold-0.6 metaball isosurface lands at ~0.575 x the element
+    # radius. These radii therefore give an effective C radius of ~1.85 A
+    # (0.0185 units), enough for bonded heavy atoms to merge into one coherent
+    # molecular surface instead of a disconnected shell.
+    "C": 0.0322,
+    "N": 0.0304,
+    "O": 0.0294,
+    "S": 0.0331,
+    "P": 0.0331,
+}
+
+# Target triangle budgets per subunit keep the instanced virion within the
+# browser budget while giving each subunit far more surface detail than the
+# previous CA-only envelopes.
+PROTO_TARGET_TRIS = {
+    "mcp": 3200,
+    "gp48": 900,
+    "gp47": 700,
+    "portal_gp30": 6000,
+    "adaptor_gp33": 3000,
+    "core_scaffold_gp35": 2600,
+    "core_middle_gp36": 5200,
+    "core_cap_gp37": 5200,
+    "nozzle_gp34": 4200,
+    "crown_gp38": 1800,
+    "channel_gp29": 800,
+}
+
+
+def _eval_metaball_to_mesh(proto_id, coords_units, col_tmp, mat, is_small=False, elements=None, target_tris=None):
+    """Build one reusable protein surface.
+
+    When `elements` is supplied the coordinates are deposited non-hydrogen atom
+    positions and each element gets its own van der Waals-derived metaball
+    radius. Otherwise the older C-alpha-only fallback is retained.
+    """
     mb = bpy.data.metaballs.new(proto_id + "_MB")
-    mb.resolution = 0.042 if is_small else 0.062
+    if elements is not None:
+        mb.resolution = 0.024 if is_small else 0.022
+    else:
+        mb.resolution = 0.042 if is_small else 0.062
     mb.render_resolution = mb.resolution
     mb.threshold = 0.6
     radius = 0.31 if is_small else 0.39
-    for co in ca_local_units:
+    for idx, co in enumerate(coords_units):
         el = mb.elements.new()
         el.type = "BALL"
         el.co = (float(co[0]), float(co[1]), float(co[2]))
-        el.radius = radius
+        el.radius = ELEMENT_METABALL_RADII.get(elements[idx], 0.019) if elements is not None else radius
         el.stiffness = 2.0
     src_obj = bpy.data.objects.new(proto_id + "_TemplateSrc", mb)
     col_tmp.objects.link(src_obj)
@@ -87,11 +126,14 @@ def _eval_metaball_to_mesh(proto_id, ca_local_units, col_tmp, mat, is_small=Fals
     conv = bpy.context.view_layer.objects.active
     # Smooth and decimate non-destructively, evaluate into final shared mesh
     sm = conv.modifiers.new("Smooth_Protein", "SMOOTH")
-    sm.factor = 0.55
-    sm.iterations = 3
+    sm.factor = 0.60
+    sm.iterations = 4
     dec = conv.modifiers.new("Decimate_Protein", "DECIMATE")
     dec.decimate_type = "COLLAPSE"
-    if is_small:
+    if target_tris is not None:
+        base_tris = sum(len(p.vertices) - 2 for p in conv.data.polygons)
+        dec.ratio = max(0.04, min(0.95, float(target_tris) / max(1.0, float(base_tris))))
+    elif is_small:
         dec.ratio = 0.50
     else:
         dec.ratio = 0.34
@@ -101,6 +143,10 @@ def _eval_metaball_to_mesh(proto_id, ca_local_units, col_tmp, mat, is_small=Fals
     eval_obj = conv.evaluated_get(dg)
     final_mesh = bpy.data.meshes.new_from_object(eval_obj)
     final_mesh.name = proto_id + "_Mesh"
+    # Decimating a metaball isosurface can leave duplicate triangles. Validate
+    # here so glTF export (and the browser) never receives an invalid mesh.
+    final_mesh.validate(verbose=False, clean_customdata=False)
+    final_mesh.update(calc_edges=True)
     for p in final_mesh.polygons:
         p.use_smooth = True
     # remove temporary converted object and its metaball source
@@ -149,11 +195,24 @@ def build_luz19(mats, cols):
     proto_meshes = {}
     proto_tris = {}
     proto_to_gene = {}
+    heavy_by_idx = {}
+    if getattr(C, "LUZ19_HEAVY_ATOMS", None):
+        heavy_by_idx = {p["proto_index"]: p for p in C.LUZ19_HEAVY_ATOMS.get("prototypes", [])}
     for pi, p in enumerate(spec["prototypes"]):
         gname = proto_group.get(pi, "mcp")
-        ca_units = np.asarray(p["ca_local_nm"], dtype=np.float64) * m_scale
-        is_small = len(ca_units) < 130
-        mesh, tris = _eval_metaball_to_mesh(p["id"] + f"_{pi}", ca_units, col_tmp, mats[GROUP_TO_MAT[gname]], is_small=is_small)
+        heavy = heavy_by_idx.get(pi)
+        if heavy is not None:
+            coords = np.asarray(heavy["heavy_atoms_nm"], dtype=np.float64) * m_scale
+            elements = heavy["elements"]
+            is_small = len(coords) < 130
+            mesh, tris = _eval_metaball_to_mesh(
+                p["id"] + f"_{pi}", coords, col_tmp, mats[GROUP_TO_MAT[gname]],
+                is_small=is_small, elements=elements, target_tris=PROTO_TARGET_TRIS.get(gname, 2000),
+            )
+        else:
+            ca_units = np.asarray(p["ca_local_nm"], dtype=np.float64) * m_scale
+            is_small = len(ca_units) < 130
+            mesh, tris = _eval_metaball_to_mesh(p["id"] + f"_{pi}", ca_units, col_tmp, mats[GROUP_TO_MAT[gname]], is_small=is_small)
         proto_meshes[pi] = mesh
         proto_tris[pi] = tris
         proto_to_gene[pi] = GROUP_TO_GENE[gname]
@@ -355,7 +414,7 @@ def build_luz19(mats, cols):
     st_miss_ref["driftAway"] = 0.0
 
     fibre_objs = []
-    fibre_radii = [0.22, 0.20, 0.17, 0.27]  # distal tip flares into receptor-binding head domain (~5 nm thick protein tip)
+    fibre_radii = [0.14, 0.12, 0.10, 0.19]  # slender fibrous profile; distal tip flares modestly into the receptor-binding domain
     fibre_objs_refs = []
     for fi in range(6):
         pts_s = dk.fibre_control_points_local(fi, st_search)

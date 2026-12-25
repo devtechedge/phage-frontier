@@ -78,7 +78,7 @@ const DEFAULT_APP_STATE: AppState = {
   compatible: true,
   resistance: false,
   biofilmDensity: 0.35,
-  showLabels: true,
+      showLabels: false,
   comparisonMode: false,
   quality: "standard",
   clinicalPanelOpen: false,

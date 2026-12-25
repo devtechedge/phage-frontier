@@ -297,15 +297,21 @@ def main():
     import os
     os.replace(tmp_out, out_path)
 
-    # Also preserve last known-good backup snapshot separately
-    good_dir = C.QA_DIR / "last_known_good"
-    good_dir.mkdir(parents=True, exist_ok=True)
-    import shutil
-    shutil.copy2(out_path, good_dir / "phage_frontier_last_good.blend")
+    # Also preserve the last known-good snapshot, but only for the canonical
+    # deliverable. Candidate builds (--out elsewhere) must not overwrite it.
+    if out_path.resolve() == (C.PROJECT_DIR / "phage_frontier.blend").resolve():
+        good_dir = C.QA_DIR / "last_known_good"
+        good_dir.mkdir(parents=True, exist_ok=True)
+        import shutil
+        shutil.copy2(out_path, good_dir / "phage_frontier_last_good.blend")
 
     tri_total = sum(len(o.data.polygons) for o in bpy.data.objects if o.type == "MESH" for _ in [0])
+    try:
+        public_blend_path = out_path.resolve().relative_to(C.REPO_ROOT.resolve()).as_posix()
+    except ValueError:
+        public_blend_path = out_path.name
     summary = {
-        "blend_path": str(out_path),
+        "blend_path": public_blend_path,
         "size_mb": round(out_path.stat().st_size / (1024 * 1024), 3),
         "build_seconds": round(time.perf_counter() - t0, 2),
         "peak_rss_mb": process_peak_mb(),

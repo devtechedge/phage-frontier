@@ -136,16 +136,16 @@
       "shortcut": "3",
       "label": "Phage Portrait",
       "zone": "molecular",
-      "lensMm": 56,
+      "lensMm": 85,
       "pos_bl": [
-        -54,
-        -38,
-        20
+        -43,
+        -62,
+        31
       ],
       "target_bl": [
         -69,
-        -3.5,
-        4.8
+        -4.6,
+        5.0
       ],
       "apertureFstop": 5.6,
       "description": "LUZ19 virion portrait beside the Gram-negative bacterial surface at true 1:1 scale relative to the bacterium."
@@ -155,16 +155,16 @@
       "shortcut": "4",
       "label": "Receptor Docking",
       "zone": "molecular",
-      "lensMm": 48,
+      "lensMm": 72,
       "pos_bl": [
-        -40,
-        -76,
-        40
+        -36,
+        -74,
+        44
       ],
       "target_bl": [
-        -67,
+        -68,
         -5,
-        10
+        9
       ],
       "apertureFstop": 5.6,
       "description": "Six flexible fibres engaging type IV pili and attachment near polar pilus-polymerisation sites."
@@ -193,16 +193,16 @@
       "shortcut": "6",
       "label": "LUZ19 Exploded and Cutaway",
       "zone": "molecular",
-      "lensMm": 48,
+      "lensMm": 54,
       "pos_bl": [
-        -32,
-        -66,
-        40
+        -40,
+        -84,
+        44
       ],
       "target_bl": [
         -66,
         -4,
-        26
+        24
       ],
       "apertureFstop": 8.0,
       "description": "Exploded and section view of the LUZ19 capsid, portal, adaptor, internal ejection core, nozzle and genome."
@@ -212,16 +212,16 @@
       "shortcut": "7",
       "label": "Therapeutic Pathway",
       "zone": "pathway",
-      "lensMm": 42,
+      "lensMm": 54,
       "pos_bl": [
         0,
-        -88,
-        38
+        -150,
+        62
       ],
       "target_bl": [
         0,
         2,
-        3
+        2
       ],
       "apertureFstop": 8.0,
       "description": "Specialist-led phage therapy pathway and conceptual isolate-phage susceptibility field. Schematic, not a protocol."

@@ -7,7 +7,7 @@ import config as C
 import docking_kinematics as dk
 from geometry_utils import (
     capsule_profile, revolved_shell_arrays, mesh_from_arrays, mesh_with_material_slots, new_obj,
-    tube_arrays, batch_replicas_mesh, mat4_from_pos_rot, deterministic_noise3d, catmull_rom_chain,
+    tube_arrays, batch_replicas_mesh, mat4_from_pos_rot,
 )
 
 
@@ -259,25 +259,68 @@ def build_molecular_bacterium(mats, cols):
     sec_obj = batch_replicas_mesh("T4P_Secretin_Pores", sec_v, sec_f, sec_mats, cols["mol_pili"], mats["secretin"], parent=bpy.data.objects["ZoneRoot_molecular"])
     sec_obj["pf_inspect"] = "pili"
 
-    # Type IV pili filaments from polar secretin pores (full length set) and reduced set (resistance view)
+    # Type IV pili filaments from polar secretin pores (full length set) and reduced set (resistance view).
+    # At 1 unit = 10 nm: radius 0.155 units = 1.55 nm radius / 3.1 nm diameter at the base, tapering to
+    # 2.4 nm. That is at the fine end of the 5-8 nm T4P filament range and keeps the pili reading as
+    # delicate filaments instead of foreground cables. Length 22-28 units = 220-280 nm for the full set,
+    # 8-10 units for the reduced resistance-view stubs. Each pilus sweeps tangentially AWAY from the
+    # LUZ19 docking contact (docking_kinematics.DOCK_CONTACT = -70, -4) so it never crosses the virion.
+    dock_xy = np.array([-70.0, -4.0])
+
+    # Fibre tips in the docking state (u = 0.52, the Receptor Docking camera beat).
+    # Two type IV pili reach toward these tips so the fibre-to-pilus contact is
+    # visible in the native render and in the exported GLB.
+    _dock_state = dk.compute_docking_state(0.52, compatible=True, biofilm_density=0.35, resistance=False)
+    _fibre_tips = {fi: np.array(dk.fibre_tip_world(fi, _dock_state), dtype=np.float64) for fi in range(6)}
+    engaged_targets = {0: _fibre_tips[3], 1: _fibre_tips[1]}
+
     def build_pili_set(shortened=False):
         col = cols["pili_short"] if shortened else cols["mol_pili"]
         items = []
         for idx, (sp, sn) in enumerate(pore_centers):
             base = np.array(sp)
             nrm = np.array(sn)
-            # Pili curve outward with lateral curl; hero pilus index 1 curves through virion fibre reach
-            length = (10.0 if shortened else 34.0 + 5.0 * (idx % 3))  # reduced pili stubs ~100 nm, full ~340-440 nm
-            pts = [base]
-            for k in range(1, 6):
-                t = k / 5.0
-                spread = 0.18 if shortened else 0.42
-                dx = -length * 0.42 * t * t + length * spread * math.sin(t * 2.4 + idx) * t
-                dy = -length * 0.22 * t + length * 0.25 * math.cos(t * 2.1 + idx * 1.3) * t
-                # blend along outward normal and side directions
-                p = base + nrm * (length * t) + np.array([dx, dy, 0.0]) * 0.8
+            length = (8.0 + 0.5 * (idx % 3)) if shortened else (22.0 + 3.0 * (idx % 3))
+            # orthonormal tangent frame on the bacterial surface
+            ref = np.array([0.0, 0.0, 1.0])
+            t1 = np.cross(ref, nrm)
+            if np.linalg.norm(t1) < 1e-5:
+                t1 = np.array([1.0, 0.0, 0.0])
+            t1 = t1 / np.linalg.norm(t1)
+            t2 = np.cross(nrm, t1)
+            # direction away from the docking site, projected into the tangent plane
+            away = np.array([base[0] - dock_xy[0], base[1] - dock_xy[1], 0.0])
+            away = away - nrm * np.dot(away, nrm)
+            if np.linalg.norm(away) < 3.0:
+                away = t1 * (1.0 if idx % 2 == 0 else -1.0) * 0.7 + t2 * 0.7
+            away = away / np.linalg.norm(away)
+            side = np.cross(nrm, away)
+            if (not shortened) and idx in engaged_targets:
+                # Curved pilus from its secretin pore up to the approaching fibre tip.
+                target = engaged_targets[idx]
+                span = target - base
+                dist = float(np.linalg.norm(span))
+                n_steps = 14
+                pts = []
+                for k in range(n_steps + 1):
+                    t = k / float(n_steps)
+                    bow = 0.22 * dist * math.sin(math.pi * t)
+                    p = base + span * t + nrm * bow + side * (0.10 * dist * math.sin(math.pi * t) ** 2)
+                    pts.append(p.tolist())
+                radii = [0.160 - 0.042 * (k / float(n_steps)) for k in range(n_steps + 1)]
+                v, f = tube_arrays(pts, radii, sides=8, samples_per_seg=4)
+                items.append((v, f))
+                continue
+            pts = [base.tolist()]
+            for k in range(1, 7):
+                t = k / 6.0
+                lift = length * (0.09 * t + 0.10 * math.sin(math.pi * t))
+                sweep = length * (0.86 * t ** 1.12)
+                sway = length * (0.13 * math.sin(2.1 * t + idx * 0.8) * t)
+                p = base + nrm * lift + away * sweep + side * sway
                 pts.append(p.tolist())
-            v, f = tube_arrays(pts, 0.27, sides=8, samples_per_seg=12)
+            radii = [0.160, 0.160, 0.155, 0.150, 0.142, 0.132, 0.118]
+            v, f = tube_arrays(pts, radii, sides=8, samples_per_seg=8)
             items.append((v, f))
         v_all, f_all = _merge_vf(items)
         me = mesh_with_material_slots(f"Pili_Set_{'Reduced' if shortened else 'Full'}_Mesh", v_all, f_all, [mats["pilus"]], None, smooth=True)
@@ -385,14 +428,14 @@ def build_teaching_cell(mats, cols, center=(165.0, 95.0, -32.5)):
         if len(po.data.materials) == 0:
             po.data.materials.append(mats["teach_synth"])
         for ax in range(3):
-            _driver_simple(po, "scale", "max(0.001, s)", [("s", derived, "lytic_synth")], index=ax)
+            _driver_simple(po, "scale", "max(0.001, s*1.3)", [("s", derived, "lytic_synth")], index=ax)
         prec_objs.append(po)
 
     # Miniature schematic virion mesh (capsid + short tail icon) for assembly and release
     mini_mesh = _mini_phage_mesh("Proto_Teach_MiniPhage", mats["teach_phage"], mats["fibre"])
     # 14 virions that assemble inside and burst outward on lysis
     virions = []
-    for i in range(14):
+    for i in range(20):
         vx = cx + rng.uniform(-75, 75)
         vy = cy + rng.uniform(-20, 20)
         vz = cz + rng.uniform(-20, 20)
@@ -405,7 +448,7 @@ def build_teaching_cell(mats, cols, center=(165.0, 95.0, -32.5)):
         for ax, (p0, dd) in enumerate([(vx, out_dx), (vy, out_dy), (vz, out_dz)]):
             _driver_simple(obj, "location", f"{p0:.4f} + r*({dd:.4f})", [("r", derived, "lytic_release_pos")], index=ax)
         for ax in range(3):
-            _driver_simple(obj, "scale", "max(0.001, a)", [("a", derived, "lytic_assembly_scale")], index=ax)
+            _driver_simple(obj, "scale", "max(0.001, a*1.35)", [("a", derived, "lytic_assembly_scale")], index=ax)
         virions.append(obj)
 
     # External adsorbing teaching phages outside envelope that land during adsorption stage and fade after genome entry
@@ -468,7 +511,7 @@ def _unit_icosphere_mesh(name, radius):
 
 def _mini_phage_mesh(name, mat_body, mat_tail):
     # build schematic capsid icosphere + short nozzle/tail stem (no contractile sheath anywhere)
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=2.2)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=2.8)
     tmp = bpy.context.active_object
     from geometry_utils import triangulate_mesh_data
     triangulate_mesh_data(tmp.data)
@@ -488,24 +531,351 @@ def _mini_phage_mesh(name, mat_body, mat_tail):
     return mesh
 
 
+# ---------------------------------------------------------------------------
+# Zone B biofilm neighbourhood (1 unit = 100 nm = 0.1 um)
+# ---------------------------------------------------------------------------
+# Five microcolonies at the original centres so the composition and depth ordering are preserved.
+# (centre x, centre y, colony radius, colony height, base rod count, phase)
+BIOFILM_COLONIES = [
+    (-46.0, -32.0, 21.0, 22.0, 48, 0.3),
+    (8.0, -40.0, 19.0, 23.0, 52, 1.7),
+    (52.0, -16.0, 20.0, 24.0, 48, 2.9),
+    (-24.0, 34.0, 20.0, 21.0, 50, 4.1),
+    (34.0, 36.0, 19.0, 19.0, 44, 5.3),
+]
+
+# Centre of the open fluid channel kept free of rods so the matrix and substratum read clearly.
+BIOFILM_CHANNEL_XY = (0.0, 10.0)
+
+# Horizontal direction across the biofilm_surface camera view (camera right vector in the XY plane).
+# Rod packets are partly aligned near it so their long axes read as rods rather than foreshortened beans.
+BIOFILM_CROSS_VIEW_XY = (0.894, 0.447)
+
+
+def _noise_grid(X, Y, freq, seed, z=0.0):
+    """Vectorised twin of geometry_utils.deterministic_noise3d (same formula, numpy inputs)."""
+    s1 = np.sin(X * 1.7 * freq + seed * 1.1) * np.cos(Y * 1.3 * freq - seed * 0.7)
+    s2 = np.sin(Y * 2.3 * freq + z * 1.9 * freq + seed * 2.3) * 0.6
+    s3 = np.cos(z * 3.1 * freq - X * 2.7 * freq + seed * 0.4) * 0.4
+    s4 = np.sin((X + Y + z) * 5.3 * freq + seed * 3.7) * 0.22
+    return (s1 + s2 + s3 + s4) / 2.2
+
+
+def _biofilm_substratum_z(x, y):
+    """Height of the hydrated mucin substratum; shared by the slab, EPS film and rod placement."""
+    return (
+        -10.0
+        + 2.2 * np.sin(x * 0.035) * np.cos(y * 0.04)
+        + _noise_grid(x, y, 0.03, 4) * 1.6
+        + 0.18 * np.sin(x * 0.72 + y * 0.51)
+        + 0.12 * np.sin(y * 0.93 - x * 0.38 + 1.3)
+    )
+
+
+class _MeshAccum:
+    """Accumulate triangle chunks (with per-triangle material indices) for one multi-material object."""
+
+    def __init__(self):
+        self._v = []
+        self._f = []
+        self._m = []
+        self._off = 0
+
+    def add(self, verts, tris, mids):
+        if verts is None or len(verts) == 0 or len(tris) == 0:
+            return
+        self._v.append(np.asarray(verts, dtype=np.float32))
+        self._f.append(np.asarray(tris, dtype=np.int32) + self._off)
+        self._m.append(np.asarray(mids, dtype=np.int32))
+        self._off += len(verts)
+
+    def build(self, name, mats, col, parent):
+        if not self._v:
+            return None
+        verts = np.vstack(self._v)
+        tris = np.vstack(self._f)
+        # geometry_utils.mesh_with_material_slots tests the truthiness of mat_indices, which is
+        # ambiguous for numpy arrays: pass a plain list.
+        mids = np.concatenate(self._m).tolist()
+        me = mesh_with_material_slots(name + "_Mesh", verts, tris, mats, mids, smooth=True)
+        return new_obj(name, me, col, parent=parent)
+
+    def tri_count(self):
+        return int(sum(len(f) for f in self._f))
+
+
+def _sheet_arrays_grid(P_top, P_bot, present, top_mat=0, bot_mat=0, rim_mat=0, wrap0=False):
+    """Closed thin gel sheet from two (n0, n1, 3) point grids plus a per-quad visibility mask.
+
+    Returns (verts, tris, material_indices): top surface, bottom surface and rim walls around every
+    hole / torn edge, so the sheet reads as a hydrated volume of varying thickness, not a card.
+    wrap0=True treats the first grid axis as periodic (polar sheets) and omits the seam rim.
+    """
+    n0, n1 = P_top.shape[0], P_top.shape[1]
+    verts = np.vstack([P_top.reshape(-1, 3), P_bot.reshape(-1, 3)]).astype(np.float32)
+    off = n0 * n1
+    tris = []
+    mids = []
+    top_arr = np.ndim(top_mat) > 0
+    bot_arr = np.ndim(bot_mat) > 0
+    rim_arr = np.ndim(rim_mat) > 0
+    for i in range(n0 - 1):
+        for j in range(n1 - 1):
+            if not present[i, j]:
+                continue
+            a = i * n1 + j
+            b = (i + 1) * n1 + j
+            c = b + 1
+            d = a + 1
+            tm = int(top_mat[i, j]) if top_arr else int(top_mat)
+            bm = int(bot_mat[i, j]) if bot_arr else int(bot_mat)
+            rm = int(rim_mat[i, j]) if rim_arr else int(rim_mat)
+            tris.append((a, b, c)); mids.append(tm)
+            tris.append((a, c, d)); mids.append(tm)
+            tris.append((off + a, off + c, off + b)); mids.append(bm)
+            tris.append((off + a, off + d, off + c)); mids.append(bm)
+            if not wrap0 and (i == 0 or not present[i - 1, j]):
+                tris.append((a, d, off + d)); mids.append(rm)
+                tris.append((a, off + d, off + a)); mids.append(rm)
+            if not wrap0 and (i == n0 - 2 or not present[i + 1, j]):
+                tris.append((b, off + b, off + c)); mids.append(rm)
+                tris.append((b, off + c, c)); mids.append(rm)
+            if j == 0 or not present[i, j - 1]:
+                tris.append((a, off + a, off + b)); mids.append(rm)
+                tris.append((a, off + b, b)); mids.append(rm)
+            if j == n1 - 2 or not present[i, j + 1]:
+                tris.append((d, c, off + c)); mids.append(rm)
+                tris.append((d, off + c, off + d)); mids.append(rm)
+    return verts, np.asarray(tris, dtype=np.int32), np.asarray(mids, dtype=np.int32)
+
+
+def _sheet_arrays_height(xs, ys, z_top, z_bot, present, top_mat=0, bot_mat=0, rim_mat=0):
+    X, Y = np.meshgrid(xs, ys, indexing="ij")
+    P_top = np.stack([X, Y, z_top], axis=-1)
+    P_bot = np.stack([X, Y, z_bot], axis=-1)
+    return _sheet_arrays_grid(P_top, P_bot, present, top_mat, bot_mat, rim_mat)
+
+
+def _basis_from_axis(axis):
+    """Rotation matrix whose first column is the rod long axis (local X -> axis)."""
+    z = np.asarray(axis, dtype=np.float64)
+    z = z / (np.linalg.norm(z) or 1.0)
+    ref = np.array([0.0, 0.0, 1.0]) if abs(z[2]) < 0.9 else np.array([1.0, 0.0, 0.0])
+    u = np.cross(ref, z)
+    u = u / (np.linalg.norm(u) or 1.0)
+    v = np.cross(z, u)
+    return np.stack([z, u, v], axis=1)
+
+
+def _biofilm_eps_skirt(acc, mat_idx, cx, cy, R, phase, seed_off):
+    """Smooth lobed basal gel skirt around one microcolony.
+
+    A polar sheet (no stair-stepped mask edges): thickness fades to a thin hydrated film at the outer
+    edge and low-frequency windows thin it further so the wet substratum shows through.
+    """
+    n_t, n_r = 96, 16
+    ts = np.linspace(0.0, 2.0 * math.pi, n_t + 1)
+    rs = np.linspace(0.0, 1.0, n_r + 1)
+    T, RH = np.meshgrid(ts, rs, indexing="ij")
+    R_skirt = R * (1.20 + 0.16 * np.sin(3.0 * T + phase * 1.3) + 0.08 * np.sin(5.0 * T - phase) + 0.06 * np.sin(7.0 * T + 0.5))
+    X = cx + R_skirt * RH * np.cos(T)
+    Y = cy + R_skirt * RH * np.sin(T) * 0.94
+    Zsub = _biofilm_substratum_z(X, Y)
+    n1 = _noise_grid(X, Y, 0.075, 21 + seed_off)
+    n2 = _noise_grid(X, Y, 0.19, 5 + seed_off)
+    edge = np.clip(1.0 - RH, 0.0, 1.0) ** 0.55
+    window = np.clip((n1 + 0.50) / 0.70, 0.10, 1.0)
+    thick = 0.045 + edge * window * (0.34 + 0.36 * np.clip(0.5 + 0.5 * n2, 0.0, 1.0))
+    z_bot = Zsub + 0.05
+    z_top = z_bot + thick
+    top_mat = np.where(thick > 0.42, mat_idx["matrix"], mat_idx["eps_sheet"])
+    top_mat = np.where(thick > 0.62, mat_idx["eps_socket"], top_mat)
+    bot_mat = np.full(X.shape, mat_idx["eps_sheet"])
+    rim_mat = np.full(X.shape, mat_idx["eps_sheet"])
+    v, f, m = _sheet_arrays_grid(np.stack([X, Y, z_top], -1), np.stack([X, Y, z_bot], -1),
+                                  np.ones((n_t, n_r), dtype=bool), top_mat, bot_mat, rim_mat, wrap0=True)
+    acc.add(v, f, m)
+
+
+def _biofilm_slime_raft(acc, mat_idx, cx, cy, rx, ry, phase, seed_off):
+    """Small isolated slime raft drifting in an open channel (thin, smooth edge, uneven thickness)."""
+    n_t, n_r = 64, 8
+    ts = np.linspace(0.0, 2.0 * math.pi, n_t + 1)
+    rs = np.linspace(0.0, 1.0, n_r + 1)
+    T, RH = np.meshgrid(ts, rs, indexing="ij")
+    Rr = 1.0 + 0.20 * np.sin(3.0 * T + phase) + 0.10 * np.sin(5.0 * T - phase * 0.6)
+    X = cx + rx * Rr * RH * np.cos(T) + 0.8 * np.sin(T * 2.0 + phase)
+    Y = cy + ry * Rr * RH * np.sin(T) + 0.6 * np.cos(T * 1.5 + phase)
+    Zsub = _biofilm_substratum_z(X, Y)
+    n1 = _noise_grid(X, Y, 0.16, 31 + seed_off)
+    thick = 0.040 + np.clip(1.0 - RH, 0.0, 1.0) ** 0.6 * (0.16 + 0.22 * np.clip(0.5 + 0.5 * n1, 0.0, 1.0))
+    z_bot = Zsub + 0.05
+    z_top = z_bot + thick
+    top_mat = np.where(thick > 0.26, mat_idx["matrix"], mat_idx["eps_sheet"])
+    bot_mat = np.full(X.shape, mat_idx["eps_sheet"])
+    rim_mat = np.full(X.shape, mat_idx["eps_sheet"])
+    v, f, m = _sheet_arrays_grid(np.stack([X, Y, z_top], -1), np.stack([X, Y, z_bot], -1),
+                                  np.ones((n_t, n_r), dtype=bool), top_mat, bot_mat, rim_mat, wrap0=True)
+    acc.add(v, f, m)
+
+
+def _biofilm_colony_collar(acc, mat_idx, cx, cy, R, H, phase, seed_off):
+    """Irregular, torn gel collar / socket hugging one microcolony (open at the core, raised at the rim)."""
+    n_t, n_r = 96, 18
+    ts = np.linspace(0.0, 2.0 * math.pi, n_t + 1)
+    rs = np.linspace(0.0, 1.0, n_r + 1)
+    T, RH = np.meshgrid(ts, rs, indexing="ij")
+    R_col = R * (1.02 + 0.22 * np.sin(3.0 * T + phase) + 0.12 * np.sin(5.0 * T + 2.3 * phase) + 0.08 * np.sin(2.0 * T - 1.1))
+    X = cx + R_col * RH * np.cos(T)
+    Y = cy + R_col * RH * np.sin(T) * 0.94
+    Zsub = _biofilm_substratum_z(X, Y)
+    hn = _noise_grid(X, Y, 0.11, 11 + seed_off)
+    hm = _noise_grid(X, Y, 0.21, 17 + seed_off)
+    h_frac = 0.20 + 0.28 * (0.5 + 0.5 * np.sin(2.0 * T + phase * 1.7 + 0.8))
+    lift = 0.45 + 0.30 * (0.5 + 0.5 * hm)
+    z_top = Zsub + lift + H * h_frac * RH ** 1.45 + 0.5 * hn * RH
+    # gel is thin and nearly clear at the torn rim, thicker and denser inside each lobe
+    thick = 0.07 + 0.42 * (1.0 - 0.45 * RH) * np.clip((hn + 0.65) / 0.9, 0.12, 1.0) * (0.55 + 0.45 * np.clip(0.5 + 0.5 * hm, 0.0, 1.0))
+    z_bot = z_top - thick
+    top_mat = np.where(hn > 0.05, mat_idx["matrix"], mat_idx["eps_sheet"])
+    top_mat = np.where(thick > 0.40, mat_idx["eps_socket"], top_mat)
+    bot_mat = np.full(X.shape, mat_idx["eps_sheet"])
+    rim_mat = np.full(X.shape, mat_idx["eps_socket"])
+    v, f, m = _sheet_arrays_grid(np.stack([X, Y, z_top], -1), np.stack([X, Y, z_bot], -1),
+                                  np.ones((n_t, n_r), dtype=bool), top_mat, bot_mat, rim_mat, wrap0=True)
+    acc.add(v, f, m)
+
+
+def _biofilm_gel_cap(acc, mat_idx, cx, cy, cz, rx, ry, rz, phase):
+    """Small irregular pooled gel lens on a dense cluster core (replaces the old spherical domes)."""
+    nu, nv = 20, 10
+    us = np.linspace(0.0, 2.0 * math.pi, nu, endpoint=False)
+    vs = np.linspace(0.0, math.pi, nv + 1)
+    verts = []
+    for v in vs:
+        for u in us:
+            wob = 1.0 + 0.18 * math.sin(3.0 * u + phase) * math.sin(v) + 0.10 * math.cos(4.0 * u - 2.0 * v + phase * 1.3)
+            px = rx * math.sin(v) * math.cos(u) * wob
+            py = ry * math.sin(v) * math.sin(u) * wob
+            pz = rz * math.cos(v) * (1.0 + 0.12 * math.sin(2.0 * u + phase))
+            verts.append((cx + px, cy + py, cz + pz))
+    tris = []
+    mids = []
+    for j in range(nv):
+        for i in range(nu):
+            i2 = (i + 1) % nu
+            a = j * nu + i
+            b = j * nu + i2
+            c = (j + 1) * nu + i2
+            d = (j + 1) * nu + i
+            if j == 0:
+                tris.append((a, c, d)); mids.append(mat_idx)
+            elif j == nv - 1:
+                tris.append((a, c, b)); mids.append(mat_idx)
+            else:
+                tris.append((a, c, b)); mids.append(mat_idx)
+                tris.append((a, d, c)); mids.append(mat_idx)
+    acc.add(np.asarray(verts, dtype=np.float32), np.asarray(tris, dtype=np.int32), np.asarray(mids, dtype=np.int32))
+
+
+def _biofilm_eps_veil(acc, mat_idx, cx, cy, R, H, phase, seed_off):
+    """Loose, torn hydrated gel veil draped over the upper half of a microcolony.
+
+    Only patchy windows are present, so rods stay visible through and around the sheet while the
+    matrix reads as a hydrated web over the cluster instead of a base-only puddle.
+    """
+    n_t, n_r = 72, 12
+    ts = np.linspace(0.0, 2.0 * math.pi, n_t + 1)
+    rs = np.linspace(0.32, 1.02, n_r + 1)
+    T, RH = np.meshgrid(ts, rs, indexing="ij")
+    R_veil = R * (0.92 + 0.14 * np.sin(3.0 * T + phase * 1.7) + 0.08 * np.sin(4.0 * T - phase))
+    X = cx + R_veil * RH * np.cos(T)
+    Y = cy + R_veil * RH * np.sin(T) * 0.94
+    Zsub = _biofilm_substratum_z(X, Y)
+    hn = _noise_grid(X, Y, 0.12, 41 + seed_off)
+    hm = _noise_grid(X, Y, 0.24, 47 + seed_off)
+    cover = (hn + 0.32 * np.sin(3.0 * T + phase)) > 0.24
+    cover &= hm > -0.28
+    z_top = Zsub + H * (0.36 + 0.34 * (0.5 + 0.5 * np.sin(2.0 * T + phase)) * (1.0 - 0.25 * RH)) + 0.55 * hn
+    thick = 0.07 + 0.10 * np.clip(0.5 + 0.5 * hn, 0.0, 1.0)
+    z_bot = z_top - thick
+    top_mat = np.full(X.shape, mat_idx["eps_sheet"])
+    bot_mat = np.full(X.shape, mat_idx["eps_sheet"])
+    rim_mat = np.full(X.shape, mat_idx["eps_socket"])
+    v, f, m = _sheet_arrays_grid(np.stack([X, Y, z_top], -1), np.stack([X, Y, z_bot], -1),
+                                  cover, top_mat, bot_mat, rim_mat, wrap0=True)
+    acc.add(v, f, m)
+
+
+def _biofilm_bridge_sheet(acc, mat_idx, p0, p1, width, arch, thick, phase, seed):
+    """Translucent hydrated slime sheet slung between two colonies across an open channel."""
+    p0 = np.asarray(p0, dtype=np.float64)
+    p1 = np.asarray(p1, dtype=np.float64)
+    d = p1 - p0
+    length = float(np.linalg.norm(d))
+    if length < 1e-3:
+        return
+    dv = d / length
+    lat = np.cross(dv, np.array([0.0, 0.0, 1.0]))
+    if np.linalg.norm(lat) < 1e-4:
+        lat = np.array([0.0, 1.0, 0.0])
+    lat = lat / np.linalg.norm(lat)
+    up = np.cross(lat, dv)
+    up = up / np.linalg.norm(up)
+    nt, ns = 36, 12
+    ts = np.linspace(0.0, 1.0, nt + 1)
+    ss = np.linspace(-0.5, 0.5, ns + 1)
+    T, S = np.meshgrid(ts, ss, indexing="ij")
+    wob = _noise_grid(T * length, S * width, 0.11, 31 + seed)
+    wob2 = _noise_grid(T * length, S * width, 0.23, 5 + seed)
+    centre = p0[None, None, :] + d[None, None, :] * T[..., None]
+    centre[..., 2] += arch * np.sin(np.pi * T) + 0.7 * wob
+    w_eff = width * (0.50 + 0.50 * np.sin(np.pi * np.clip(T, 0.0, 1.0)) ** 0.6) * (0.82 + 0.26 * np.sin(2.7 * T + phase))
+    P_bot = centre + lat[None, None, :] * (S * w_eff)[..., None] + up[None, None, :] * (0.4 * wob2)[..., None]
+    # taper smoothly to a thin edge (no hard, stair-stepped sheet outline)
+    edge = np.sin(np.pi * np.clip(T, 0.0, 1.0)) ** 0.45 * np.sin(np.pi * (S + 0.5)) ** 0.55
+    thickness = thick * edge * (0.65 + 0.35 * (0.5 + 0.5 * wob2))
+    P_top = P_bot + up[None, None, :] * thickness[..., None]
+    present = np.ones((nt, ns), dtype=bool)
+    top_mat = np.where(wob2 > 0.0, mat_idx["matrix"], mat_idx["eps_sheet"])
+    bot_mat = np.full(T.shape, mat_idx["eps_sheet"])
+    rim_mat = np.full(T.shape, mat_idx["eps_socket"])
+    v, f, m = _sheet_arrays_grid(P_top, P_bot, present, top_mat, bot_mat, rim_mat)
+    acc.add(v, f, m)
+
+
+def _biofilm_add_tube(acc, mat_idx, ctrl, radii, sides=7, samples=8):
+    v, f = tube_arrays(ctrl, radii, sides=sides, samples_per_seg=samples)
+    acc.add(v, f, np.full(len(f), mat_idx, dtype=np.int32))
+
+
 def build_biofilm_zone(mats, cols):
-    """Zone B biofilm neighbourhood: 1 unit = 100 nm (0.1 um). Rods 20 units long (2 um), 6.5 units wide (0.65 um)."""
+    """Zone B biofilm neighbourhood: 1 unit = 100 nm (0.1 um).
+
+    P. aeruginosa rod dimensions are preserved: 20 units long (2 um) x 6.5 units wide (0.65 um),
+    in five microcolonies (same centres / depth order as before). The EPS matrix is no longer a set
+    of uniform metaball domes: it is a torn hydrated network of basal film, per-colony gel
+    sockets/collars with variable thickness and opacity, small pooled gel caps, tapered viscoelastic
+    strands, fine fibrils and slime bridge sheets spanning open fluid channels. Rods stay visible
+    through and above the matrix. Flagella (warm, thick, long, helical) and type IV pili (cool,
+    fine, short, polar) use different materials and dimensions.
+    """
     rng = np.random.default_rng(55120)
     col_rods = cols["biofilm_rods"]
     col_mat = cols["biofilm_matrix"]
     col_app = cols["biofilm_appendages"]
+    root = bpy.data.objects["ZoneRoot_biofilm"]
 
-    # Curved mucus/substratum base (soft translucent amber-pearl gel layer)
-    # Build thick wavy slab mesh
-    nx, ny = 60, 60
-    sx, sy = 220.0, 200.0
+    # ---- Substratum: curved hydrated mucin gel floor -------------------------------------
+    nx, ny = 180, 180
+    sx, sy = 460.0, 440.0
     verts = []
     for layer_z in (0.0, -7.0):
         for i in range(nx + 1):
             x = -sx / 2 + sx * (i / nx)
             for j in range(ny + 1):
                 y = -sy / 2 + sy * (j / ny)
-                z = -10.0 + 2.2 * math.sin(x * 0.035) * math.cos(y * 0.04) + float(deterministic_noise3d(x, y, 0.0, freq=0.03, seed=4)) * 1.6 + layer_z
+                z = float(_biofilm_substratum_z(x, y)) + layer_z
                 verts.append((x, y, z))
     tris = []
     stride = ny + 1
@@ -516,15 +886,13 @@ def build_biofilm_zone(mats, cols):
             tris.append([a, b, c]); tris.append([a, c, d])
             ia, ib, ic, id_ = a + plane_n, b + plane_n, c + plane_n, d + plane_n
             tris.append([ia, ic, ib]); tris.append([ia, id_, ic])
-    me_base = mesh_from_arrays("Biofilm_Mucus_Substratum_Mesh", np.array(verts, dtype=np.float32), np.array(tris, dtype=np.int32), mat=mats["mucus"], smooth=True)
+    me_base = mesh_from_arrays("Biofilm_Mucus_Substratum_Mesh", np.array(verts, dtype=np.float32), np.array(tris, dtype=np.int32), mat=mats["biofilm_substratum"], smooth=True)
     base_obj = new_obj("Biofilm_Mucus_Substratum", me_base, col_mat)
+    base_obj["pf_role"] = "hydrated_mucin_substratum"
     C.add_to_zone(base_obj, "biofilm")
 
-    # Rod prototype: capsule length 20 (2 um), radius 3.25 (0.65 um) -> ~1,300 tris
+    # ---- Rod prototype: capsule length 20 (2 um), radius 3.25 (0.65 um) -------------------
     prof = capsule_profile(20.0, 3.25, n_hemi=7, n_cyl=9)
-    v_rod, f_rod, _ = revolved_shell_arrays(prof, 3.0, 0, 360, n_arc=22)
-    # For solid rod use simple surface of revolution instead of shell (shell inner creates internal overlap):
-    # Build solid capsule from profile revolved without inner offset (fan poles):
     v_rod = []
     n_arc = 22
     thetas = np.linspace(0, 2 * math.pi, n_arc, endpoint=False)
@@ -541,141 +909,293 @@ def build_biofilm_zone(mats, cols):
     v_rod = np.array(v_rod, dtype=np.float32)
     f_rod = np.array(f_rod, dtype=np.int32)
 
-    # Five microcolony centres with interstitial channels left open between them
-    colonies = [(-46, -32, 9), (8, -40, 11), (52, -16, 8), (-24, 34, 12), (34, 36, 10)]
+    # ---- Rod placement: heterogeneous packets, local alignment domains, varied tilt ---------
+    colonies = BIOFILM_COLONIES
     rod_mats_4 = []
     rod_tints = []
-    rod_poses = []
-
-    for ci, (ccx, ccy, cz_off) in enumerate(colonies):
-        n_in_col = 24
-        for k in range(n_in_col):
-            a = rng.uniform(0, 2 * math.pi)
-            rr = rng.uniform(2.0, 24.0)
-            x = ccx + rr * math.cos(a) + rng.uniform(-3, 3)
-            y = ccy + rr * math.sin(a) * 0.85 + rng.uniform(-3, 3)
-            # mound height profile: higher near colony centre, sitting on substratum
-            mound = max(0.0, 1.0 - (rr / 26.0) ** 2)
-            z_base_local = -10.0 + 2.2 * math.sin(x * 0.035) * math.cos(y * 0.04)
-            z = z_base_local + 3.6 + mound * (18.0 + 8.0 * rng.uniform(0, 1)) + rng.uniform(0, 5.0)
-            # orientation: inner rods more tangled, outer rods tilt radially outward (microcolony structure)
-            yaw = a + rng.uniform(-0.8, 0.8) if rr > 12 else rng.uniform(0, 2 * math.pi)
-            pitch = rng.uniform(-0.45, 0.45) + (rr / 26.0) * 0.35 * math.sin(a)
-            roll = rng.uniform(0, 2 * math.pi)
-            # Euler XYZ matrix from yaw around Z, pitch around Y:
-            cy_a, sy_a = math.cos(yaw), math.sin(yaw)
-            cp_a, sp_a = math.cos(pitch), math.sin(pitch)
-            Rz = np.array([[cy_a, -sy_a, 0], [sy_a, cy_a, 0], [0, 0, 1]])
-            Ry = np.array([[cp_a, 0, sp_a], [0, 1, 0], [-sp_a, 0, cp_a]])
-            R = Rz @ Ry
-            sx_s = rng.uniform(0.88, 1.14)
-            sz_s = rng.uniform(0.92, 1.08)
+    rod_poses = []   # (x, y, z, axis(3), length_scale, colony_index)
+    for ci, (ccx, ccy, R, H, n_rods, phase) in enumerate(colonies):
+        n_sub = 4
+        sub_centres = []
+        domain_axes = []
+        away_ang = math.atan2(ccy - BIOFILM_CHANNEL_XY[1], ccx - BIOFILM_CHANNEL_XY[0])
+        cross_ang = math.atan2(BIOFILM_CROSS_VIEW_XY[1], BIOFILM_CROSS_VIEW_XY[0])
+        for si in range(n_sub):
+            sa = phase + si * 2.0 * math.pi / n_sub + float(rng.uniform(-0.25, 0.25))
+            sr = R * float(rng.uniform(0.34, 0.58))
+            sub_centres.append((ccx + sr * math.cos(sa), ccy + sr * math.sin(sa) * 0.9))
+            # alternate between camera-aware cross-view alignment and free in-plane orientation;
+            # pitch is kept shallow so most cells lie along the substratum like a real microcolony
+            if si != 2:
+                da = cross_ang + float(rng.uniform(-0.78, 0.78))
+            else:
+                da = float(rng.uniform(0.0, 2.0 * math.pi))
+            dp = float(rng.uniform(-0.20, 0.24))
+            domain_axes.append(np.array([math.cos(da) * math.cos(dp), math.sin(da) * math.cos(dp), math.sin(dp)]))
+        for k in range(n_rods + 2):
+            if k >= n_rods:
+                # a couple of scout rods at the colony margin, on the side away from the open channel
+                a = away_ang + float(rng.uniform(-1.2, 1.2))
+                rr = R * float(rng.uniform(1.00, 1.22))
+                x = ccx + rr * math.cos(a)
+                y = ccy + rr * math.sin(a) * 0.9
+                z = float(_biofilm_substratum_z(x, y)) + float(rng.uniform(3.4, 6.5))
+                radial = np.array([math.cos(a), math.sin(a), 0.0])
+                axis = radial * 0.55 + np.array([float(rng.normal(0, 0.75)), float(rng.normal(0, 0.75)), float(rng.uniform(-0.2, 0.35))])
+            else:
+                sub_i = k % n_sub
+                scx, scy = sub_centres[sub_i]
+                rr = R
+                for _ in range(8):
+                    x = scx + float(rng.normal(0.0, R * 0.30))
+                    y = scy + float(rng.normal(0.0, R * 0.30)) * 0.92
+                    rr = math.hypot(x - ccx, (y - ccy) / 0.92)
+                    if rr <= R * 0.98:
+                        break
+                # keep the open fluid channel clear: pull rods back toward their colony if they stray in
+                cd = math.hypot(x - BIOFILM_CHANNEL_XY[0], y - BIOFILM_CHANNEL_XY[1])
+                if cd < 11.0:
+                    t_pull = np.array([ccx, ccy]) - np.array([x, y])
+                    n_pull = np.linalg.norm(t_pull)
+                    if n_pull > 1e-6:
+                        x, y = x + t_pull[0] / n_pull * (11.0 - cd), y + t_pull[1] / n_pull * (11.0 - cd)
+                rr = min(math.hypot(x - ccx, (y - ccy) / 0.92), R * 0.98)
+                # Low at the colony rim (cells touch the substratum) and rising to the microcolony dome
+                mound = max(0.0, 1.0 - (rr / R) ** 2) ** 1.5
+                z = float(_biofilm_substratum_z(x, y)) + 3.1 + mound * H * float(rng.uniform(0.55, 1.02)) + float(rng.uniform(0.0, 2.6))
+                radial = np.array([x - ccx, y - ccy, 0.0])
+                rn = np.linalg.norm(radial)
+                radial = radial / rn if rn > 1e-6 else np.array([1.0, 0.0, 0.0])
+                jitter = rng.normal(0.0, 0.24, 3)
+                if rr > R * 0.86:
+                    # outer rods fan outward, leaning off the mound
+                    axis = domain_axes[sub_i] * 0.55 + radial * 0.80 + np.array([0.0, 0.0, float(rng.uniform(-0.15, 0.25))]) + jitter * 0.5
+                else:
+                    axis = domain_axes[sub_i] + jitter
+                if float(rng.uniform()) < 0.10:
+                    axis = rng.normal(0.0, 1.0, 3)  # occasional upright / crossed rod
+            axis = axis / (np.linalg.norm(axis) or 1.0)
+            R_basis = _basis_from_axis(axis)
+            # length: ~80% around the documented 20 units (2 um), ~20% shorter/younger cells 16.0-18.8 units
+            sx_s = float(rng.uniform(0.80, 0.94)) if float(rng.uniform()) < 0.20 else float(rng.uniform(0.90, 1.10))
+            sd_s = float(rng.uniform(0.90, 1.07))  # width 5.85-6.96 units around the documented 6.5
             M = np.eye(4)
-            M[:3, :3] = R @ np.diag([sx_s, sz_s, sz_s])
+            M[:3, :3] = R_basis @ np.diag([sx_s, sd_s, sd_s])
             M[:3, 3] = np.array([x, y, z])
             rod_mats_4.append(M)
-            # Cycle 2: deeper olive/teal-grey rods with wider per-cell variation so colonies do not
-            # read as identical pale pearls against the EPS.
-            lum = rng.uniform(0.70, 1.22)
-            warm = rng.uniform(0.84, 1.14)
-            rod_tints.append([0.17 * lum * warm, 0.27 * lum, 0.24 * lum / warm, 1.0])
-            rod_poses.append((x, y, z, yaw, pitch, sx_s))
+            # per-cell colour variation: warm olive -> cool teal, plus brightness spread
+            lum = float(rng.uniform(0.70, 1.30))
+            hue = float(rng.uniform(-1.0, 1.0))
+            rod_tints.append([
+                float(np.clip(0.165 * lum * (1.0 + 0.12 * hue), 0.02, 1.0)),
+                float(np.clip(0.275 * lum * (1.0 - 0.02 * abs(hue)), 0.02, 1.0)),
+                float(np.clip(0.235 * lum * (1.0 - 0.16 * hue), 0.02, 1.0)),
+                1.0,
+            ])
+            rod_poses.append((x, y, z, axis, sx_s, ci))
 
-    # Split into 5 colony meshes (one per colony) for clean draw calls and per-colony materials
-    chunk_n = 24
+    colony_rods = [[] for _ in range(5)]
+    colony_tints = [[] for _ in range(5)]
+    for M, tint, pose in zip(rod_mats_4, rod_tints, rod_poses):
+        ci = pose[5]
+        colony_rods[ci].append(M)
+        colony_tints[ci].append(tint)
     for ci in range(5):
-        mats_sub = rod_mats_4[ci * chunk_n:(ci + 1) * chunk_n]
-        tints_sub = rod_tints[ci * chunk_n:(ci + 1) * chunk_n]
-        robj = batch_replicas_mesh(f"Biofilm_Rods_Colony_{ci}", v_rod, f_rod, mats_sub, col_rods, mats["bacteria"], parent=bpy.data.objects["ZoneRoot_biofilm"], tints=tints_sub)
+        robj = batch_replicas_mesh(f"Biofilm_Rods_Colony_{ci}", v_rod, f_rod, colony_rods[ci], col_rods, mats["bacteria"], parent=root, tints=colony_tints[ci])
         robj["pf_inspect"] = "outer_membrane"
         robj["pf_provenance"] = "established_pseudomonas_biofilm_structure"
+        robj["pf_rod_count"] = len(colony_rods[ci])
+        robj["pf_rod_dimensions"] = "representative 20 x 6.5 units (2.0 um x 0.65 um); per-cell variation length 0.80-1.10, width 0.90-1.07"
 
-    # EPS matrix: metaball domes per microcolony with genuine channels between domes + bridging strands
-    mb = bpy.data.metaballs.new("EPS_Matrix_Metaballs")
-    mb.resolution = 1.3
-    mb.render_resolution = 1.3
-    mb.threshold = 0.6
-    for ci, (ccx, ccy, cz_off) in enumerate(colonies):
-        for k in range(8):
-            a = k * 2.4 + ci
-            rr = 3.5 + (k % 3) * 5.5
-            el = mb.elements.new()
-            el.type = "BALL"
-            el.co = (ccx + rr * math.cos(a), ccy + rr * math.sin(a) * 0.85, 6.0 + (k % 3) * 3.5)
-            el.radius = 8.0 + (k % 2) * 2.5
-            el.stiffness = 2.0
-    mb_obj = bpy.data.objects.new("EPS_Matrix_Domes", mb)
-    col_mat.objects.link(mb_obj)
-    bpy.ops.object.select_all(action="DESELECT")
-    mb_obj.select_set(True)
-    bpy.context.view_layer.objects.active = mb_obj
-    bpy.ops.object.convert(target="MESH")
-    eps_obj = bpy.context.view_layer.objects.active
-    eps_obj.name = "Biofilm_EPS_Matrix_Domes"
-    eps_obj.data.materials.append(mats["matrix"])
-    sm = eps_obj.modifiers.new("Smooth_EPS", "SMOOTH"); sm.factor = 0.6; sm.iterations = 4
-    for p in eps_obj.data.polygons:
-        p.use_smooth = True
+    # ---- EPS matrix object: gel skirts + collars/sockets + torn veils + pooled gel caps + bridge sheets
+    eps_mats = [mats["matrix"], mats["eps_sheet"], mats["eps_socket"]]
+    eps_idx = {"matrix": 0, "eps_sheet": 1, "eps_socket": 2}
+    eps = _MeshAccum()
+    for ci, (ccx, ccy, R, H, n_rods, phase) in enumerate(colonies):
+        _biofilm_eps_skirt(eps, eps_idx, ccx, ccy, R, phase, ci * 3 + 1)
+        _biofilm_colony_collar(eps, eps_idx, ccx, ccy, R, H, phase, ci * 3 + 1)
+        _biofilm_eps_veil(eps, eps_idx, ccx, ccy, R, H, phase, ci * 3 + 1)
+        # one small pooled gel lens on the dense core of each colony (flattened, never a dome)
+        a = phase + 0.4
+        gx = ccx + R * 0.24 * math.cos(a)
+        gy = ccy + R * 0.22 * math.sin(a)
+        gz = float(_biofilm_substratum_z(gx, gy)) + H * 0.58
+        _biofilm_gel_cap(eps, eps_idx["matrix"], gx, gy, gz,
+                          R * float(rng.uniform(0.30, 0.38)), R * float(rng.uniform(0.24, 0.30)),
+                          float(rng.uniform(1.3, 2.0)), phase)
+    # isolated slime rafts drifting in the open channel
+    for rx, ry, r_x, r_y, ph in [(-6.0, 8.0, 6.0, 3.8, 0.4), (17.0, 20.0, 5.0, 3.4, 1.9), (-20.0, 0.0, 4.6, 3.2, 3.1)]:
+        _biofilm_slime_raft(eps, eps_idx, rx, ry, r_x, r_y, ph, int(round(ph * 10)))
+    bridge_defs = [
+        # (colony A, colony B, z fraction A, z fraction B, width, arch, thickness, phase)
+        (3, 4, 0.42, 0.36, 7.0, 5.0, 0.55, 1.1),
+        (0, 3, 0.34, 0.30, 4.2, 3.0, 0.40, 2.3),
+        (4, 2, 0.30, 0.34, 4.4, 3.2, 0.42, 3.7),
+        (0, 1, 0.30, 0.38, 3.6, 2.2, 0.36, 4.9),
+    ]
+    for ia, ib, fa, fb, width, arch, thick, ph in bridge_defs:
+        ax, ay, aR, aH = colonies[ia][0], colonies[ia][1], colonies[ia][2], colonies[ia][3]
+        bx, by, bR, bH = colonies[ib][0], colonies[ib][1], colonies[ib][2], colonies[ib][3]
+        dirv = np.array([bx - ax, by - ay, 0.0])
+        dirv /= np.linalg.norm(dirv)
+        p0x, p0y = ax + dirv[0] * aR * 0.55, ay + dirv[1] * aR * 0.55
+        p1x, p1y = bx - dirv[0] * bR * 0.55, by - dirv[1] * bR * 0.55
+        p0 = np.array([p0x, p0y, float(_biofilm_substratum_z(p0x, p0y)) + aH * fa])
+        p1 = np.array([p1x, p1y, float(_biofilm_substratum_z(p1x, p1y)) + bH * fb])
+        _biofilm_bridge_sheet(eps, eps_idx, p0, p1, width, arch, thick, ph, int(round(ph * 10)))
+    eps_obj = eps.build("Biofilm_EPS_Matrix_Domes", eps_mats, col_mat, root)
     eps_obj["pf_inspect"] = "matrix"
-    eps_obj["pf_provenance"] = "conceptual_heterogeneous_eps_with_geometric_channels"
-    # parent to zone root (convert keeps world coords, which were local around 0,0 so reparent and reset matrix_parent_inverse identity)
-    eps_obj.parent = bpy.data.objects["ZoneRoot_biofilm"]
-    eps_obj.location = (0, 0, 0)
+    eps_obj["pf_provenance"] = "conceptual_heterogeneous_eps_sheets_sockets_bridges_with_open_channels"
+    eps_obj["pf_eps_note"] = "object name retained for validation; geometry is torn sheets/sockets/bridges, not uniform spherical domes"
+    eps_obj["pf_eps_tris"] = eps.tri_count()
 
-    # EPS bridging strands spanning channels (polymer fibrils 50-80 nm thick visual scale)
-    strand_items = []
-    for k in range(36):
-        c1 = colonies[k % 5]; c2 = colonies[(k + 1) % 5]
-        t = rng.uniform(0.2, 0.8)
-        p0 = np.array([c1[0] + rng.uniform(-8, 8), c1[1] + rng.uniform(-8, 8), rng.uniform(2, 14)])
-        p3 = np.array([c2[0] + rng.uniform(-8, 8), c2[1] + rng.uniform(-8, 8), rng.uniform(2, 14)])
-        p1 = p0 * 0.67 + p3 * 0.33 + np.array([0, 0, 5.0])
-        p2 = p0 * 0.33 + p3 * 0.67 + np.array([0, 0, 4.0])
-        v, f = tube_arrays([p0, p1, p2, p3], 0.22, sides=6, samples_per_seg=6)
-        strand_items.append((v, f))
-    vs, fs = _merge_vf(strand_items)
-    st_obj = new_obj("Biofilm_EPS_Strands", mesh_with_material_slots("EPS_Strands_Mesh", vs, fs, [mats["flagellum"]], None), col_mat, parent=bpy.data.objects["ZoneRoot_biofilm"])
+    # ---- EPS strands: tapered viscoelastic ropes, intra-colony webs and fine fibrils ---------
+    strand_mats = [mats["matrix"], mats["eps_strand"], mats["eps_fibril"]]
+    str_idx = {"matrix": 0, "eps_strand": 1, "eps_fibril": 2}
+    strands = _MeshAccum()
+    inter_bridges = [
+        # (colony A, colony B, z fraction A, z fraction B, tube radius (100 nm units), arch)
+        (3, 4, 0.62, 0.58, 0.52, 5.0),
+        (3, 4, 0.34, 0.30, 0.36, 3.4),
+        (0, 1, 0.50, 0.52, 0.48, 3.8),
+        (0, 3, 0.42, 0.46, 0.42, 4.4),
+        (4, 2, 0.44, 0.40, 0.40, 4.0),
+        (1, 4, 0.55, 0.46, 0.34, 5.2),
+        (0, 4, 0.55, 0.40, 0.30, 6.4),
+    ]
+    for ia, ib, fa, fb, rad, arch in inter_bridges:
+        ax, ay, aR, aH = colonies[ia][0], colonies[ia][1], colonies[ia][2], colonies[ia][3]
+        bx, by, bR, bH = colonies[ib][0], colonies[ib][1], colonies[ib][2], colonies[ib][3]
+        dirv = np.array([bx - ax, by - ay, 0.0])
+        dirv /= np.linalg.norm(dirv)
+        perp = np.array([-dirv[1], dirv[0], 0.0])
+        sx0 = ax + dirv[0] * aR * 0.50 + perp[0] * float(rng.uniform(-aR * 0.3, aR * 0.3))
+        sy0 = ay + dirv[1] * aR * 0.50 + perp[1] * float(rng.uniform(-aR * 0.3, aR * 0.3))
+        sx1 = bx - dirv[0] * bR * 0.50 + perp[0] * float(rng.uniform(-bR * 0.3, bR * 0.3))
+        sy1 = by - dirv[1] * bR * 0.50 + perp[1] * float(rng.uniform(-bR * 0.3, bR * 0.3))
+        p0 = np.array([sx0, sy0, float(_biofilm_substratum_z(sx0, sy0)) + aH * fa])
+        p1 = np.array([sx1, sy1, float(_biofilm_substratum_z(sx1, sy1)) + bH * fb])
+        d = p1 - p0
+        ctrl = [p0]
+        for k in (1, 2, 3, 4):
+            t = k / 5.0
+            wob = np.array([0.0, 0.0, arch * math.sin(math.pi * t)]) + perp * (float(rng.uniform(-1.6, 1.6)) * math.sin(math.pi * t))
+            ctrl.append(p0 + d * t + wob)
+        ctrl.append(p1)
+        radii = [rad * 1.35, rad * 1.05, rad * 0.85, rad * 0.72, rad * 0.55, rad * 0.32]
+        _biofilm_add_tube(strands, str_idx["eps_strand"], ctrl, radii, sides=7, samples=8)
+    for ci, (ccx, ccy, R, H, n_rods, phase) in enumerate(colonies):
+        for k in range(7):
+            a = float(rng.uniform(0.0, 2.0 * math.pi))
+            r0 = float(rng.uniform(0.15, 0.95)) * R
+            x0 = ccx + r0 * math.cos(a)
+            y0 = ccy + r0 * math.sin(a) * 0.9
+            z0 = float(_biofilm_substratum_z(x0, y0)) + H * float(rng.uniform(0.25, 0.72))
+            a2 = a + float(rng.uniform(0.6, 2.2)) * (1 if k % 2 else -1)
+            r1 = float(rng.uniform(0.15, 0.95)) * R
+            x1 = ccx + r1 * math.cos(a2)
+            y1 = ccy + r1 * math.sin(a2) * 0.9
+            z1 = float(_biofilm_substratum_z(x1, y1)) + H * float(rng.uniform(0.30, 0.85))
+            p0 = np.array([x0, y0, z0])
+            p1 = np.array([x1, y1, z1])
+            d = p1 - p0
+            lift = float(rng.uniform(1.5, 4.5))
+            ctrl = [p0, p0 + d * 0.33 + np.array([0, 0, lift]), p0 + d * 0.66 + np.array([0, 0, lift * 0.8]), p1]
+            rad = float(rng.uniform(0.22, 0.46))
+            radii = [rad * 1.25, rad, rad * 0.8, rad * 0.5]
+            _biofilm_add_tube(strands, str_idx["matrix"] if k % 2 else str_idx["eps_strand"], ctrl, radii, sides=6, samples=7)
+        for k in range(9):
+            a = float(rng.uniform(0.0, 2.0 * math.pi))
+            r0 = float(rng.uniform(0.1, 1.0)) * R
+            x0 = ccx + r0 * math.cos(a)
+            y0 = ccy + r0 * math.sin(a) * 0.9
+            z0 = float(_biofilm_substratum_z(x0, y0)) + H * float(rng.uniform(0.35, 0.95))
+            p0 = np.array([x0, y0, z0])
+            d = rng.normal(0.0, 3.2, 3)
+            d[2] = abs(d[2]) * 0.7 + 0.6
+            p1 = p0 + d
+            ctrl = [p0, p0 + d * 0.5 + np.array([0.0, 0.0, float(rng.uniform(0.4, 1.4))]), p1]
+            rad = float(rng.uniform(0.12, 0.20))
+            radii = [rad, rad * 0.8, rad * 0.45]
+            _biofilm_add_tube(strands, str_idx["eps_fibril"], ctrl, radii, sides=5, samples=6)
+    st_obj = strands.build("Biofilm_EPS_Strands", strand_mats, col_mat, root)
     st_obj["pf_inspect"] = "matrix"
+    st_obj["pf_provenance"] = "conceptual_eps_strands_fibrils_and_hydrated_bridges"
+    st_obj["pf_eps_tris"] = strands.tri_count()
 
-    # Polar flagella helices on ~14 rods and T4P filaments on ~30 rods
+    # ---- Flagella (warm, thick, long, helical) and type IV pili (cool, fine, short, polar) ---
     flag_items = []
     pilus_items = []
-    for idx in range(0, len(rod_poses), 8):
-        x, y, z, yaw, pitch, _ = rod_poses[idx]
-        # flagellum from one pole along rod axis direction (unit vector along local x after Rz*Ry)
-        cy_a, sy_a = math.cos(yaw), math.sin(yaw)
-        cp_a, sp_a = math.cos(pitch), math.sin(pitch)
-        ax_dir = np.array([cp_a * cy_a, cp_a * sy_a, -sp_a])
-        start = np.array([x, y, z]) + ax_dir * 10.2
-        pts = [start]
-        for j in range(1, 32):
-            t = j / 31.0
-            axial = t * 62.0
-            # helical phase around rod axis
-            side1 = np.array([-sy_a, cy_a, 0.0])
-            side2 = np.cross(ax_dir, side1)
-            ph = t * math.pi * 2.0 * 3.0
-            off = side1 * (1.5 * math.sin(ph)) + side2 * (1.5 * math.cos(ph) - 1.5)
-            p = start + ax_dir * axial + off
-            pts.append(p.tolist())
-        fv, ff = tube_arrays(pts, 0.075, sides=6, samples_per_seg=2)
-        flag_items.append((fv, ff))
+    for ci, (ccx, ccy, R, H, n_rods, phase) in enumerate(colonies):
+        cand = [k for k, p in enumerate(rod_poses) if p[5] == ci and p[2] > float(_biofilm_substratum_z(p[0], p[1])) + H * 0.35]
+        if not cand:
+            cand = [k for k, p in enumerate(rod_poses) if p[5] == ci]
+        for q in range(2):
+            k = cand[int((len(cand) * (q + 0.5) / 2.0 + float(rng.uniform(-2.0, 2.0))) % len(cand))]
+            x, y, z, axis, sx_s, _ = rod_poses[k]
+            start = np.array([x, y, z]) + axis * (10.0 * sx_s + 0.4)
+            ref = np.array([0.0, 0.0, 1.0]) if abs(axis[2]) < 0.9 else np.array([1.0, 0.0, 0.0])
+            side1 = np.cross(ref, axis)
+            side1 /= np.linalg.norm(side1)
+            side2 = np.cross(axis, side1)
+            L = float(rng.uniform(38.0, 52.0))
+            pts = [start.tolist()]
+            phase0 = ci * 1.3 + q * 0.7
+            for j in range(1, 34):
+                t = j / 33.0
+                axial = t * L
+                ph = t * math.pi * 2.0 * 2.6 + phase0
+                amp = 1.45 * math.sin(math.pi * min(1.0, 0.15 + t * 0.9)) + 0.25
+                off = side1 * (amp * math.sin(ph)) + side2 * (amp * (math.cos(ph) - 1.0))
+                # gentle settling bend so the filament arcs instead of projecting as a straight cable
+                p = start + axis * axial + off + np.array([0.0, 0.0, -0.0016 * axial * axial]) + np.array([0.06 * axial, 0.0, 0.0])
+                pts.append(p.tolist())
+            fv, ff = tube_arrays(pts, np.linspace(0.095, 0.055, len(pts)), sides=7, samples_per_seg=2)
+            flag_items.append((fv, ff))
 
-    for idx in range(0, len(rod_poses), 3):
-        x, y, z, yaw, pitch, _ = rod_poses[idx]
-        for side in (-1, 1):
-            ca = math.cos(yaw + side * 1.3); sa = math.sin(yaw + side * 1.3)
-            p0 = np.array([x, y, z]) + np.array([ca * 5.5, sa * 5.5, 2.0])
-            p1 = p0 + np.array([ca * 7.0, sa * 7.0, 4.0])
-            p2 = p1 + np.array([ca * 6.0, sa * 6.0 - 3.0, 3.0])
-            pv, pf = tube_arrays([p0, p1, p2], 0.05, sides=6, samples_per_seg=6)
-            pilus_items.append((pv, pf))
+        cand_p = [k for k, p in enumerate(rod_poses) if p[5] == ci and p[2] > float(_biofilm_substratum_z(p[0], p[1])) + H * 0.25]
+        if not cand_p:
+            cand_p = [k for k, p in enumerate(rod_poses) if p[5] == ci]
+        step = max(1, len(cand_p) // 5)
+        for k in cand_p[::step][:5]:
+            x, y, z, axis, sx_s, _ = rod_poses[k]
+            for pole in (-1.0, 1.0):
+                n_p = 2 if float(rng.uniform()) < 0.55 else 1
+                for q in range(n_p):
+                    base = np.array([x, y, z]) + axis * pole * (10.0 * sx_s + 0.1)
+                    radial = np.array([base[0] - ccx, base[1] - ccy, 0.0])
+                    rn = np.linalg.norm(radial)
+                    radial = radial / rn if rn > 1e-6 else np.array([1.0, 0.0, 0.0])
+                    d = axis * pole * 0.75 + radial * 0.45 + rng.normal(0.0, 0.42, 3)
+                    d[2] += 0.22
+                    d = d / (np.linalg.norm(d) or 1.0)
+                    L = float(rng.uniform(5.0, 12.5))
+                    pts = [base.tolist()]
+                    for j in range(1, 6):
+                        t = j / 5.0
+                        p = base + d * (L * t) + radial * (0.20 * L * t * t) + np.array([0.0, 0.0, 0.25 * L * t * t * (1.0 if q % 2 else -0.4)])
+                        pts.append(p.tolist())
+                    radii = [0.052, 0.050, 0.046, 0.040, 0.032, 0.022]
+                    pv, pf = tube_arrays(pts, radii, sides=6, samples_per_seg=6)
+                    pilus_items.append((pv, pf))
 
     fv_all, ff_all = _merge_vf(flag_items)
-    fl_obj = new_obj("Biofilm_Flagella", mesh_with_material_slots("Biofilm_Flagella_Mesh", fv_all, ff_all, [mats["flagellum"]], None), col_app, parent=bpy.data.objects["ZoneRoot_biofilm"])
+    fl_obj = new_obj("Biofilm_Flagella", mesh_with_material_slots("Biofilm_Flagella_Mesh", fv_all, ff_all, [mats["flagellum"]], None), col_app, parent=root)
     fl_obj["pf_inspect"] = "pili"
+    fl_obj["pf_provenance"] = "established_pseudomonas_polar_flagella_helical"
     pv_all, pf_all = _merge_vf(pilus_items)
-    pi_obj = new_obj("Biofilm_TypeIV_Pili", mesh_with_material_slots("Biofilm_Pili_Mesh", pv_all, pf_all, [mats["pilus"]], None), col_app, parent=bpy.data.objects["ZoneRoot_biofilm"])
+    pi_obj = new_obj("Biofilm_TypeIV_Pili", mesh_with_material_slots("Biofilm_Pili_Mesh", pv_all, pf_all, [mats["pilus"]], None), col_app, parent=root)
     pi_obj["pf_inspect"] = "pili"
+    pi_obj["pf_provenance"] = "established_pseudomonas_type_iv_pili_polar_fine_short"
 
-    return {"rods_per_colony": 24, "colonies": 5, "rod_length_units": 20.0, "rod_radius_units": 3.25, "eps_obj": eps_obj}
+    return {
+        "rods_per_colony": [len(c) for c in colony_rods],
+        "rods_total": len(rod_poses),
+        "colonies": 5,
+        "rod_length_units": 20.0,
+        "rod_radius_units": 3.25,
+        "eps_obj": eps_obj,
+        "eps_strands": st_obj,
+        "flagella": fl_obj,
+        "pili": pi_obj,
+    }
