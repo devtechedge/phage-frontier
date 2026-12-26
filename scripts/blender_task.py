@@ -385,7 +385,7 @@ KEY_OBJECTS = [
 # Per-view exposure compensation (EV) applied on top of the saved scene exposure (0.0).
 # Only used for views whose subject sits outside the light rig's focus (hover pose / far teaching cell).
 VIEW_EXPOSURE = {
-    "exploded_molecular": 0.15,
+    "exploded_molecular": 0.35,
     "teaching_lifecycle": 0.35,
 }
 
@@ -1169,7 +1169,11 @@ def _merge_render_manifest(manifest_path: pathlib.Path, new_entries: list, views
     existing = read_json(manifest_path) or {}
     entries = {}
     for e in existing.get("entries", []) if isinstance(existing.get("entries"), list) else []:
-        out_file = e.get("outputPath") or (str(REPO_ROOT / e.get("output", "")) if e.get("output") else "")
+        # Prefer repo-relative "output": "outputPath" in public manifests is sanitised to a
+        # "<REPO>\..." placeholder that is not a literal filesystem path, and using it here
+        # silently dropped all previously sanitised entries on the next partial render.
+        rel_out = e.get("output") or ""
+        out_file = str(REPO_ROOT / rel_out) if rel_out else str(e.get("outputPath") or "").replace("<REPO>", str(REPO_ROOT))
         if out_file and pathlib.Path(out_file).is_file():
             entries[e["id"]] = e
     for e in new_entries:
