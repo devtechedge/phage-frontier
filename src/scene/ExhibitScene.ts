@@ -473,11 +473,15 @@ export class ExhibitScene {
                    // Small web-only margin so the uppermost capsid half and the
                    // lowermost channel ring clear the fixed chrome on desktop.
                    position.sub(target).multiplyScalar(1.12).add(target);
-                   target.y += 0.9;
-                   position.y += 0.9;
+                   target.y -= 1.8;
+                   position.y -= 1.8;
                  } else if (key === "receptor_docking") {
                    target.y -= 0.15;
                    position.y -= 0.15;
+                 } else if (key === "envelope_cross_section") {
+                   // Lift the open cutaway and genome delivery coil clear of the bottom control dock.
+                   target.y -= 1.4;
+                   position.y -= 1.4;
                  } else if (key === "therapeutic_pathway") {
                    // The 54 mm hero lens fills a 16:9 plate edge to edge. On the web
                    // the inspector panel covers the right fifth of the canvas, so back
@@ -502,6 +506,13 @@ export class ExhibitScene {
                      // into the visible band between the masthead and the dock.
                      target.y -= 2.2;
                      position.y -= 2.2;
+                   } else if (key === "receptor_docking") {
+                     // On phones the control sheet covers the lower third. Back off a little more
+                     // and aim lower so the capsid and all six fibre tips clear the control sheet.
+                     const mobileDockFactor = Math.min(2.1, 1 + (1 - aspect) * 1.6);
+                     position.sub(target).multiplyScalar(mobileDockFactor / factor).add(target);
+                     target.y -= 5.5;
+                     position.y -= 5.5;
                    }
                  }
                  return { position, target, fov: fovFromLens(spec.lensMm) };

@@ -26,7 +26,8 @@
  * so that the node's orientation matches the Blender scene exactly.
  */
 import * as THREE from "three";
-import { blenderToThree } from "../content/spec";
+import { blenderToThree, SCENE_SPEC } from "../content/spec";
+import { computeDockingState } from "../sim/kinematics";
 import type { DockingVisualState } from "./types";
 
 const CHANGE_OF_BASIS = new THREE.Quaternion().setFromRotationMatrix(
@@ -35,21 +36,32 @@ const CHANGE_OF_BASIS = new THREE.Quaternion().setFromRotationMatrix(
 const CHANGE_OF_BASIS_INV = CHANGE_OF_BASIS.clone().invert();
 
 /**
- * Blender explode offsets (Blender local deltas from model_luz19.py), converted
- * to glTF deltas: Blender (dx, dy, dz) -> glTF (dx, dz, -dy).
+ * Shared Blender explode offsets (shared/scene_spec.json luz19.explodeLocal.offsetsBl),
+ * also driven per-subunit in blender/model_luz19.py. Converted to glTF local deltas:
+ * Blender (dx, dy, dz) -> glTF (dx, dz, -dy).
  */
-const EXPLODE_OFFSETS_GLTF: Record<string, [number, number, number]> = {
-  mcp: [6.5, -12, 0],
-  gp48: [6.5, -12, 0],
-  gp47: [6.5, -12, 0],
-  core_scaffold_gp35: [0, 3.2, 0],
-  core_middle_gp36: [0, 5.2, 0],
-  core_cap_gp37: [0, 7.2, 0],
-  adaptor_gp33: [0, 8, 0],
-  nozzle_gp34: [0, 14, 0],
-  crown_gp38: [0, 14, 0],
-  channel_gp29: [0, 14, 0],
-};
+const EXPLODE_LOCAL = SCENE_SPEC.luz19.explodeLocal;
+const EXPLODE_OFFSETS_GLTF: Record<string, [number, number, number]> = Object.fromEntries(
+  Object.entries(EXPLODE_LOCAL?.offsetsBl ?? {}).map(([key, v]) => [key, blenderToThree(v)]),
+);
+
+/** Canonical lifted, upright root pose reached at explodeFactor = 1 (matches Blender dock_u = 1 + rootLiftWorldZ). */
+function computeExplodeRootPose(): { position: THREE.Vector3; quaternion: THREE.Quaternion } {
+  const refU = EXPLODE_LOCAL?.rootReferenceDockU ?? 1.0;
+  const liftZ = EXPLODE_LOCAL?.rootLiftWorldZ ?? 0.0;
+  const ref = computeDockingState(refU, true, 0.35, false);
+  const originBl: [number, number, number] = [
+    ref.originLocal[0],
+    ref.originLocal[1],
+    ref.originLocal[2] + liftZ,
+  ];
+  const euler = ref.rotEulerLocal;
+  const qBl = new THREE.Quaternion().setFromEuler(new THREE.Euler(euler[0], euler[1], euler[2], "XYZ"));
+  const qWorld = CHANGE_OF_BASIS.clone().multiply(qBl).multiply(CHANGE_OF_BASIS_INV);
+  return { position: new THREE.Vector3(...blenderToThree(originBl)), quaternion: qWorld };
+}
+
+const EXPLODE_ROOT_POSE = computeExplodeRootPose();
 
 const NON_EXPLODED_CATEGORIES = new Set(["luz19_root", "core_channel_formed"]);
 
@@ -305,23 +317,42 @@ export class DockingController {
 
   /** Per-frame easing of the exploded view. */
   update(dtSeconds: number): void {
-    if (this.explodeNodes.length === 0) return;
+    if (this.explodeNodes.length === 0 && this.explodeFactor === 0 && this.explodeTarget === 0) return;
     if (Math.abs(this.explodeFactor - this.explodeTarget) < 0.0005) {
       if (this.explodeFactor !== this.explodeTarget) {
         this.explodeFactor = this.explodeTarget;
         this.applyExplode();
+        if (this.state) this.applyVisuals();
       }
       return;
     }
     const alpha = 1 - Math.exp(-Math.max(0, dtSeconds) * 7);
     this.explodeFactor += (this.explodeTarget - this.explodeFactor) * alpha;
     this.applyExplode();
+    if (this.state) this.applyVisuals();
+  }
+
+  /** Snap the exploded factor immediately (used by deterministic screenshot/test hooks). */
+  snapExplodedImmediate(): void {
+    this.explodeFactor = this.explodeTarget;
+    this.applyExplode();
+    if (this.state) this.applyVisuals();
   }
 
   /** Apply a full docking state to the virion, genome, core channel and fibres. */
   apply(state: DockingVisualState): void {
     this.state = state;
     this.resistance = state.resistance;
+    this.applyVisuals();
+  }
+
+  private applyVisuals(): void {
+    const state = this.state;
+    if (!state) return;
+    // Weight of exploded assembly override (0 = exact docking state, 1 = canonical exploded assembly).
+    // Mirrors the (1-e) terms in the Blender simple-expression drivers in model_luz19.py.
+    const e = clamp01(this.explodeFactor);
+    const eInv = 1 - e;
 
     if (this.root) {
       const originBl = readVec3(state.originLocal) ?? [0, 0, 0];
@@ -330,12 +361,16 @@ export class DockingController {
       const euler = new THREE.Euler(eulerBl[0], eulerBl[1], eulerBl[2], "XYZ");
       const quaternionBl = new THREE.Quaternion().setFromEuler(euler);
       const quaternionWorld = CHANGE_OF_BASIS.clone().multiply(quaternionBl).multiply(CHANGE_OF_BASIS_INV);
-
+      if (e > 0) {
+        positionWorld.lerp(EXPLODE_ROOT_POSE.position, e);
+        quaternionWorld.slerp(EXPLODE_ROOT_POSE.quaternion, e);
+      }
       this.setWorldTransform(this.root, positionWorld, quaternionWorld);
     }
 
-    // Genome: packed coil condenses while the delivery path grows through the channel.
-    const genome = clamp01(state.sGenome);
+    // Genome: packed coil condenses while the delivery path grows through the channel;
+    // in exploded view (e -> 1) genome stays packed inside the lifted capsid interior and delivery retracts.
+    const genome = clamp01(state.sGenome) * eInv;
     if (this.dnaPacked) {
       const scale = 1 - 0.6 * genome;
       this.dnaPacked.scale.setScalar(Math.max(0.35, scale));
@@ -348,16 +383,16 @@ export class DockingController {
     }
 
     // Ejected core channel (matches rig_controls: scale Z = s, scale X/Y = s * 2.5, in glTF: Y = s).
+    const channel = clamp01(state.sChannel) * eInv;
     if (this.coreChannel) {
-      const channel = clamp01(state.sChannel);
       this.coreChannel.visible = channel > 0.004;
       const radial = Math.max(0.03, Math.min(1, channel * 2.5));
       this.coreChannel.scale.set(radial, Math.max(0.03, channel), radial);
     }
 
-    // Fibre shape keys: Bind_Pilus = sBind * (1 - driftAway), Miss_Unbound = driftAway.
-    const bindValue = clamp01(state.sBind) * (1 - clamp01(state.driftAway));
-    const missValue = clamp01(state.driftAway);
+    // Fibre shape keys: Bind_Pilus = sBind * (1 - driftAway) * (1 - e), Miss_Unbound = driftAway * (1 - e).
+    const bindValue = clamp01(state.sBind) * (1 - clamp01(state.driftAway)) * eInv;
+    const missValue = clamp01(state.driftAway) * eInv;
     for (const fibre of this.fibres) {
       fibre.traverse((mesh) => {
         const m = mesh as THREE.Mesh;

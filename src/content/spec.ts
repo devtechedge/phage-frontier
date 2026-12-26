@@ -85,6 +85,11 @@ export interface SceneSpec {
     fibresCount: number;
     capsidOuterDiameterApproxNm: number;
     tailAssemblyFromAdaptorStartToTipNm: number;
+    explodeLocal?: {
+      rootLiftWorldZ: number;
+      rootReferenceDockU: number;
+      offsetsBl: Record<string, [number, number, number]>;
+    };
   };
   cameras: CameraSpec[];
   inspectionItems: InspectionItem[];
@@ -292,7 +297,7 @@ export interface CameraBeat {
 export const CAMERA_BEATS: Record<string, CameraBeat> = {
   phage_portrait: { u: 0.48, range: [0.3, 0.72] },
   receptor_docking: { u: 0.56, range: [0.25, 0.85] },
-  envelope_cross_section: { u: 0.9, range: [0.78, 1.0] },
+  envelope_cross_section: { u: 1.0, range: [0.78, 1.0] },
   exploded_molecular: { u: 0.0, range: [0.0, 0.14] },
 };
 
