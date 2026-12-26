@@ -385,3 +385,28 @@ contains local path strings.
 - `final_acceptance.md` records what changed after that review, a fresh
   reviewer's inspection of the final files (blend `57ae597c...`) and the final
   accept / do-not-accept decision with remaining limitations.
+
+
+## Cycle 8 - post-merge closeout: cross-section visibility, ordered explode, scale overlays and mobile docking (26 December 2026)
+
+**Context:** PR #1 merged `refine/phage-frontier-visual-quality` into `main` (`b424b22`, CI run `51833357658` green, production deployed). Section 4/6 of `final_acceptance.md` still listed four concrete visual defects. This cycle addressed them directly on `main` without changing LUZ19 stoichiometry, atom positions or docking kinematics.
+
+**Critique of merged baseline (`57ae597c`, inspected from actual PNGs):**
+- `envelope_cross_section`: a ribosome sphere sat over the `20 nm` label and right tick; secretin rings and pilus bases sat inside the removed membrane wedge (floating over the cut face); opaque cytoplasm solid fill hid the core channel and delivered genome inside the cell.
+- `exploded_molecular`: hover pose with tilted yaw and nozzle-down tail offsets dropped core groups toward the bacterium dome, left fibres stranded mid-stack, and rendered dark and narrow with capsid as a crumbly crescent.
+- Web `12-mobile-docking`: virion capsid visible but lowest fibre tips hidden behind the mobile control sheet. Web `06-exploded-molecular` also let the fibre crown overlap the bottom dock.
+- Scale bars over light cut tissue had low white-on-cream contrast.
+
+**Changes and revision evidence (inspected from re-rendered PNGs and browser captures):**
+
+| View | Before (Cycle 8 baseline copy) | After (new build) | What changed in pixels |
+|---|---|---|---|
+| Envelope cross-section (hero) | `renders/before/closeout_hero_envelope_cross_section.png` | `renders/hero/envelope_cross_section.png` | Scale label clean on dark charcoal plate; intact OM under nozzle; no floating pore rings or stray spheres; yellow genome coil clearly delivered into cytoplasm. |
+| Exploded LUZ19 (hero) | `renders/before/closeout_hero_exploded_molecular.png` | `renders/hero/exploded_molecular.png` | Ordered diagonal stack (cutaway capsid -> packed DNA spool -> cap/middle/scaffold core rings -> portal -> adaptor -> nozzle + splayed fibre crown) lifted clear of bacterium, brighter and well framed. |
+| Receptor docking (hero) | `renders/before/closeout_hero_receptor_docking.png` | `renders/hero/receptor_docking.png` | Pores and pili rooted on kept membrane, scale bar crisp on backing plate, capsid and six fibres intact. |
+| Mobile receptor docking (web) | `renders/before/closeout_mobile_12_docking.png` | `docs/screenshots/12-mobile-docking.png` | Capsid and all six fibre tips sit above the control sheet (`u=0.62`), verified in full 390x844 capture. |
+| Exploded / cross-section (web) | `renders/before/` baseline from prior captures | `docs/screenshots/06-exploded-molecular.png`, `docs/screenshots/05-envelope-cross-section.png` | Web explode uses shared offsets and root lift and packs genome; fibre crown clears bottom dock; web cross-section at `u=1.0` shows full genome coil above dock. |
+
+**Quantitative verification:** Blender 52/52 validation checks pass; 195/195 unit tests pass (2 new explode parity tests); 5/5 GLBs load from `.glb` (`molecular` 2,740,684 tris); E2E 22 passed + 2 project skips in 45.2 s idle; preview `verify-production` `ok: true` with 0 console/page/request errors; 20 film keyframes (19 distinct, non-blank) encoded to MP4/WebM.
+
+**Still honest limits:** channel segment inside membrane thickness is partly foreshortened behind the kept cut rim; capsid remains a heavy-atom-derived metaball surface (not atomic lattice); biofilm and teaching cell remain stylised schematics; historical git commits before this pass are not rewritten.

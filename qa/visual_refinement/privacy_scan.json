@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "tool": "qa/visual_refinement/privacy_scan.py",
-  "generatedAt": "2026-12-26T00:20:10+05:30",
+  "generatedAt": "2026-12-26T08:52:33+05:30",
   "repository": {
     "name": "phage-frontier",
-    "branch": "refine/phage-frontier-visual-quality",
-    "headCommit": "3a089a51444270473e4420662ea5dcc06f4bfe82",
-    "headCommitShort": "3a089a5",
-    "branchUpstream": "origin/refine/phage-frontier-visual-quality",
-    "workingTreeModifiedTracked": 0,
+    "branch": "main",
+    "headCommit": "b4b28f8b6ae5da935224a416da98411556cc9767",
+    "headCommitShort": "b4b28f8",
+    "branchUpstream": "origin/main",
+    "workingTreeModifiedTracked": 85,
     "untrackedCount": 0
   },
   "scope": {
@@ -17,10 +17,10 @@
       "untracked files (listed separately under untrackedAdvisory)",
       "git history (reported separately under history; not rewritten)"
     ],
-    "trackedFiles": 486,
-    "scannedFiles": 486,
-    "textFiles": 331,
-    "binaryFiles": 155,
+    "trackedFiles": 500,
+    "scannedFiles": 500,
+    "textFiles": 341,
+    "binaryFiles": 159,
     "missingTrackedFiles": []
   },
   "identityTokens": {
@@ -149,8 +149,8 @@
     {
       "path": "docs/QA.md",
       "binary": false,
-      "bytes": 22618,
-      "sha256": "9eb586e823a7d3b99a728b2eb892fde46215e44b2afe616f376f47e19a3a657f",
+      "bytes": 24875,
+      "sha256": "948498741772aca9fc1037ede8f88eb1af9ed7b684d1dcfc295c4f8124d8717f",
       "hitCount": 2,
       "linesWithHits": 2,
       "families": {
@@ -161,14 +161,14 @@
       },
       "hits": [
         {
-          "line": 316,
+          "line": 326,
           "family": "credential_name_reference",
           "kind": "reference",
           "matchCount": 1,
           "maskedHint": "VERCEL_**** (name only, no value)"
         },
         {
-          "line": 336,
+          "line": 346,
           "family": "credential_name_reference",
           "kind": "reference",
           "matchCount": 1,
@@ -183,8 +183,8 @@
     {
       "path": "qa/visual_refinement/final_acceptance.md",
       "binary": false,
-      "bytes": 14588,
-      "sha256": "2f82ee2850ac80e95c60af545adea0da0c4060d1e0750f938729b6875ccd68c7",
+      "bytes": 17352,
+      "sha256": "bf1f95ac99c33f78239c0d12dbe8c62897e47175873ae32dc617cb41725f165d",
       "hitCount": 1,
       "linesWithHits": 1,
       "families": {
@@ -195,7 +195,7 @@
       },
       "hits": [
         {
-          "line": 55,
+          "line": 57,
           "family": "credential_name_reference",
           "kind": "reference",
           "matchCount": 1,
@@ -244,7 +244,7 @@
       "path": "qa/blender_logs/",
       "label": "Blender validation/build/export/render logs (directory)",
       "directory": true,
-      "trackedFiles": 160,
+      "trackedFiles": 168,
       "filesWithHits": 0,
       "hits": 0,
       "linesWithHits": 0,
@@ -400,7 +400,7 @@
       "path": "renders/",
       "label": "Final render plates (directory, PNG metadata)",
       "directory": true,
-      "trackedFiles": 34,
+      "trackedFiles": 38,
       "filesWithHits": 0,
       "hits": 0,
       "linesWithHits": 0,
@@ -411,17 +411,22 @@
   "history": {
     "enabled": true,
     "method": "git log --all -S <token> (pickaxe: commits that change the occurrence count of the token)",
-    "commitsInAllRefs": 89,
+    "commitsInAllRefs": 183,
     "historyRewritten": false,
     "sensitivePathStringsInEarlierCommits": true,
     "tokens": [
       {
         "label": "local profile name",
         "tokenMasked": "D****** M*****",
-        "matchingCommits": 7,
+        "matchingCommits": 14,
         "commits": [
           {
             "hash": "f3636162abb3",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
+          {
+            "hash": "a66720464597",
             "date": "2026-12-26",
             "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
           },
@@ -431,7 +436,17 @@
             "subject": "feat(qa): add 15 final production screenshots including light theme"
           },
           {
+            "hash": "0188c1005b59",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add 15 final production screenshots including light theme"
+          },
+          {
             "hash": "7e256c88f595",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add final production screenshots and storyboard film"
+          },
+          {
+            "hash": "2fd552415012",
             "date": "2026-12-25",
             "subject": "feat(qa): add final production screenshots and storyboard film"
           },
@@ -441,7 +456,17 @@
             "subject": "feat(qa): record final Blender validation, timings and critique notes"
           },
           {
+            "hash": "fd4f7edca290",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
             "hash": "ac2be95bd072",
+            "date": "2026-12-25",
+            "subject": "feat(renders): add final Cycles hero and standard plates"
+          },
+          {
+            "hash": "3601cea84438",
             "date": "2026-12-25",
             "subject": "feat(renders): add final Cycles hero and standard plates"
           },
@@ -451,7 +476,17 @@
             "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
           },
           {
+            "hash": "2560329cb422",
+            "date": "2026-12-24",
+            "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
+          },
+          {
             "hash": "0abf21abd894",
+            "date": "2026-12-24",
+            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
+          },
+          {
+            "hash": "174c20396adf",
             "date": "2026-12-24",
             "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
           }
@@ -466,10 +501,15 @@
       {
         "label": "workspace folder name",
         "tokenMasked": "W******** A***",
-        "matchingCommits": 10,
+        "matchingCommits": 20,
         "commits": [
           {
             "hash": "c781ff0ffee0",
+            "date": "2026-12-26",
+            "subject": "docs: update QA, architecture and README for the visual refinement"
+          },
+          {
+            "hash": "12b9ff74c24a",
             "date": "2026-12-26",
             "subject": "docs: update QA, architecture and README for the visual refinement"
           },
@@ -479,7 +519,17 @@
             "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
           },
           {
+            "hash": "a66720464597",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
+          {
             "hash": "ec0ac26d882d",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add 15 final production screenshots including light theme"
+          },
+          {
+            "hash": "0188c1005b59",
             "date": "2026-12-25",
             "subject": "feat(qa): add 15 final production screenshots including light theme"
           },
@@ -489,7 +539,17 @@
             "subject": "docs: add README and final QA report"
           },
           {
+            "hash": "f71c38555ff6",
+            "date": "2026-12-25",
+            "subject": "docs: add README and final QA report"
+          },
+          {
             "hash": "77b1c8996bb6",
+            "date": "2026-12-25",
+            "subject": "feat(qa): verify production deployment and record E2E evidence"
+          },
+          {
+            "hash": "5cad64c7cbb1",
             "date": "2026-12-25",
             "subject": "feat(qa): verify production deployment and record E2E evidence"
           },
@@ -499,71 +559,7 @@
             "subject": "feat(qa): add final production screenshots and storyboard film"
           },
           {
-            "hash": "07a7c4588b20",
-            "date": "2026-12-25",
-            "subject": "feat(qa): record final Blender validation, timings and critique notes"
-          },
-          {
-            "hash": "ac2be95bd072",
-            "date": "2026-12-25",
-            "subject": "feat(renders): add final Cycles hero and standard plates"
-          },
-          {
-            "hash": "ca52469e7b55",
-            "date": "2026-12-24",
-            "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
-          },
-          {
-            "hash": "0abf21abd894",
-            "date": "2026-12-24",
-            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
-          }
-        ]
-      },
-      {
-        "label": "generic profile prefix (backslash)",
-        "tokenMasked": "<HOME>/<PROFILE>",
-        "matchingCommits": 4,
-        "commits": [
-          {
-            "hash": "f3636162abb3",
-            "date": "2026-12-26",
-            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
-          },
-          {
-            "hash": "07a7c4588b20",
-            "date": "2026-12-25",
-            "subject": "feat(qa): record final Blender validation, timings and critique notes"
-          },
-          {
-            "hash": "ac2be95bd072",
-            "date": "2026-12-25",
-            "subject": "feat(renders): add final Cycles hero and standard plates"
-          },
-          {
-            "hash": "0abf21abd894",
-            "date": "2026-12-24",
-            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
-          }
-        ]
-      },
-      {
-        "label": "generic profile prefix (JSON-escaped)",
-        "tokenMasked": "<HOME>/<PROFILE>",
-        "matchingCommits": 5,
-        "commits": [
-          {
-            "hash": "f3636162abb3",
-            "date": "2026-12-26",
-            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
-          },
-          {
-            "hash": "ec0ac26d882d",
-            "date": "2026-12-25",
-            "subject": "feat(qa): add 15 final production screenshots including light theme"
-          },
-          {
-            "hash": "7e256c88f595",
+            "hash": "2fd552415012",
             "date": "2026-12-25",
             "subject": "feat(qa): add final production screenshots and storyboard film"
           },
@@ -573,7 +569,141 @@
             "subject": "feat(qa): record final Blender validation, timings and critique notes"
           },
           {
+            "hash": "fd4f7edca290",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "ac2be95bd072",
+            "date": "2026-12-25",
+            "subject": "feat(renders): add final Cycles hero and standard plates"
+          },
+          {
+            "hash": "3601cea84438",
+            "date": "2026-12-25",
+            "subject": "feat(renders): add final Cycles hero and standard plates"
+          },
+          {
             "hash": "ca52469e7b55",
+            "date": "2026-12-24",
+            "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
+          },
+          {
+            "hash": "2560329cb422",
+            "date": "2026-12-24",
+            "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
+          },
+          {
+            "hash": "0abf21abd894",
+            "date": "2026-12-24",
+            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
+          },
+          {
+            "hash": "174c20396adf",
+            "date": "2026-12-24",
+            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
+          }
+        ]
+      },
+      {
+        "label": "generic profile prefix (backslash)",
+        "tokenMasked": "<HOME>/<PROFILE>",
+        "matchingCommits": 8,
+        "commits": [
+          {
+            "hash": "f3636162abb3",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
+          {
+            "hash": "a66720464597",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
+          {
+            "hash": "07a7c4588b20",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "fd4f7edca290",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "ac2be95bd072",
+            "date": "2026-12-25",
+            "subject": "feat(renders): add final Cycles hero and standard plates"
+          },
+          {
+            "hash": "3601cea84438",
+            "date": "2026-12-25",
+            "subject": "feat(renders): add final Cycles hero and standard plates"
+          },
+          {
+            "hash": "0abf21abd894",
+            "date": "2026-12-24",
+            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
+          },
+          {
+            "hash": "174c20396adf",
+            "date": "2026-12-24",
+            "subject": "qa: record measured Blender 5.3.1 ARM64 benchmark, devices and Vulkan failure"
+          }
+        ]
+      },
+      {
+        "label": "generic profile prefix (JSON-escaped)",
+        "tokenMasked": "<HOME>/<PROFILE>",
+        "matchingCommits": 10,
+        "commits": [
+          {
+            "hash": "f3636162abb3",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
+          {
+            "hash": "a66720464597",
+            "date": "2026-12-26",
+            "subject": "feat(qa): final renders, captures, film, manifests and refinement evidence"
+          },
+          {
+            "hash": "ec0ac26d882d",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add 15 final production screenshots including light theme"
+          },
+          {
+            "hash": "0188c1005b59",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add 15 final production screenshots including light theme"
+          },
+          {
+            "hash": "7e256c88f595",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add final production screenshots and storyboard film"
+          },
+          {
+            "hash": "2fd552415012",
+            "date": "2026-12-25",
+            "subject": "feat(qa): add final production screenshots and storyboard film"
+          },
+          {
+            "hash": "07a7c4588b20",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "fd4f7edca290",
+            "date": "2026-12-25",
+            "subject": "feat(qa): record final Blender validation, timings and critique notes"
+          },
+          {
+            "hash": "ca52469e7b55",
+            "date": "2026-12-24",
+            "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
+          },
+          {
+            "hash": "2560329cb422",
             "date": "2026-12-24",
             "subject": "feat(kinematics): add Langmuir-gated LUZ19 docking model with cross-runtime constants and golden states"
           }

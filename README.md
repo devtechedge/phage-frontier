@@ -47,9 +47,12 @@ More captures: `docs/screenshots/02-biofilm-surface.png`,
 A 20-second storyboard film is in `animation/phage_frontier_film.mp4` and
 `.webm`.
 
-> The screenshots and film on this branch were captured from the local
-> production build of `refine/phage-frontier-visual-quality`. The live
-> deployment still serves `main` until that branch is reviewed and merged.
+> The visual refinement branch `refine/phage-frontier-visual-quality` was
+> merged into `main` (PR #1, merge commit `b424b22`, CI green) and is live at
+> `https://phage-frontier.vercel.app`. The screenshots and film in this folder
+> were captured from the local production build of the matching source; a
+> post-merge closeout pass on `main` further refined the envelope cross-section,
+> exploded view, scale-bar legibility and mobile receptor-docking framing.
 
 ---
 
@@ -98,10 +101,10 @@ A 20-second storyboard film is in `animation/phage_frontier_film.mp4` and
 |---|---|
 | Frontend | Vite 7.3.8, strict TypeScript 5.9, Three.js 0.186 `WebGLRenderer`, no UI framework |
 | 3D source | Blender 5.3.1 native ARM64, procedural `bpy`, Cycles CPU + OpenImageDenoise |
-| 3D assets | Five zone-local GLBs: 4,390,612 triangles, 49,976,428 bytes, hashed manifest |
+| 3D assets | Five zone-local GLBs: 4,389,484 triangles, 49,976,608 bytes, hashed manifest |
 | Science data | CC0 RCSB PDB structures `9S9B`, `9SYS`, `9S5J`, `28SD`, `9SFD`, `9SFN`, `9S0Y`; GenBank `NC_010326.1` |
 | Simulation | Pure deterministic TypeScript; 56 golden LUZ19 docking states; separate lytic-cycle weights |
-| Tests | Vitest 4 (193 unit tests) and Playwright (24 desktop/mobile tests, 22 run + 2 project skips) |
+| Tests | Vitest 4 (195 unit tests) and Playwright (24 desktop/mobile tests, 22 run + 2 project skips) |
 | Hosting | Vercel static deployment, project `devtechedge1/phage-frontier` |
 | CI | GitHub Actions, Ubuntu 24.04, Node 22, Bun 1.4.4, software-WebGL smoke subset |
 

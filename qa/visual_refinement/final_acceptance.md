@@ -1,5 +1,7 @@
 # Final Acceptance Report - THE PHAGE FRONTIER Visual Refinement
 
+> **Post-merge status note (26 Dec 2026):** PR #1 has since been merged into `main` (`b424b22`, CI run `51833357658` success) and deployed. A post-merge closeout pass on `main` updated the blend SHA and verification numbers - see the Post-Merge Closeout Addendum at the end of this file.
+
 - **Branch:** `refine/phage-frontier-visual-quality` (base `main` = `6a0f6aa`),
   pushed to `origin`. Commits: `669f0ce` (scene), `db14416` (web), `c57c61e`
   (science), `f363616` (qa), `c781ff0` (docs). A final docs-only commit records
@@ -151,3 +153,16 @@ measurably better than baseline across all eight views, and every deterministic
 gate (validation, tests, build, E2E, manifest, render-manifest, privacy) passes
 against the final artefacts. It is **not** a claim of photorealistic
 perfection, and it is **not** merged into `main`.
+
+
+---
+
+## Post-Merge Closeout Addendum (2026-12-26)
+
+- PR #1 was merged by the owner into `main` at `2026-12-25T19:02:16Z` (merge commit `b424b22`); `main` CI run `51833357658` completed with `conclusion: success`. Production `https://phage-frontier.vercel.app` serves the merged build. Section 1 and Section 7's "not merged" lines above are preserved as the point-in-time verdict of the branch review.
+- A closeout pass directly on `main` addressed the specific documented defects rather than leaving them open: scale-label sphere overlap, floating pore machines in the cut wedge, hidden genome delivery, dark/narrow misordered exploded stack, web fibre crown under bottom dock and mobile receptor docking fibre tips behind the control sheet.
+- New canonical `.blend` SHA-256 `f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0` (53,124,583 bytes); Blender validation 52/52 (`ok: true`); all 16 hero/standard plates re-rendered from that exact SHA (`blendSha256` single value across `qa/render_manifest.json`, 16/16 `ok: true`, byte sizes reconciled after metadata strip); mucosa close-up also re-rendered from it.
+- GLB export: `f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0` matches blend; 5/5 zones, 49,976,608 bytes, 4,389,484 triangles; manifest validator passed.
+- Web: shared `luz19.explodeLocal` offsets and root lift with `(1-e)` channel/genome/morph gating, mobile receptor-docking framing pull-back and vertical offset, `envelope_cross_section` beat and capture state at `u=1.0`. Typecheck exit 0; unit tests 195/195 (7 files); production build clean; E2E 22 passed + 2 explained skips in 45.2 s idle; local preview verification `ok: true` with 0 errors and 0 outside-origin requests; all 15 screenshots and 20-frame film refreshed and re-encoded.
+- Disposition of the earlier Section 6 items: item 2 (`envelope_cross_section` scale label overlap) **resolved**; item 4 mobile `12-mobile-docking` fibre occlusion **resolved** (desktop inspector overlay remains by layout design, with subject framing kept clear of it); item 3 `receptor_docking` binding interface is improved on membrane/pore consistency and framing but still a medium macro view rather than an atomic contact zoom; item 1, 5, 6 (stylised surfaces, web material approximations, non-MSMS surface) remain honest limits; item 7 (unrewritten git history) unchanged.
+- Historical text above this addendum is left unchanged; all paths in this addendum are repo-relative.

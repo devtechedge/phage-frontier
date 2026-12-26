@@ -1,8 +1,8 @@
 # Public privacy scan
 
-- Generated: `2026-12-26T00:20:10+05:30` by `qa/visual_refinement/privacy_scan.py`
-- Repository snapshot: branch `refine/phage-frontier-visual-quality`, HEAD `3a089a5`, 0 modified tracked file(s), 0 untracked file(s)
-- Scope: **486 of 486 tracked files** scanned from `git ls-files -z` (331 text, 155 binary). Untracked files are advisory only.
+- Generated: `2026-12-26T08:52:33+05:30` by `qa/visual_refinement/privacy_scan.py`
+- Repository snapshot: branch `main`, HEAD `b4b28f8`, 85 modified tracked file(s), 0 untracked file(s)
+- Scope: **500 of 500 tracked files** scanned from `git ls-files -z` (341 text, 159 binary). Untracked files are advisory only.
 - Machine-readable result: `qa/visual_refinement/privacy_scan.json`
 
 ## Verdict
@@ -59,7 +59,7 @@ Mapping dry run on the 0 text files marked `sanitize`: 0 replacements, 0 residua
 |---|---|---:|---:|---|---|
 | `qa/export_manifest.json` (Blender export manifest) | yes | 0 | 0 | - | none |
 | `qa/render_manifest.json` (Render manifest) | yes | 0 | 0 | - | none |
-| `qa/blender_logs/` (Blender validation/build/export/render logs (directory)) | 160 files | 0 | 0 files with hits | - | none |
+| `qa/blender_logs/` (Blender validation/build/export/render logs (directory)) | 168 files | 0 | 0 files with hits | - | none |
 | `public/assets/manifest.json` (Public asset manifest) | yes | 0 | 0 | - | none |
 | `qa/build_summary.json` (Blender build summary) | yes | 0 | 0 | - | none |
 | `docs/QA.md` (QA report) | yes | 2 | 2 | credential_name_reference 2 | reference_only |
@@ -73,7 +73,7 @@ Mapping dry run on the 0 text files marked `sanitize`: 0 replacements, 0 residua
 | `qa/standard_render_batch3.log` (Standard render batch log 3) | yes | 0 | 0 | - | none |
 | `qa/vercel_deploy.log` (Vercel deploy log) | yes | 0 | 0 | - | none |
 | `qa/vercel_deploy_final.log` (Vercel deploy final log) | yes | 0 | 0 | - | none |
-| `renders/` (Final render plates (directory, PNG metadata)) | 34 files | 0 | 0 files with hits | - | none |
+| `renders/` (Final render plates (directory, PNG metadata)) | 38 files | 0 | 0 files with hits | - | none |
 
 ## Binary files with embedded paths
 
@@ -81,15 +81,15 @@ None.
 
 ## Earlier commits (history not rewritten)
 
-Method: git log --all -S <token> (pickaxe: commits that change the occurrence count of the token). Commits across all refs: 89.
+Method: git log --all -S <token> (pickaxe: commits that change the occurrence count of the token). Commits across all refs: 183.
 
 | Token | Matching commits | Earliest | Latest |
 |---|---:|---|---|
-| local profile name (`D****** M*****`) | 7 | 0abf21abd894 2026-12-24 | f3636162abb3 2026-12-26 |
+| local profile name (`D****** M*****`) | 14 | 174c20396adf 2026-12-24 | f3636162abb3 2026-12-26 |
 | short profile alias (`D*****~1`) | 0 | - | - |
-| workspace folder name (`W******** A***`) | 10 | 0abf21abd894 2026-12-24 | c781ff0ffee0 2026-12-26 |
-| generic profile prefix (backslash) (`<HOME>/<PROFILE>`) | 4 | 0abf21abd894 2026-12-24 | f3636162abb3 2026-12-26 |
-| generic profile prefix (JSON-escaped) (`<HOME>/<PROFILE>`) | 5 | ca52469e7b55 2026-12-24 | f3636162abb3 2026-12-26 |
+| workspace folder name (`W******** A***`) | 20 | 174c20396adf 2026-12-24 | c781ff0ffee0 2026-12-26 |
+| generic profile prefix (backslash) (`<HOME>/<PROFILE>`) | 8 | 174c20396adf 2026-12-24 | f3636162abb3 2026-12-26 |
+| generic profile prefix (JSON-escaped) (`<HOME>/<PROFILE>`) | 10 | 2560329cb422 2026-12-24 | f3636162abb3 2026-12-26 |
 
 **Conclusion:** Sensitive path strings remain in earlier commits; history was not rewritten. The current working tree is the surface to sanitise.
 

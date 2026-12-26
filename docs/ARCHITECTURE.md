@@ -69,6 +69,30 @@ collection; all 780 capsid subunits and the tail proteins instance those
 prototypes. The saved timeline has camera markers at frames 1, 49, 97, 129,
 177 and 241, with `dock_u` and `lytic_u` F-curves.
 
+Exploded-view offsets come from one shared block,
+`shared/scene_spec.json` `luz19.explodeLocal` (`offsetsBl` per protein group plus
+`dna_packed` and `fibres`, `rootLiftWorldZ`, `rootReferenceDockU`). Blender
+`model_luz19.py` applies them per subunit through simple-expression `location`
+drivers, lifts `LUZ19_Root` by `rootLiftWorldZ * e` and multiplies channel and
+delivery growth and fibre morph influences by `(1 - e)`. Web
+`DockingController` reads the same `offsetsBl` through `blenderToThree` onto the
+top-level `Grp_*`, fibre and `dna_packed` nodes and blends root pose, genome,
+channel and morph values by `explodeFactor` in `applyVisuals`, so toggling
+explode is reversible in both runtimes from one table.
+
+The bacterial envelope cutaway removes `theta` in `[-80, -14]` degrees of the
+kept arc `[-14, 280]` so outer membrane stays intact directly beneath the phage
+contact (`theta ~ -7.1` degrees) while a camera sightline into cytoplasm opens
+beside the nozzle. Cytoplasm uses a slightly recessed far cut rim
+(`cy_keep_start = -2` degrees) so its flat cross-section face is a backdrop
+behind the genome delivery coil rather than a solid wall hiding it; the wedge
+object carries the exact complementary sector so `envelope_cutaway = 0`
+restores a complete interior. Secretin pore machines sit at `theta` 15-35
+degrees on the kept membrane arc, and ribosomes are embedded half-proud in the
+exposed cytoplasm cut face. Blender render scale bars are drawn at 80 percent
+of focal distance (scaled by 0.80 so screen length is unchanged) in front of a
+constant dark-slate backing plate for legibility over both tissue and sky.
+
 ## 2. Asset export
 
 `scripts/blender_task.py export` opens the saved `.blend` read-only, moves each
