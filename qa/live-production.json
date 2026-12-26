@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-24T23:34:31.196Z",
+  "verifiedAt": "2026-12-26T11:36:13.821Z",
   "url": "https://phage-frontier.vercel.app",
   "ok": true,
-  "readyMs": 1328,
+  "readyMs": 2005,
   "failures": [],
   "result": {
     "title": "THE PHAGE FRONTIER - A Living Journey Through Targeted Bacterial Therapy",
@@ -10,46 +10,58 @@
     "fallback": false,
     "phase": "ready",
     "error": null,
+    "theme": "dark",
+    "themeToggle": true,
+    "materialTier": "high",
+    "renderer": {
+      "drawCalls": 35,
+      "triangles": 823492,
+      "lines": 0,
+      "points": 0,
+      "programs": 6,
+      "geometries": 32,
+      "textures": 2
+    },
     "activeCamera": "airway_overview",
     "activeZone": "airway",
     "separationVisible": true,
     "separationText": "Structural model / clinical evidence: LUZ19 is used only as the molecular structural reference. It was NOT the phage cocktail used in the BX004-A trial or in the personalized inhaled studies summarised here.Educational mechanistic model, not medical advice and not a treatment recommendation. Phage therapy remains an investigational, compassionate-use or specially authorised approach in many settings; evidence, access and regulatory status vary by country and indication.",
-    "assetStatus": "AIRWAY.GLB · 404,468 TRIS",
+    "assetStatus": "AIRWAY.GLB · 749,388 TRIS",
     "assets": {
       "airway": {
         "status": "loaded",
         "source": "glb",
         "file": "airway.glb",
-        "nodes": 27,
-        "triangles": 404468
+        "nodes": 45,
+        "triangles": 749388
       },
       "biofilm": {
         "status": "loaded",
         "source": "glb",
         "file": "biofilm.glb",
-        "nodes": 12,
-        "triangles": 184632
+        "nodes": 18,
+        "triangles": 532272
       },
       "molecular": {
         "status": "loaded",
         "source": "glb",
         "file": "molecular.glb",
-        "nodes": 960,
-        "triangles": 2018056
+        "nodes": 964,
+        "triangles": 2740684
       },
       "pathway": {
         "status": "loaded",
         "source": "glb",
         "file": "pathway.glb",
         "nodes": 36,
-        "triangles": 348768
+        "triangles": 347908
       },
       "teaching": {
         "status": "loaded",
         "source": "glb",
         "file": "teaching.glb",
-        "nodes": 84,
-        "triangles": 18080
+        "nodes": 102,
+        "triangles": 19232
       }
     },
     "luz19": {
@@ -79,7 +91,7 @@
       "piliReduced": true,
       "exploded": false
     },
-    "frames": 118,
+    "frames": 141,
     "fps": 60,
     "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },

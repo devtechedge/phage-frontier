@@ -1,0 +1,134 @@
+{
+  "checkedAt": "2026-12-26T16:37:00+05:30",
+  "checkedBy": "DeepSeek Harness (SubQ Savant) read-only re-check after QwenWork / ZCode closeout",
+  "git": {
+    "branch": "main",
+    "head": "555c69980ef0e5bc314b66880658683df00e51c4",
+    "originMain": "555c69980ef0e5bc314b66880658683df00e51c4",
+    "worktreeClean": true,
+    "commitCount": 100
+  },
+  "github": {
+    "repo": "devtechedge/phage-frontier",
+    "pr": "https://github.com/devtechedge/phage-frontier/pull/1 (MERGED 2026-12-25T19:02:16Z)",
+    "ciRun": {
+      "id": 51890047115,
+      "headSha": "555c69980ef0e5bc314b66880658683df00e51c4",
+      "conclusion": "success",
+      "url": "https://github.com/devtechedge/phage-frontier/actions/runs/51890047115"
+    },
+    "aboutLength": 337,
+    "homepage": "https://phage-frontier.vercel.app",
+    "topics": 12,
+    "license": "MIT",
+    "release": "v1.0.0",
+    "socialPreview": "still generic opengraph.githubassets.com; manual GitHub Settings upload only"
+  },
+  "vercel": {
+    "project": "devtechedge1/phage-frontier",
+    "productionAlias": "https://phage-frontier.vercel.app",
+    "productionDeployment": "phage-frontier-5wpzdv2wc-devtechedge1.vercel.app",
+    "productionCommit": "555c69980ef0e5bc314b66880658683df00e51c4",
+    "state": "READY",
+    "framework": "vite",
+    "nodeVersion": "22.x",
+    "buildCommand": "bun run --bun build",
+    "installCommand": "bun install --frozen-lockfile",
+    "outputDirectory": "dist",
+    "ssoProtection": null,
+    "gitProviderOptions": {
+      "createDeployments": "enabled",
+      "disableRepositoryDispatchEvents": false
+    },
+    "liveManifest": {
+      "sourceSha256": "f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0",
+      "sourceBytes": 53124583,
+      "zones": 5,
+      "totalBytes": 49976608,
+      "totalTriangles": 4389484,
+      "hashedJs": "/static/index-17EONYqJ.js",
+      "hashedJsCacheControl": "public, max-age=31536000, immutable",
+      "airwayGlbCacheControl": "public, max-age=3600, stale-while-revalidate=86400"
+    }
+  },
+  "localChecks": {
+    "typecheck": "exit 0 (tsc --noEmit && tsc -p tsconfig.test.json --noEmit)",
+    "unitTests": "7 files / 195 passed, exit 0",
+    "build": "exit 0; dist/static/index-17EONYqJ.js 194.68 kB (gzip 57.53 kB), three-vendor-YVVcnPhj.js 664.58 kB, CSS 55.96 kB",
+    "validateManifest": "MANIFEST VALID (5 zones, 49976608 bytes)",
+    "e2e": "22 passed, 2 skipped, exit 0 (1.3 min) via bun run --bun test:e2e",
+    "liveVerification": {
+      "command": "bun scripts/verify-production.mjs https://phage-frontier.vercel.app",
+      "ok": true,
+      "readyMs": 3813,
+      "requests": 17,
+      "outsideOriginRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "glbLoaded": {
+        "airway": 749388,
+        "biofilm": 532272,
+        "molecular": 2740684,
+        "pathway": 347908,
+        "teaching": 19232
+      }
+    },
+    "privacyScan": {
+      "trackedFiles": 500,
+      "privacyHits": 0,
+      "credentialValueHits": 0,
+      "credentialNameReferences": 4,
+      "realCredentialsFound": false,
+      "historyRewritten": false
+    }
+  },
+  "artefacts": {
+    "blend": "project/phage_frontier.blend 53,124,583 bytes sha256 f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0",
+    "glbManifest": "public/assets/manifest.json generatedAt 2026-12-26T02:08:36Z",
+    "renderManifest": "qa/render_manifest.json 16 entries, all blendSha256 f05ba4b4..., all ok true, bytes reconciled to disk",
+    "sceneValidation": "qa/scene_validation.json ok true, 52/52 checks, 0 warnings, blend sha f05ba4b4...",
+    "finalAcceptance": "qa/visual_refinement/final_acceptance.md",
+    "critiqueCycles": "qa/visual_refinement/critique_cycles.md (8 cycles)",
+    "webMaterialAudit": "qa/visual_refinement/web_material_audit.md"
+  },
+  "freshSessionRepeat": {
+    "checkedAt": "2026-12-26T17:04:00+05:30",
+    "checkedBy": "DeepSeek Harness fresh session (SubQ Savant 1.5) repeating the read-only checks after the first re-check",
+    "typecheck": "exit 0 (tsc --noEmit && tsc -p tsconfig.test.json --noEmit)",
+    "unitTests": "7 files / 195 passed, exit 0 (1.46 s)",
+    "build": "exit 0 (4.25 s); dist/static/index-17EONYqJ.js 194.68 kB (gzip 57.53 kB), dist/static/three-vendor-YVVcnPhj.js 664.58 kB (gzip 169.59 kB)",
+    "validateManifest": "MANIFEST VALID (5 zones, 49976608 bytes)",
+    "e2e": "22 passed, 2 skipped, exit 0 (1.4 min reported by Playwright, 88.3 s wall)",
+    "liveVerification": {
+      "url": "https://phage-frontier.vercel.app",
+      "ok": true,
+      "readyMs": 2005,
+      "failures": [],
+      "assetStatus": "AIRWAY.GLB · 749,388 TRIS",
+      "refreshedTrackedEvidence": "qa/live-production.json (verifiedAt 2026-12-26T11:36:13.821Z, previously the 2026-12-24 baseline snapshot)",
+      "liveManifest": "sourceSha256 f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0, generatedAt 2026-12-26T02:08:36Z, 5 zones, 49,976,608 bytes, 4,389,484 triangles"
+    },
+    "github": {
+      "repo": "devtechedge/phage-frontier",
+      "ciRun": 51890047115,
+      "ciHead": "555c69980ef0e5bc314b66880658683df00e51c4",
+      "ciConclusion": "success",
+      "aboutLength": 337,
+      "homepage": "https://phage-frontier.vercel.app",
+      "topics": 12,
+      "license": "MIT",
+      "release": "v1.0.0",
+      "socialPreview": "still generic opengraph.githubassets.com; manual GitHub Settings upload only"
+    },
+    "vercel": {
+      "project": "devtechedge1/phage-frontier",
+      "productionAlias": "https://phage-frontier.vercel.app",
+      "deployment": "phage-frontier-5wpzdv2wc-devtechedge1.vercel.app",
+      "deploymentId": "dpl_3Gd2afG5gtGUgvCi3pStsg8KxxTZ",
+      "readyState": "READY",
+      "readySubstate": "PROMOTED",
+      "commit": "555c69980ef0e5bc314b66880658683df00e51c4"
+    }
+  }
+}

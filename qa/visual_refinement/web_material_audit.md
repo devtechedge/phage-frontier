@@ -13,10 +13,11 @@ intermediate states that the final refinement pass has since superseded:
 
 - `public/assets/` **was** overwritten by the final export after this audit:
   all five zone GLBs now come from the canonical final blend
-  (`57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43`,
-  53,079,050 bytes), totalling 49,976,428 bytes / 4,390,612 triangles.
+  (`f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0`,
+  53,124,583 bytes after the post-merge closeout), totalling 49,976,608 bytes /
+  4,389,484 triangles.
   `node scripts/validate-manifest.mjs` reports `MANIFEST VALID (5 zones,
-  49976428 bytes)`. Authoritative numbers: `docs/QA.md` section 3 and
+  49976608 bytes)`. Authoritative numbers: `docs/QA.md` section 3 and
   `qa/export_manifest.json`.
 - The **`COLOR_0` white-sample finding** (section 0, bullet 2) is historical:
   the shipped `biofilm.glb` now carries the real per-rod tints in `COLOR_0`
@@ -30,6 +31,10 @@ intermediate states that the final refinement pass has since superseded:
 - `pathway.glb` was re-exported after the therapeutic-pathway relayout
   (standing step cards replacing flat tile text); it is 8,539,520 bytes /
   347,908 triangles / 35 nodes in the final manifest.
+- The post-merge closeout on `main` refined the envelope cutaway, exploded
+  assembly, scale-bar backing plates, receptor-docking framing and mobile
+  docking view. See `qa/visual_refinement/final_acceptance.md` (Post-Merge
+  Closeout Addendum) and `qa/visual_refinement/critique_cycles.md` Cycle 8.
 
 ## 0. Result in one paragraph
 
