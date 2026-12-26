@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T16:45:27Z",
+  "generatedAt": "2026-12-26T02:08:36Z",
   "sourceBlend": "project/phage_frontier.blend",
-  "sourceSha256": "57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43",
-  "sourceBytes": 53079050,
+  "sourceSha256": "f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0",
+  "sourceBytes": 53124583,
   "blenderVersion": "5.3.1",
   "coordinateSystem": {
     "space": "zone-local Blender coordinates (each ZoneRoot_<zone> moved to (0,0,0) in the export session only)",
@@ -38,7 +38,7 @@
       "id": "airway",
       "file": "airway.glb",
       "bytes": 13249908,
-      "sha256": "4979d31d7c7f4c1d5ea432c0429b919db2e1d667e2b57dd4c7e7ad19bbe2d244",
+      "sha256": "5b8641ed341f185853c323a5cf07094e58985f6f62cf864cba108eb155037fa8",
       "nodes": 20,
       "meshes": 19,
       "triangles": 749388,
@@ -187,14 +187,15 @@
     {
       "id": "molecular",
       "file": "molecular.glb",
-      "bytes": 17271320,
-      "sha256": "235f9ec7856981d698e7e2a659de7b234620cebf44f73d4b12994376e368ca02",
+      "bytes": 17271500,
+      "sha256": "6d4f285d5a63b1f1ea7cae0ffced30f540f7fa7b97824830fb8553c5ec2964c3",
       "nodes": 927,
       "meshes": 57,
-      "triangles": 2741812,
-      "uniqueTriangles": 799614,
+      "triangles": 2740684,
+      "uniqueTriangles": 798486,
       "materials": [
         "M_Cytoplasm",
+        "M_Periplasmic_Space",
         "M_LUZ19_Decor_gp48",
         "M_LUZ19_Fibre_Protein",
         "M_LUZ19_Adaptor_gp33",
@@ -491,7 +492,7 @@
         "max": [
           176.062,
           41.346,
-          32.597
+          32.596
         ],
         "center": [
           33.031,
@@ -501,7 +502,7 @@
         "size": [
           286.062,
           111.793,
-          185.954
+          185.953
         ]
       },
       "nodeNames": [

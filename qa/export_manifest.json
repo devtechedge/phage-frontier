@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "command": "\"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" \"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" -b \"<REPO>\\project\\phage_frontier.blend\" -noaudio --python-exit-code 1 -P \"<REPO>\\scripts\\blender_task.py\" -- export",
-  "generatedAt": "2026-12-25T16:45:27Z",
+  "generatedAt": "2026-12-26T02:08:36Z",
   "ok": true,
   "blenderVersion": "5.3.1",
   "blenderBinary": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
   "sourceBlend": "project/phage_frontier.blend",
   "sourceBlendAbsolute": "<REPO>\\project\\phage_frontier.blend",
-  "sourceSha256": "57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43",
-  "sourceBytes": 53079050,
-  "exportSeconds": 4.167,
-  "peakMb": 784.9,
+  "sourceSha256": "f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0",
+  "sourceBytes": 53124583,
+  "exportSeconds": 6.924,
+  "peakMb": 777.7,
   "exporter": "bpy.ops.export_scene.gltf",
   "exporterOptions": {
     "export_format": "GLB",
@@ -977,6 +977,25 @@
       "vertexTint": false
     },
     {
+      "name": "M_ScaleBar_Backing",
+      "baseColor": [
+        0.005,
+        0.009,
+        0.014
+      ],
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "alpha": 1.0,
+      "alphaMode": "OPAQUE",
+      "emissionColor": [
+        0.007,
+        0.012,
+        0.018
+      ],
+      "emissionStrength": 0.8,
+      "vertexTint": false
+    },
+    {
       "name": "M_ScaleBar_Ivory",
       "baseColor": [
         0.93,
@@ -1174,7 +1193,7 @@
       "path": "public/assets/airway.glb",
       "absolutePath": "<REPO>\\public\\assets\\airway.glb",
       "bytes": 13249908,
-      "sha256": "4979d31d7c7f4c1d5ea432c0429b919db2e1d667e2b57dd4c7e7ad19bbe2d244",
+      "sha256": "5b8641ed341f185853c323a5cf07094e58985f6f62cf864cba108eb155037fa8",
       "nodes": 20,
       "meshes": 19,
       "meshInstances": 19,
@@ -1276,7 +1295,7 @@
           22.548
         ]
       },
-      "exportSeconds": 0.896,
+      "exportSeconds": 2.104,
       "ok": true,
       "problems": [],
       "description": "Cutaway bronchial airway, ciliated epithelium, mucus, localised P. aeruginosa biofilm focus, nebulised microdroplets and immune sentinels (Zone A, 1 unit = 0.1 mm).",
@@ -1380,7 +1399,7 @@
           440.0
         ]
       },
-      "exportSeconds": 0.497,
+      "exportSeconds": 0.655,
       "ok": true,
       "problems": [],
       "description": "Biofilm neighbourhood: P. aeruginosa rod colonies, heterogeneous EPS matrix domes and channels, flagella and type IV pili (Zone B, 1 unit = 100 nm).",
@@ -1391,16 +1410,17 @@
       "file": "molecular.glb",
       "path": "public/assets/molecular.glb",
       "absolutePath": "<REPO>\\public\\assets\\molecular.glb",
-      "bytes": 17271320,
-      "sha256": "235f9ec7856981d698e7e2a659de7b234620cebf44f73d4b12994376e368ca02",
+      "bytes": 17271500,
+      "sha256": "6d4f285d5a63b1f1ea7cae0ffced30f540f7fa7b97824830fb8553c5ec2964c3",
       "nodes": 927,
       "meshes": 57,
       "meshInstances": 911,
-      "triangles": 2741812,
-      "uniqueTriangles": 799614,
-      "uniqueVertices": 403209,
+      "triangles": 2740684,
+      "uniqueTriangles": 798486,
+      "uniqueVertices": 403436,
       "materials": [
         "M_Cytoplasm",
+        "M_Periplasmic_Space",
         "M_LUZ19_Decor_gp48",
         "M_LUZ19_Fibre_Protein",
         "M_LUZ19_Adaptor_gp33",
@@ -1425,7 +1445,7 @@
         "M_Secretin_Pore",
         "M_TypeIV_Pilus"
       ],
-      "materialCount": 24,
+      "materialCount": 25,
       "vertexColorMeshes": [],
       "extensionsUsed": [],
       "extensionsRequired": [],
@@ -2650,7 +2670,7 @@
         "max": [
           176.062,
           41.346,
-          32.597
+          32.596
         ],
         "center": [
           33.031,
@@ -2660,10 +2680,10 @@
         "size": [
           286.062,
           111.793,
-          185.954
+          185.953
         ]
       },
-      "exportSeconds": 1.154,
+      "exportSeconds": 1.797,
       "ok": true,
       "problems": [],
       "description": "Molecular encounter: LUZ19 virion (cryo-EM-derived proteome, cutaway capsid, six morph-target fibres, DNA curves) beside the Gram-negative envelope, type IV pili, porins, secretins and companion bacterium (Zone C, 1 unit = 10 nm).",
@@ -2778,7 +2798,7 @@
           50.052
         ]
       },
-      "exportSeconds": 0.306,
+      "exportSeconds": 0.568,
       "ok": true,
       "problems": [],
       "description": "Therapeutic pathway schematic display: basalt plinth, five step tiles, conceptual isolate-phage susceptibility plate, model-vs-evidence card and disclaimer (Zone D, conceptual).",
@@ -2916,7 +2936,7 @@
           128.69
         ]
       },
-      "exportSeconds": 0.061,
+      "exportSeconds": 0.11,
       "ok": true,
       "problems": [],
       "description": "Separate generic lytic-cycle teaching bacterium (PF_C_Lytic_Teaching_Cell, 60 Teach_* objects) in MOLECULAR zone-local coordinates so it overlays molecular.glb and Cam_teaching_lifecycle works directly.",
@@ -2926,10 +2946,10 @@
   "totals": {
     "zones": 5,
     "okZones": 5,
-    "bytes": 49976428,
+    "bytes": 49976608,
     "nodes": 1054,
     "meshes": 127,
-    "triangles": 4390612
+    "triangles": 4389484
   },
   "notes": "All GLBs are exported from project/phage_frontier.blend in zone-local coordinates: each ZoneRoot_<zone> is moved to (0,0,0) in the export session only and the .blend is never saved. glTF is +Y up (Blender x,y,z -> x,z,-y). Extras are exported with export_extras=True; every node carries pf_zone, and the .blend's pf_* custom properties (pf_inspect, pf_category, pf_gene, pf_provenance, pf_role, pf_prototype_index, pf_section_part, pf_key, pf_default_hidden) survive as node.extras. Nodes with extras.pf_default_hidden=true are hidden in the saved .blend's default state and should start hidden in the viewer. Procedural Blender shaders cannot be represented in glTF: materials are flattened to Principled baseColor/roughness/emissive from the library's recorded pf_base_color/pf_roughness, and transmission gels get an alpha blend. The Blender `Col` vertex-colour attribute on the five Biofilm_Rods_Colony_* meshes is exported as glTF COLOR_0 (export_vertex_color=ACTIVE by default); M_Bacteria_Rod therefore uses a white baseColorFactor so COLOR_0 supplies the per-rod tint instead of being multiplied by the flattened base colour. Procedural micro-bump / roughness variation / SSS / clearcoat / transmission are not representable and are restored at runtime in src/scene/materialLibrary.ts. No cameras, lights, animations or templates are exported. The 6 LUZ19 fibres carry morph targets (mesh.extras.targetNames: Basis, Bind_Pilus, Miss_Unbound). teaching.glb is exported in molecular zone-local coordinates (no recentring) so it overlays molecular.glb and the Cam_teaching_lifecycle camera works without remapping. Full per-node evidence lives in qa/export_manifest.json."
 }
