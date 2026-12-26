@@ -1,11 +1,11 @@
 {
   "blend_path": "project/phage_frontier.blend",
-  "size_mb": 50.62,
-  "build_seconds": 13.15,
-  "peak_rss_mb": 612.7,
-  "objects_total": 1155,
-  "mesh_objects": 1072,
-  "materials": 61,
+  "size_mb": 50.664,
+  "build_seconds": 15.75,
+  "peak_rss_mb": 609.3,
+  "objects_total": 1165,
+  "mesh_objects": 1079,
+  "materials": 62,
   "cameras": [
     "Cam_airway_overview",
     "Cam_biofilm_surface",
@@ -18,5 +18,5 @@
   ],
   "luz19_total_estimated_tris": 1880160,
   "luz19_unique_prototypes": 28,
-  "base_mesh_faces_sum": 4166510
+  "base_mesh_faces_sum": 4165396
 }

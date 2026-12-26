@@ -60,7 +60,7 @@ def build_molecular_bacterium(mats, cols):
     """
     Builds the hero Gram-negative bacterium in Zone C (1 unit = 10 nm).
     Centerline at z = -32.5 so outer membrane top tangent lies at z = 0.
-    Cutaway removes camera-facing wedge theta in [-122.5, -37.5] deg (y = r*sin(theta), z = r*cos(theta)).
+    Cutaway removes camera-facing wedge theta in [-80, -14] deg (y = r*sin(theta), z = r*cos(theta)).
     """
     col_env = cols["mol_bacterium"]
     wcol = C.ensure_collection("PF_C_Envelope_SectionWedges", C.ensure_collection(C.COLLS["molecular"]))
@@ -68,12 +68,11 @@ def build_molecular_bacterium(mats, cols):
     R = 32.5
     prof_outer = capsule_profile(L, R, n_hemi=16, n_cyl=28)  # outer radius 32.5
 
-    # theta: keep [30, 305] (275 deg), removed wedge [-55, 30] (85 deg).
-    # Cycle 2: the removed wedge is centred on the docking site (theta ~ -7 deg, y=-4, top of the cell)
-    # so the layered Gram-negative envelope (OM 0.7, periplasm, PG 0.4, IM 0.7) and the ejected core
-    # channel are visible in cross-section right under the docked LUZ19.
-    keep_start, keep_end = 30.0, 305.0
-    w_start, w_end = -55.0, 30.0
+    # theta: keep [-14, 280] (294 deg, < 360 so cut rims are built), removed wedge [-80, -14] (66 deg).
+    # Keeps intact outer membrane under the phage contact site (theta ~ -7.1 deg, 4 units from rim) while
+    # opening a direct camera sightline into the cytoplasmic genome-delivery cavity beside the nozzle.
+    keep_start, keep_end = -14.0, 280.0
+    w_start, w_end = -80.0, -14.0
 
     def shell_layer(name_prefix, radius_outer, thickness, mat_outer, mat_inner, mat_cut):
         prof = [(x, radius_outer) for x, _ in prof_outer]
@@ -110,67 +109,73 @@ def build_molecular_bacterium(mats, cols):
     im_k["pf_inspect"] = "inner_membrane"
     im_w["pf_inspect"] = "inner_membrane"
 
-    # Cytoplasm solid fill inside inner membrane (r <= 29.2) with quarter-wedge removed matching cutaway
-    cy_prof = [(x, 29.2) for x, _ in prof_outer]
-    v_cy, f_cy, _ = revolved_shell_arrays(cy_prof, 28.9, keep_start, keep_end, n_arc=80)
-    # Since inner r max(0.001, r-28.9) is tiny (~0.3 units) -> looks like solid core; make proper closed solid capsule instead:
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)
-    tmp = bpy.context.active_object
-    # Build solid capsule mesh via bmesh-free numpy revolution over full 360 then delete wedge faces via arc:
-    v_cs, f_cs, m_cs = revolved_shell_arrays(cy_prof, 0.5, keep_start, keep_end, n_arc=80)
-    bpy.data.objects.remove(tmp, do_unlink=True)
-    # Use a closed capsule fill using cylinder-like revolve to axis: r_inner=0 profile -> inner rings collapse to axis; simpler use UV sphere scaled and cut via bisect? Keep inner thin core r~0.3 as lumen boundary and fill with inner capsule core:
-    # Cleanest: revolve profile from r=0.05..29.2 without inner offset shell: create closed solid capsule via triangle fan to axis endpoints
-    solid_prof = capsule_profile(L - 6.6, 29.2, n_hemi=14, n_cyl=24)
-    solid_prof = [(x, r) for (x, r) in solid_prof]
-    # revolved solid surface of revolution closed at ends with fans to pole points
-    n_arc = 72
-    thetas = np.linspace(math.radians(keep_start), math.radians(keep_end), n_arc + 1)
-    verts = []
-    for x, r in solid_prof:
-        for t in thetas:
-            verts.append((x, r * math.sin(t), r * math.cos(t)))
-    tris = []
-    np_pts = len(solid_prof)
-    nt = len(thetas)
-    for i in range(np_pts - 1):
-        for j in range(n_arc):
-            a0, a1 = i * nt + j, i * nt + j + 1
-            b0, b1 = (i + 1) * nt + j, (i + 1) * nt + j + 1
-            tris.append([a0, b0, b1]); tris.append([a0, b1, a1])
-    # close longitudinal cut faces with planar fan to axis segment at z_local_center (x, 0, 0)
-    # Add axis strip points for both cut rims:
-    v_arr = np.array(verts, dtype=np.float32)
-    extra = []
-    for j_end in (0, n_arc):
-        # connect rim points along profile to centerline axis
+    # Staggered cutaway: envelope shells remove [-80, -14] (intact OM directly under the nozzle at -7.1 deg),
+    # while cytoplasm is recessed on the far side to cy_keep_start = -2 deg so its solid cross-section face
+    # forms the BACKDROP of the opening instead of hiding the ejected core channel and genome inside solid fill.
+    cy_keep_start = -2.0
+    solid_prof = [(x, r) for (x, r) in capsule_profile(L - 6.6, 29.2, n_hemi=14, n_cyl=24)]
+
+    def _solid_sector(prof, a0, a1, n_arc=72):
+        thetas = np.linspace(math.radians(a0), math.radians(a1), n_arc + 1)
+        nt = len(thetas)
+        verts = []
+        for x, r in prof:
+            for t in thetas:
+                verts.append((x, r * math.sin(t), r * math.cos(t)))
+        tris = []
+        m_idx = []
+        np_pts = len(prof)
         for i in range(np_pts - 1):
-            p0 = v_arr[i * nt + j_end]
-            p1 = v_arr[(i + 1) * nt + j_end]
-            # center axis point at same x
-            c0 = np.array([p0[0], 0.0, 0.0], dtype=np.float32)
-            c1 = np.array([p1[0], 0.0, 0.0], dtype=np.float32)
+            for j in range(n_arc):
+                a, b = i * nt + j, i * nt + j + 1
+                c, d = (i + 1) * nt + j, (i + 1) * nt + j + 1
+                tris.append([a, c, d]); m_idx.append(0)
+                tris.append([a, d, b]); m_idx.append(0)
+        v_arr = np.array(verts, dtype=np.float32)
+        extra = []
+        for j_end in (0, n_arc):
+            for i in range(np_pts - 1):
+                p0 = v_arr[i * nt + j_end]
+                p1 = v_arr[(i + 1) * nt + j_end]
+                c0 = np.array([p0[0], 0.0, 0.0], dtype=np.float32)
+                c1 = np.array([p1[0], 0.0, 0.0], dtype=np.float32)
+                base = len(v_arr) + len(extra)
+                extra.extend([p0, p1, c0, c1])
+                if j_end == 0:
+                    tris.append([base, base + 2, base + 3]); tris.append([base, base + 3, base + 1])
+                else:
+                    tris.append([base, base + 1, base + 3]); tris.append([base, base + 3, base + 2])
+                m_idx.extend([1, 1])
+        # axial end caps to axis poles
+        pole_l = np.array([prof[0][0], 0.0, 0.0], dtype=np.float32)
+        pole_r = np.array([prof[-1][0], 0.0, 0.0], dtype=np.float32)
+        for p_ref, pole, j_rng in ((None, pole_l, range(n_arc)), (None, pole_r, range(n_arc))):
             base = len(v_arr) + len(extra)
-            extra.extend([p0, p1, c0, c1])
-            # quad p0,p1,c1,c0 -> two tris (oriented for j_end==0 outward -normal)
-            if j_end == 0:
-                tris.append([base, base + 2, base + 3]); tris.append([base, base + 3, base + 1])
-            else:
-                tris.append([base, base + 1, base + 3]); tris.append([base, base + 3, base + 2])
-    if extra:
-        v_arr = np.vstack([v_arr, np.array(extra, dtype=np.float32)])
-    # cap axial ends (profile r goes to ~0 at poles already -> near closed)
-    me_cy = mesh_with_material_slots("Cytoplasm_Fill_Mesh", v_arr, np.array(tris, dtype=np.int32), [mats["cytoplasm"], mats["periplasm"]], [0] * (len(tris) - 2 * (np_pts - 1)) + [1] * (2 * (np_pts - 1)) if len(tris) >= 2 * (np_pts - 1) else [0] * len(tris))
-    # ensure material index list matches polygon count exactly:
-    me_cy.polygons.foreach_set("material_index", np.array([0] * len(tris), dtype=np.int32))
+            extra.append(pole)
+            for j in j_rng:
+                idx_a = j if pole is pole_l else (np_pts - 1) * nt + j
+                idx_b = j + 1 if pole is pole_l else (np_pts - 1) * nt + j + 1
+                pA = v_arr[idx_a]
+                pB = v_arr[idx_b]
+                k0 = len(v_arr) + len(extra)
+                extra.extend([pA, pB])
+                if pole is pole_l:
+                    tris.append([base, k0, k0 + 1])
+                else:
+                    tris.append([base, k0 + 1, k0])
+                m_idx.append(1)
+        v_all = np.vstack([v_arr, np.array(extra, dtype=np.float32)])
+        return v_all, np.array(tris, dtype=np.int32), m_idx
+
+    vv_c, ff_c, mm_c = _solid_sector(solid_prof, cy_keep_start, keep_end, n_arc=96)
+    me_cy = mesh_with_material_slots("Cytoplasm_Fill_Mesh", vv_c, ff_c, [mats["cytoplasm"], mats["periplasm"]], mm_c, smooth=True)
     cy_obj = new_obj("Bacterium_Cytoplasm_Interior", me_cy, col_env, loc=(0, 0, -32.5))
     C.add_to_zone(cy_obj, "molecular")
     cy_obj["pf_inspect"] = "inner_membrane"
 
-    # Solid cytoplasm wedge filling the removed sector so envelope_cutaway=0 restores a complete interior
-    cy_prof = capsule_profile(220.0 - 2 * 1.7, 29.8, n_hemi=14, n_cyl=24)
-    cv_w, cf_w, cm_w = revolved_shell_arrays([(x, 29.8) for x, _ in cy_prof], 29.6, w_start, w_end, n_arc=32)
-    me_cyw = mesh_with_material_slots("Cytoplasm_Wedge_Mesh", cv_w, cf_w, [mats["cytoplasm"], mats["cytoplasm"], mats["cytoplasm"]], [0] * len(cf_w), smooth=True)
+    # Exact complementary cytoplasm sector filling (w_start, cy_keep_start) when envelope_cutaway = 0
+    vv_w, ff_w, mm_w = _solid_sector(solid_prof, w_start, cy_keep_start, n_arc=28)
+    me_cyw = mesh_with_material_slots("Cytoplasm_Wedge_Mesh", vv_w, ff_w, [mats["cytoplasm"], mats["periplasm"]], mm_w, smooth=True)
     cy_w = new_obj("Bacterium_Cytoplasm_SectionWedge", me_cyw, wcol, loc=(0, 0, -32.5))
     cy_w.parent = bpy.data.objects["ZoneRoot_molecular"]
 
@@ -189,9 +194,10 @@ def build_molecular_bacterium(mats, cols):
     rib_mats_4 = []
     for _ in range(190):
         rx = rng.uniform(-95, 95)
-        # place ribosomes inside the cutaway-visible cytoplasm sector (matches the removed wedge [-55, 30] deg)
-        ang = math.radians(rng.uniform(-50.0, 25.0))
-        rr = rng.uniform(6.0, 26.5)
+        # Embed ribosomes half-proud in the exposed cytoplasm cross-section cut face (at cy_keep_start = -2 deg)
+        # so they read as granules inside the cut cytoplasm rather than floating in open space.
+        ang = math.radians(cy_keep_start - 1.2 + rng.uniform(-0.4, 0.8))
+        rr = rng.uniform(4.5, 25.5)
         ry = rr * math.sin(ang)
         rz = rr * math.cos(ang)
         s = rng.uniform(0.8, 1.25)
@@ -251,7 +257,9 @@ def build_molecular_bacterium(mats, cols):
     sec_v, sec_f = _merge_vf([(sec_v, sec_f), (sec_inner_v, sec_inner_f)])
     sec_mats = []
     pore_centers = []
-    for px, py in [(-80.0, -7.5), (-61.0, -10.0), (-86.0, 5.0), (-53.0, -3.5), (80.0, 6.0), (64.0, 10.0)]:
+    # Place secretin pores on the KEPT outer membrane arc (theta ~ 15-35 deg, safely above keep_start -14 deg)
+    # so no T4P machine ring or pilus base ever floats in the open cutaway sector.
+    for px, py in [(-80.0, 8.41), (-61.0, 12.17), (-88.0, 14.0), (-52.0, 10.04), (80.0, 15.26), (64.0, 18.64)]:
         sp, sn = dk.surface_point_and_normal(px, py)
         R_s = _basis_matrix(sn)
         sec_mats.append(mat4_from_pos_rot(sp, R_s, (1, 1, 1)))

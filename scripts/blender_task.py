@@ -301,7 +301,7 @@ EXPECTED_COLLECTION_COUNTS = {
     "PF_C_Lytic_Teaching_Cell": 60,
     "PF_Comparison_Companion_Silhouettes": 8,
     "PF_D_Therapeutic_Pathway": 34,
-    "PF_Lighting_Cameras": 65,
+    "PF_Lighting_Cameras": 75,
     "PF_Templates_Nondestructive": 28,
 }
 
@@ -385,7 +385,7 @@ KEY_OBJECTS = [
 # Per-view exposure compensation (EV) applied on top of the saved scene exposure (0.0).
 # Only used for views whose subject sits outside the light rig's focus (hover pose / far teaching cell).
 VIEW_EXPOSURE = {
-    "exploded_molecular": 1.45,
+    "exploded_molecular": 0.15,
     "teaching_lifecycle": 0.35,
 }
 
@@ -397,8 +397,8 @@ VIEW_STATE = {
     # Full intact capsid + intact membrane for the portrait; the envelope cutaway is reserved for envelope_cross_section.
     "phage_portrait": {"dock_u": 0.56, "cutaway_luz19": 0, "envelope_cutaway": 0},
     "receptor_docking": {"dock_u": 0.52, "cutaway_luz19": 0, "envelope_cutaway": 0},
-    "envelope_cross_section": {"dock_u": 0.86},
-    "exploded_molecular": {"explode_luz19": 1.0},
+    "envelope_cross_section": {"dock_u": 1.0},
+    "exploded_molecular": {"explode_luz19": 1.0, "dock_u": 1.0, "cutaway_luz19": 1, "envelope_cutaway": 1},
     "therapeutic_pathway": {},
     # Generic lytic teaching cell visible; lytic_u 0.95 = lysis/release stage so envelope patches separate and
     # progeny are clearly visible through the camera-facing window. (0.65 was tested: lysis is still 0 there.)
@@ -547,6 +547,7 @@ def _apply_render_isolation(active_zone: str, active_camera, orig_hide: dict, zo
     if active_zone == "molecular":
         allowed.add("teaching")
     teaching_view = active_camera.name == "Cam_teaching_lifecycle"
+    exploded_view = active_camera.name == "Cam_exploded_molecular"
     muted_drivers = []
     for o in bpy.data.objects:  # type: ignore[name-defined]
         if o.name in teach_names:
@@ -580,6 +581,8 @@ def _apply_render_isolation(active_zone: str, active_camera, orig_hide: dict, zo
             o.hide_render = True
         if o.name in ("Light_Teaching_Key", "Light_Teaching_Rim"):
             o.hide_render = not (active_zone == "molecular" and teaching_view)
+        if o.name in ("Light_Exploded_Fill", "Light_Exploded_Rim", "Light_Exploded_LowFill"):
+            o.hide_render = not (active_zone == "molecular" and exploded_view)
     return muted_drivers
 
 
@@ -707,10 +710,10 @@ def cmd_validate(args) -> int:
     # ---- 4. object census -------------------------------------------------------------
     from collections import Counter
     types = Counter(o.type for o in bpy.data.objects)
-    check("objects.total", len(bpy.data.objects) == 1155, f"objects={len(bpy.data.objects)} types={dict(types)}")
-    check("objects.mesh_count", types.get("MESH", 0) == 1072, f"mesh={types.get('MESH', 0)}")
+    check("objects.total", len(bpy.data.objects) == 1165, f"objects={len(bpy.data.objects)} types={dict(types)}")
+    check("objects.mesh_count", types.get("MESH", 0) == 1079, f"mesh={types.get('MESH', 0)}")
     check("objects.camera_count", types.get("CAMERA", 0) == 8, f"cameras={types.get('CAMERA', 0)}")
-    check("objects.light_count", types.get("LIGHT", 0) == 17, f"lights={types.get('LIGHT', 0)}")
+    check("objects.light_count", types.get("LIGHT", 0) == 20, f"lights={types.get('LIGHT', 0)}")
     check("objects.template_count", types.get("META", 0) == 28, f"metaballs={types.get('META', 0)}")
 
     # ---- 5. cameras + scale bars ------------------------------------------------------
@@ -1079,14 +1082,34 @@ def cmd_validate(args) -> int:
     # ---- 12. lighting ----------------------------------------------------------------
     lights = [o for o in bpy.data.objects if o.type == "LIGHT"]
     light_errors = []
+    ctrl_light = bpy.data.objects.get("PF_Controller")
+    orig_explode = float(ctrl_light.get("explode_luz19", 0.0)) if ctrl_light is not None else 0.0
     for lo in lights:
-        if not (lo.data.energy > 0 and math.isfinite(lo.data.energy)):
+        is_exploded_gated = lo.name.startswith("Light_Exploded_")
+        if is_exploded_gated and ctrl_light is not None:
+            # Energy is driven by explode_luz19: zero when unexploded is expected, must light up at e=1.
+            fc_has_driver = lo.data.animation_data is not None and any(fc.data_path == "energy" for fc in lo.data.animation_data.drivers)
+            if not fc_has_driver:
+                light_errors.append(f"{lo.name}: missing energy driver")
+            if abs(lo.data.energy) > 1e-3 and orig_explode < 1e-6:
+                light_errors.append(f"{lo.name}: energy not zero at explode=0 ({lo.data.energy})")
+            ctrl_light["explode_luz19"] = 1.0
+            ctrl_light.update_tag()
+            bpy.context.scene.frame_set(bpy.context.scene.frame_current)
+            bpy.context.view_layer.update()
+            if not (lo.data.energy > 0 and math.isfinite(lo.data.energy)):
+                light_errors.append(f"{lo.name}: energy not positive at explode=1 ({lo.data.energy})")
+            ctrl_light["explode_luz19"] = orig_explode
+            ctrl_light.update_tag()
+            bpy.context.scene.frame_set(bpy.context.scene.frame_current)
+            bpy.context.view_layer.update()
+        elif not (lo.data.energy > 0 and math.isfinite(lo.data.energy)):
             light_errors.append(f"{lo.name}: energy={lo.data.energy}")
         if lo.parent is None or not lo.parent.name.startswith("ZoneRoot_"):
             light_errors.append(f"{lo.name}: not parented to a ZoneRoot")
         if lo.hide_render:
             light_errors.append(f"{lo.name}: hide_render")
-    check("lighting.17_lights_positive", len(lights) == 17 and not light_errors, f"lights={len(lights)} errors={light_errors[:8]}")
+    check("lighting.lights_positive_and_parented", len(lights) == 20 and not light_errors, f"lights={len(lights)} errors={light_errors[:8]}")
     check("lighting.haze_excluded_from_glb", bpy.data.objects.get("Airway_Lumen_Atmospheric_Haze") is not None,
           "Airway_Lumen_Atmospheric_Haze present in .blend for render; export excludes it (volume material is not glTF-representable)")
 

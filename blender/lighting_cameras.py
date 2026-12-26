@@ -97,6 +97,31 @@ def build_lighting_and_cameras(mats, cols):
     _area_light("Light_Teaching_Key", (165.0 + 10.0, 95.0 - 130.0, 185.0), (165.0, 95.0, -20.0), base_power_at_99=95000.0, size=75.0, color=(0.97, 0.98, 1.0), zone_id="molecular")
     _area_light("Light_Teaching_Rim", (165.0 - 135.0, 95.0 + 115.0, 150.0), (165.0, 95.0, -20.0), base_power_at_99=55000.0, size=60.0, color=(0.78, 0.92, 1.0), zone_id="molecular")
 
+    # Dedicated soft museum lighting for the exploded LUZ19 stack around (-78, -4.5, 26).
+    # Energy is driven by explode_luz19 (0 in normal poses, full in exploded view) so other views
+    # and interactive poses are unaffected.
+    ctrl_obj = bpy.data.objects.get("PF_Controller")
+    exp_target = (-78.0, -4.5, 26.0)
+    for lname, lpos, lpow, lsize, lcol in [
+        ("Light_Exploded_Fill", (-38.0, -52.0, 52.0), 52000.0, 38.0, (0.96, 0.98, 1.0)),
+        ("Light_Exploded_Rim", (-104.0, 32.0, 54.0), 45000.0, 30.0, (0.80, 0.93, 1.0)),
+        ("Light_Exploded_LowFill", (-52.0, -36.0, -8.0), 24000.0, 26.0, (1.0, 0.86, 0.70)),
+    ]:
+        lo = _area_light(lname, lpos, exp_target, base_power_at_99=lpow, size=lsize, color=lcol, zone_id="molecular")
+        if ctrl_obj is not None:
+            ld = lo.data
+            fc = ld.driver_add("energy")
+            d = fc.driver
+            d.type = "SCRIPTED"
+            v = d.variables.new()
+            v.name = "e"
+            v.type = "SINGLE_PROP"
+            v.targets[0].id = ctrl_obj
+            v.targets[0].data_path = '["explode_luz19"]'
+            full_e = float(ld.energy)
+            d.expression = f"{full_e:.3f} * e"
+            assert d.is_simple_expression
+
     # Zone D Pathway gallery lighting
     _area_light("Light_Pathway_Key", (-22.0, -38.0, 70.0), (0, 0, 0), base_power_at_99=90000.0, size=45.0, color=(1.0, 0.94, 0.86), zone_id="pathway")
     _area_light("Light_Pathway_Fill", (36.0, -30.0, 52.0), (0, 0, 0), base_power_at_99=38000.0, size=50.0, color=(0.84, 0.92, 1.0), zone_id="pathway")
@@ -144,13 +169,18 @@ def build_lighting_and_cameras(mats, cols):
             bar_nm = zone_cfg.get("scaleBarPhysicalNm")
             label_txt = zone_cfg.get("scaleBarLabel", "")
             if bar_nm:
-                bar_units = bar_nm / float(nm_per_unit)
-                half_h = cd.dof.focus_distance * (12.0 / cd.lens)
+                # Place the render-overlay scale bar at 80% of focal distance (scaled down by the same
+                # 0.80 factor so its pixel length and position on screen are unchanged). Sitting in front
+                # of the focal plane guarantees foreground ribosomes or cells never occlude the bar/label.
+                depth_factor = 0.80
+                bar_units = (bar_nm / float(nm_per_unit)) * depth_factor
+                depth = cd.dof.focus_distance * depth_factor
+                half_h = depth * (12.0 / cd.lens)
                 half_w = half_h * (16.0 / 9.0)
                 # position at lower-left focal plane in camera local coords (camera local x right, y up, z back)
                 bx = -0.78 * half_w
                 by = -0.74 * half_h
-                bz = -cd.dof.focus_distance
+                bz = -depth
                 # two thin bar segments + tick marks in camera-local frame
                 bar_thick = half_h * 0.008
                 # horizontal bar along X
@@ -160,20 +190,46 @@ def build_lighting_and_cameras(mats, cols):
                 ], dtype=np.float32)
                 f_bar = np.array([[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6], [0, 4, 5], [0, 5, 1], [2, 6, 7], [2, 7, 3], [1, 5, 6], [1, 6, 2], [0, 3, 7], [0, 7, 4]], dtype=np.int32)
                 bar_mesh = mesh_from_arrays(f"ScaleBarMesh_{cs['key']}", v_bar, f_bar, mat=mats["scale_bar"])
-                bar_obj = new_obj(f"ScaleBar_Bar_{cs['key']}", bar_mesh, lights_col, loc=(bx, by, bz), parent=co)
+                bar_obj = new_obj(f"ScaleBar_Bar_{cs['key']}", bar_mesh, lights_col, loc=(bx, by, bz + bar_thick * 0.4), parent=co)
                 bar_obj["pf_scale_bar"] = True
+                bar_obj.visible_shadow = False
+                # Constant dark-slate backing plate behind bar and label so the scale overlay stays
+                # high-contrast over light cytoplasm cut faces as well as dark studio backgrounds.
+                backing_mat = bpy.data.materials.get("M_ScaleBar_Backing")
+                if backing_mat is None:
+                    backing_mat = bpy.data.materials.new("M_ScaleBar_Backing")
+                    bbsdf = backing_mat.node_tree.nodes.get("Principled BSDF")
+                    bbsdf.inputs["Base Color"].default_value = (0.005, 0.009, 0.014, 1.0)
+                    bbsdf.inputs["Roughness"].default_value = 0.9
+                    bbsdf.inputs["Emission Color"].default_value = (0.007, 0.012, 0.018, 1.0)
+                    bbsdf.inputs["Emission Strength"].default_value = 0.8
+                pw = bar_units + half_h * 0.22
+                ph = half_h * 0.21
+                cxp = bx + bar_units * 0.5
+                cyp = by + half_h * 0.05
+                bzp = bz - half_h * 0.004
+                pv = np.array([
+                    [cxp - pw / 2, cyp - ph / 2, 0], [cxp + pw / 2, cyp - ph / 2, 0],
+                    [cxp + pw / 2, cyp + ph / 2, 0], [cxp - pw / 2, cyp + ph / 2, 0],
+                ], dtype=np.float32)
+                pf = np.array([[0, 1, 2], [0, 2, 3]], dtype=np.int32)
+                plate = new_obj(f"ScaleBar_Backing_{cs['key']}", mesh_from_arrays(f"ScaleBarBacking_{cs['key']}", pv, pf, mat=backing_mat), lights_col, loc=(0, 0, bzp), parent=co)
+                plate["pf_scale_bar"] = True
+                plate.visible_shadow = False
                 # tick ends
                 for t_end in (0.0, bar_units):
                     tv = np.array([
                         [t_end, -bar_thick * 2.4, 0], [t_end + bar_thick, -bar_thick * 2.4, 0], [t_end + bar_thick, bar_thick * 2.4, 0], [t_end, bar_thick * 2.4, 0]
                     ], dtype=np.float32)
                     tf = np.array([[0, 1, 2], [0, 2, 3]], dtype=np.int32)
-                    tobj = new_obj(f"ScaleBar_Tick_{cs['key']}_{int(t_end*1000)}", mesh_from_arrays("tick", tv, tf, mats["scale_bar"]), lights_col, loc=(bx, by, bz), parent=co)
+                    tobj = new_obj(f"ScaleBar_Tick_{cs['key']}_{int(t_end*1000)}", mesh_from_arrays("tick", tv, tf, mats["scale_bar"]), lights_col, loc=(bx, by, bz + bar_thick * 0.5), parent=co)
                     tobj["pf_scale_bar"] = True
+                    tobj.visible_shadow = False
                 # text label above bar facing camera (-Z normal of text default faces +Z, so rotate 0: text local XY lies in XY plane with normal +Z pointing toward camera at z=0 -> camera looks down -Z so surface normal +Z faces camera!)
                 txt_size = half_h * 0.045
-                tobj_t = make_text_mesh(f"ScaleBar_Label_{cs['key']}", label_txt, txt_size, mats["scale_bar"], lights_col, loc=(bx + bar_units * 0.5, by + txt_size * 1.45, bz), rot=(0, 0, 0), parent=co)
+                tobj_t = make_text_mesh(f"ScaleBar_Label_{cs['key']}", label_txt, txt_size, mats["scale_bar"], lights_col, loc=(bx + bar_units * 0.5, by + txt_size * 1.45, bz + bar_thick * 0.6), rot=(0, 0, 0), parent=co)
                 tobj_t["pf_scale_bar"] = True
+                tobj_t.visible_shadow = False
 
     scene.camera = cameras_by_key["airway_overview"]
 

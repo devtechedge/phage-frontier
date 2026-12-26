@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "command": "validate",
-  "generatedAt": "2026-12-25T16:45:20Z",
+  "generatedAt": "2026-12-26T02:08:17Z",
   "ok": true,
   "blenderVersion": "5.3.1",
   "blenderBinary": "C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe",
   "blend": {
     "path": "project/phage_frontier.blend",
     "absolutePath": "<REPO>\\project\\phage_frontier.blend",
-    "bytes": 53079050,
-    "sha256": "57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43"
+    "bytes": 53124583,
+    "sha256": "f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0"
   },
   "summary": {
     "checks": 52,
@@ -18,20 +18,20 @@
     "warnings": 0
   },
   "counts": {
-    "objects": 1155,
-    "meshObjects": 1072,
+    "objects": 1165,
+    "meshObjects": 1079,
     "empties": 28,
     "cameras": 8,
-    "lights": 17,
+    "lights": 20,
     "metaballTemplates": 28,
     "curves": 2,
     "collections": 29,
-    "materials": 59,
-    "uniqueMeshes": 165,
-    "uniqueMeshTriangles": 2711472,
-    "instancedPolygons": 4166510,
-    "drivers": 3418,
-    "objectsWithDrivers": 943
+    "materials": 60,
+    "uniqueMeshes": 172,
+    "uniqueMeshTriangles": 2710358,
+    "instancedPolygons": 4165396,
+    "drivers": 3432,
+    "objectsWithDrivers": 944
   },
   "checks": [
     {
@@ -42,12 +42,12 @@
     {
       "id": "blend.sha256",
       "ok": true,
-      "detail": "57ae597cdae7a05d7d79311176b8cad9e45e4ff0525902c16f60f1670a70de43"
+      "detail": "f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0"
     },
     {
       "id": "blend.size",
       "ok": true,
-      "detail": "53079050 bytes"
+      "detail": "53124583 bytes"
     },
     {
       "id": "blender.version",
@@ -147,12 +147,12 @@
     {
       "id": "objects.total",
       "ok": true,
-      "detail": "objects=1155 types={'MESH': 1072, 'EMPTY': 28, 'CAMERA': 8, 'LIGHT': 17, 'CURVE': 2, 'META': 28}"
+      "detail": "objects=1165 types={'MESH': 1079, 'EMPTY': 28, 'CAMERA': 8, 'LIGHT': 20, 'CURVE': 2, 'META': 28}"
     },
     {
       "id": "objects.mesh_count",
       "ok": true,
-      "detail": "mesh=1072"
+      "detail": "mesh=1079"
     },
     {
       "id": "objects.camera_count",
@@ -162,7 +162,7 @@
     {
       "id": "objects.light_count",
       "ok": true,
-      "detail": "lights=17"
+      "detail": "lights=20"
     },
     {
       "id": "objects.template_count",
@@ -177,7 +177,7 @@
     {
       "id": "cameras.scale_bars",
       "ok": true,
-      "detail": "scale bar objects=28"
+      "detail": "scale bar objects=35"
     },
     {
       "id": "zones.roots",
@@ -197,7 +197,7 @@
     {
       "id": "drivers.simple_expressions_only",
       "ok": true,
-      "detail": "non_simple=[] total_drivers=3418"
+      "detail": "non_simple=[] total_drivers=3432"
     },
     {
       "id": "drivers.no_object_self_dependencies",
@@ -207,7 +207,7 @@
     {
       "id": "drivers.count",
       "ok": true,
-      "detail": "total_drivers=3418 objects_with_drivers=943"
+      "detail": "total_drivers=3432 objects_with_drivers=944"
     },
     {
       "id": "drivers.functional_propagation",
@@ -217,7 +217,7 @@
     {
       "id": "materials.required",
       "ok": true,
-      "detail": "required=47 present=59 missing=[]"
+      "detail": "required=47 present=60 missing=[]"
     },
     {
       "id": "materials.all_renderable_objects_have_materials",
@@ -227,7 +227,7 @@
     {
       "id": "materials.procedural_only",
       "ok": true,
-      "detail": "materials=59 procedural (no image textures), uniform vertex-tint base via Col"
+      "detail": "materials=60 procedural (no image textures), uniform vertex-tint base via Col"
     },
     {
       "id": "transforms.finite",
@@ -237,12 +237,12 @@
     {
       "id": "geometry.finite_vertices",
       "ok": true,
-      "detail": "unique_meshes=165 errors=[]"
+      "detail": "unique_meshes=172 errors=[]"
     },
     {
       "id": "geometry.populated",
       "ok": true,
-      "detail": "unique_meshes=165 unique_tris=2711472 instanced_polys=4166510"
+      "detail": "unique_meshes=172 unique_tris=2710358 instanced_polys=4165396"
     },
     {
       "id": "objects.key_objects",
@@ -285,9 +285,9 @@
       "detail": "errors=[] (world = ZoneRoot_molecular (2000,0,0) + local (165,95,-32.5))"
     },
     {
-      "id": "lighting.17_lights_positive",
+      "id": "lighting.lights_positive_and_parented",
       "ok": true,
-      "detail": "lights=17 errors=[]"
+      "detail": "lights=20 errors=[]"
     },
     {
       "id": "lighting.haze_excluded_from_glb",

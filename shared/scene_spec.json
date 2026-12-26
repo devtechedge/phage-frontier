@@ -90,7 +90,78 @@
     "tailArchitecture": "Short non-contractile tail with cylindrical core/nozzle/channel and six flexible fibres",
     "fibresCount": 6,
     "capsidOuterDiameterApproxNm": 63.6,
-    "tailAssemblyFromAdaptorStartToTipNm": 22.51
+    "tailAssemblyFromAdaptorStartToTipNm": 22.51,
+    "explodeLocal": {
+      "rootLiftWorldZ": 20.0,
+      "rootReferenceDockU": 1.0,
+      "offsetsBl": {
+        "mcp": [
+          0.0,
+          0.0,
+          -8.0
+        ],
+        "gp48": [
+          0.0,
+          0.0,
+          -8.0
+        ],
+        "gp47": [
+          0.0,
+          0.0,
+          -8.0
+        ],
+        "core_cap_gp37": [
+          -3.0,
+          0.0,
+          -0.7665
+        ],
+        "core_middle_gp36": [
+          -6.0,
+          0.0,
+          0.4867
+        ],
+        "core_scaffold_gp35": [
+          -9.0,
+          0.0,
+          2.189
+        ],
+        "portal_gp30": [
+          -12.0,
+          0.0,
+          3.4709
+        ],
+        "adaptor_gp33": [
+          -15.0,
+          0.0,
+          4.7449
+        ],
+        "nozzle_gp34": [
+          -18.0,
+          0.0,
+          6.081
+        ],
+        "crown_gp38": [
+          -18.0,
+          0.0,
+          6.081
+        ],
+        "channel_gp29": [
+          -18.0,
+          0.0,
+          6.081
+        ],
+        "dna_packed": [
+          -9.0,
+          0.0,
+          -1.5658
+        ],
+        "fibres": [
+          -18.0,
+          0.0,
+          5.8
+        ]
+      }
+    }
   },
   "cameras": [
     {
@@ -174,16 +245,16 @@
       "shortcut": "5",
       "label": "Envelope Cross-section",
       "zone": "molecular",
-      "lensMm": 52,
+      "lensMm": 44,
       "pos_bl": [
-        -44,
-        -34,
-        10
+        -50,
+        -48,
+        3
       ],
       "target_bl": [
-        -68,
-        -3,
-        0.5
+        -69,
+        -5,
+        -0.9
       ],
       "apertureFstop": 8.0,
       "description": "Layered Gram-negative envelope (outer membrane, periplasm, peptidoglycan, inner membrane) and ejected core channel delivering genome."
@@ -193,19 +264,19 @@
       "shortcut": "6",
       "label": "LUZ19 Exploded and Cutaway",
       "zone": "molecular",
-      "lensMm": 54,
+      "lensMm": 60,
       "pos_bl": [
-        -40,
-        -84,
-        44
+        -32,
+        -76,
+        28
       ],
       "target_bl": [
-        -66,
-        -4,
-        24
+        -79,
+        -4.8,
+        24.8
       ],
       "apertureFstop": 8.0,
-      "description": "Exploded and section view of the LUZ19 capsid, portal, adaptor, internal ejection core, nozzle and genome."
+      "description": "Exploded and section view of LUZ19: lifted upright assembly from capsid and genome through core proteins, portal, adaptor, short nozzle and splayed fibres."
     },
     {
       "key": "therapeutic_pathway",

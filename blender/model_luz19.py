@@ -236,8 +236,12 @@ def build_luz19(mats, cols):
 
     # Drivers on LUZ19_Root location and rotation_euler from PF_Derived (reading derived props computed from PF_Controller)
     # PF_Derived holds px, py, pz (approach position before wobble is included inside derived) and rx, ry, rz
+    lift_z = float(C.SCENE_SPEC["luz19"]["explodeLocal"]["rootLiftWorldZ"])
     for axis_i, prop in enumerate(["px", "py", "pz"]):
-        _driver_simple(luz_root, "location", prop, [(prop, derived, prop)], index=axis_i)
+        if axis_i == 2:
+            _driver_simple(luz_root, "location", f"{prop} + e*{lift_z:.5f}", [(prop, derived, prop), ("e", ctrl, "explode_luz19")], index=axis_i)
+        else:
+            _driver_simple(luz_root, "location", prop, [(prop, derived, prop)], index=axis_i)
     for axis_i, prop in enumerate(["rx", "ry", "rz"]):
         _driver_simple(luz_root, "rotation_euler", prop, [(prop, derived, prop)], index=axis_i)
 
@@ -263,24 +267,12 @@ def build_luz19(mats, cols):
         grp_parent_map[gname] = g_empty
 
     # Pre-compute explode offsets in virion local units (1 unit = 10 nm)
+    offsets_bl = C.SCENE_SPEC["luz19"]["explodeLocal"]["offsetsBl"]
+
     def explode_offset(gname, pos_units):
-        px, py, pz = pos_units
-        if gname in ("mcp", "gp48", "gp47"):
-            sx = 6.5 if px >= 0.0 else -6.5
-            return [sx, 0.0, -12.0]
-        if gname == "portal_gp30":
-            return [0.0, 0.0, 0.0]
-        if gname == "core_scaffold_gp35":
-            return [0.0, 0.0, 3.2]
-        if gname == "core_middle_gp36":
-            return [0.0, 0.0, 5.2]
-        if gname == "core_cap_gp37":
-            return [0.0, 0.0, 7.2]
-        if gname == "adaptor_gp33":
-            return [0.0, 0.0, 8.0]
-        if gname in ("nozzle_gp34", "crown_gp38", "channel_gp29"):
-            return [0.0, 0.0, 14.0]
-        return [0.0, 0.0, 0.0]
+        # Shared uniform per-group local offsets (shared/scene_spec.json luz19.explodeLocal.offsetsBl)
+        # keep Blender per-subunit drivers and web group-node offsets identical.
+        return list(offsets_bl.get(gname, [0.0, 0.0, 0.0]))
 
     e_var = [("e", ctrl, "explode_luz19")]
     cut_var = [("c", ctrl, "cutaway_luz19")]
@@ -361,10 +353,10 @@ def build_luz19(mats, cols):
     chan_root["pf_category"] = "core_channel_formed"
     col_tail.objects.link(chan_root)
 
-    ch_var = [("s", derived, "s_channel")]
-    _driver_simple(chan_root, "scale", "max(0.001, min(1.0, s))", ch_var, index=2)
-    _driver_simple(chan_root, "scale", "min(1.0, max(0.001, s * 2.5))", ch_var, index=0)
-    _driver_simple(chan_root, "scale", "min(1.0, max(0.001, s * 2.5))", ch_var, index=1)
+    ch_var = [("s", derived, "s_channel"), ("e", ctrl, "explode_luz19")]
+    _driver_simple(chan_root, "scale", "max(0.001, min(1.0, s) * (1.0-e))", ch_var, index=2)
+    _driver_simple(chan_root, "scale", "min(1.0, max(0.001, s * 2.5 * (1.0-e)))", ch_var, index=0)
+    _driver_simple(chan_root, "scale", "min(1.0, max(0.001, s * 2.5 * (1.0-e)))", ch_var, index=1)
 
     # Pre-ejection internal core shrinks slightly (condenses into tail) as channel forms (reversible with slider)
     core_pre_parent = grp_parent_map["core_middle_gp36"]  # keep positions; scale handled via channel growth visual instead of hiding measured positions
@@ -457,8 +449,12 @@ def build_luz19(mats, cols):
 
         # Drivers on shape key values: Bind_Pilus = s_bind * (1 - drift), Miss_Unbound = drift_away
         kb = f_obj.data.shape_keys
-        _driver_simple(kb, 'key_blocks["Bind_Pilus"].value', "b * (1.0 - d)", [("b", derived, "s_bind"), ("d", derived, "drift_away")])
-        _driver_simple(kb, 'key_blocks["Miss_Unbound"].value', "d", [("d", derived, "drift_away")])
+        _driver_simple(kb, 'key_blocks["Bind_Pilus"].value', "b * (1.0 - d) * (1.0 - e)", [("b", derived, "s_bind"), ("d", derived, "drift_away"), ("e", ctrl, "explode_luz19")])
+        _driver_simple(kb, 'key_blocks["Miss_Unbound"].value', "d * (1.0 - e)", [("d", derived, "drift_away"), ("e", ctrl, "explode_luz19")])
+        fx_o, fy_o, fz_o = offsets_bl["fibres"]
+        for ax_i, comp in enumerate((fx_o, fy_o, fz_o)):
+            if abs(comp) > 1e-9:
+                _driver_simple(f_obj, "location", f"e*({comp:.5f})", e_var, index=ax_i)
 
         # Animate subtle searching sway on rotation_euler.z (small local angle around fibre base direction) via simple sin driver on u
         _driver_simple(f_obj, "rotation_euler", f"0.05 * sin({u_var_expr()})", [("u", ctrl, "dock_u")], index=2)
@@ -506,7 +502,11 @@ def build_luz19(mats, cols):
     dna_obj["pf_inspect"] = "dna"
     dna_obj["pf_provenance"] = "artistic_biophysical_visualisation_43548bp"
     col_dna.objects.link(dna_obj)
-    _driver_simple(dna_curve, "bevel_factor_end", "max(0.06, 1.0 - 0.94 * g)", [("g", derived, "s_genome")])
+    _driver_simple(dna_curve, "bevel_factor_end", "max(0.06, 1.0 - 0.94 * g * (1.0 - e))", [("g", derived, "s_genome"), ("e", ctrl, "explode_luz19")])
+    ddx, ddy, ddz = offsets_bl["dna_packed"]
+    for ax_i, comp in enumerate((ddx, ddy, ddz)):
+        if abs(comp) > 1e-9:
+            _driver_simple(dna_obj, "location", f"e*({comp:.5f})", e_var, index=ax_i)
 
     # DNA delivery path: from tail bore exit (local z=4.65) through core channel (to z~8.4) and coiling in cytoplasm (z 8.4..16.5)
     deliv_pts = [(0.0, 0.0, 4.65), (0.0, 0.0, 6.2), (0.0, 0.0, 8.2)]
@@ -532,7 +532,7 @@ def build_luz19(mats, cols):
     deliv_obj["pf_category"] = "dna_delivery"
     deliv_obj["pf_inspect"] = "dna"
     col_dna.objects.link(deliv_obj)
-    _driver_simple(dc2, "bevel_factor_end", "max(0.0, min(1.0, g))", [("g", derived, "s_genome")])
+    _driver_simple(dc2, "bevel_factor_end", "max(0.0, min(1.0, g)) * (1.0 - e)", [("g", derived, "s_genome"), ("e", ctrl, "explode_luz19")])
 
     # Cutaway helper: for non-compatible or resistance, prevent core channel visibility? s_channel is already gated by g_dock = 0 -> stays 0!
     return {
