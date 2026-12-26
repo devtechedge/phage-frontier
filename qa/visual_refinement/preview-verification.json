@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-25T18:32:56.130Z",
+  "verifiedAt": "2026-12-26T03:02:27.231Z",
   "url": "http://localhost:4173",
   "ok": true,
-  "readyMs": 994,
+  "readyMs": 1120,
   "failures": [],
   "result": {
     "title": "THE PHAGE FRONTIER - A Living Journey Through Targeted Bacterial Therapy",
@@ -46,8 +46,8 @@
         "status": "loaded",
         "source": "glb",
         "file": "molecular.glb",
-        "nodes": 960,
-        "triangles": 2741812
+        "nodes": 964,
+        "triangles": 2740684
       },
       "pathway": {
         "status": "loaded",
@@ -91,7 +91,7 @@
       "piliReduced": true,
       "exploded": false
     },
-    "frames": 109,
+    "frames": 106,
     "fps": 60,
     "webglRenderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-45 GPU (0x37314430) Direct3D11 vs_5_0 ps_5_0, D3D11)"
   },

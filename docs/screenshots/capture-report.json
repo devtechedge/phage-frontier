@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-25T16:54:35.733Z",
+  "capturedAt": "2026-12-26T03:08:11.529Z",
   "baseUrl": "http://localhost:4173",
   "softwareGL": false,
   "initialPhase": "ready",
@@ -34,12 +34,12 @@
       "status": "loaded",
       "source": "glb",
       "file": "molecular.glb",
-      "nodes": 960,
-      "meshes": 930,
-      "triangles": 2741812,
+      "nodes": 964,
+      "meshes": 932,
+      "triangles": 2740684,
       "error": null,
-      "loadedBytes": 17271320,
-      "totalBytes": 17271320
+      "loadedBytes": 17271500,
+      "totalBytes": 17271500
     },
     "pathway": {
       "id": "pathway",
@@ -72,11 +72,11 @@
   "records": [
     {
       "name": "01-airway-overview",
-      "file": "<REPO>\\docs\\screenshots\\01-airway-overview.png",
+      "file": "docs/screenshots/01-airway-overview.png",
       "width": 1440,
       "height": 900,
-      "bytes": 775742,
-      "sha256": "2d9a5aa630edd19e4ad959615b9a1b881984281faebfe5dceee1a26e9f25b630",
+      "bytes": 775745,
+      "sha256": "a95746b2f9199ea16b07b80b35a602a849e2ab9b4ba40f64513446f285ae088b",
       "state": {
         "theme": "dark",
         "activeCamera": "airway_overview",
@@ -92,11 +92,11 @@
     },
     {
       "name": "02-biofilm-surface",
-      "file": "<REPO>\\docs\\screenshots\\02-biofilm-surface.png",
+      "file": "docs/screenshots/02-biofilm-surface.png",
       "width": 1440,
       "height": 900,
-      "bytes": 815714,
-      "sha256": "5a35ae6a620da1128035345b47747e5bb30cec97a54b4dc2f59d5af3b86ce7a1",
+      "bytes": 815641,
+      "sha256": "60124b872c90fc0dd6bde3bac3e2c997ac891c2281de6d7c5417c7e5be4071ad",
       "state": {
         "theme": "dark",
         "activeCamera": "biofilm_surface",
@@ -112,11 +112,11 @@
     },
     {
       "name": "03-phage-portrait",
-      "file": "<REPO>\\docs\\screenshots\\03-phage-portrait.png",
+      "file": "docs/screenshots/03-phage-portrait.png",
       "width": 1440,
       "height": 900,
-      "bytes": 660029,
-      "sha256": "2919ebe10b30fbca2d3f3bf1afd1a80d5173df36f7359e0f5c2c340abcae7ccb",
+      "bytes": 669217,
+      "sha256": "b08b097b5475c4153c19acfc9b8a25d598e7dcdba59ab406fe484719f407afb9",
       "state": {
         "theme": "dark",
         "activeCamera": "phage_portrait",
@@ -132,11 +132,11 @@
     },
     {
       "name": "04-receptor-docking",
-      "file": "<REPO>\\docs\\screenshots\\04-receptor-docking.png",
+      "file": "docs/screenshots/04-receptor-docking.png",
       "width": 1440,
       "height": 900,
-      "bytes": 534427,
-      "sha256": "ad7c83c31a066ef6e38e6d34fcae93c3f3e6e9d1f5e5a9c05ebc6381a8ddcd71",
+      "bytes": 558631,
+      "sha256": "0532cea9fba89f04fbc20bf3cc0b88649ffc9425b6680e22c09aca60a92b446e",
       "state": {
         "theme": "dark",
         "activeCamera": "receptor_docking",
@@ -152,17 +152,17 @@
     },
     {
       "name": "05-envelope-cross-section",
-      "file": "<REPO>\\docs\\screenshots\\05-envelope-cross-section.png",
+      "file": "docs/screenshots/05-envelope-cross-section.png",
       "width": 1440,
       "height": 900,
-      "bytes": 724564,
-      "sha256": "24e56f0ffe5208e0d86b7759acb836662dbab4ea78f6893113beacd4ccbf90c4",
+      "bytes": 606128,
+      "sha256": "306b6b3fb68c50aa0243762d351af27d0bb14fbddf4f7347dc770ee98e29141f",
       "state": {
         "theme": "dark",
         "activeCamera": "envelope_cross_section",
         "activeZone": "molecular",
         "inspectId": null,
-        "dockingU": 0.86,
+        "dockingU": 1,
         "lyticMode": false,
         "lyticU": 0,
         "compatible": true,
@@ -172,11 +172,11 @@
     },
     {
       "name": "06-exploded-molecular",
-      "file": "<REPO>\\docs\\screenshots\\06-exploded-molecular.png",
+      "file": "docs/screenshots/06-exploded-molecular.png",
       "width": 1440,
       "height": 900,
-      "bytes": 433905,
-      "sha256": "acdd990df73dbb2847bb7259eb082d87e7a77eae763cad5225c0b3da3f67ab39",
+      "bytes": 432382,
+      "sha256": "2670c7bdbb9ba07822a20e061a16e6db0845fe5cce0d3855c53b89a2b97e85e7",
       "state": {
         "theme": "dark",
         "activeCamera": "exploded_molecular",
@@ -192,11 +192,11 @@
     },
     {
       "name": "07-therapeutic-pathway",
-      "file": "<REPO>\\docs\\screenshots\\07-therapeutic-pathway.png",
+      "file": "docs/screenshots/07-therapeutic-pathway.png",
       "width": 1440,
       "height": 900,
-      "bytes": 419632,
-      "sha256": "e09f60335bcead5019e731ae4f86e780c00a029750c7a7626aadc5f27a4b6c26",
+      "bytes": 419583,
+      "sha256": "5fb31fd50763f67e8376b3cf163f60439f565e2ba49aa182d2e1e4ab3c0ff5ca",
       "state": {
         "theme": "dark",
         "activeCamera": "therapeutic_pathway",
@@ -212,11 +212,11 @@
     },
     {
       "name": "08-teaching-lifecycle",
-      "file": "<REPO>\\docs\\screenshots\\08-teaching-lifecycle.png",
+      "file": "docs/screenshots/08-teaching-lifecycle.png",
       "width": 1440,
       "height": 900,
-      "bytes": 528726,
-      "sha256": "678dc09ec6f9ba97e58fcd5392f5e6ab2819fa91a2e01eac0293e007fb895295",
+      "bytes": 528846,
+      "sha256": "71b144d78509921fffb32b91ac6ed2f8dc2c9cd305700589a0f4fb96d22ece8d",
       "state": {
         "theme": "dark",
         "activeCamera": "teaching_lifecycle",
@@ -232,11 +232,11 @@
     },
     {
       "name": "09-inspection-capsid",
-      "file": "<REPO>\\docs\\screenshots\\09-inspection-capsid.png",
+      "file": "docs/screenshots/09-inspection-capsid.png",
       "width": 1440,
       "height": 900,
-      "bytes": 604368,
-      "sha256": "9eda9e3d696fe8eda01f024a780fdc9ae239b96664d4f5ab3781d9542e6f2722",
+      "bytes": 633280,
+      "sha256": "d409c12af7ce7bc1aa2e43edee058a221fc019ee280bd7160197027fcd125ebf",
       "state": {
         "theme": "dark",
         "activeCamera": "phage_portrait",
@@ -252,11 +252,11 @@
     },
     {
       "name": "10-clinical-evidence",
-      "file": "<REPO>\\docs\\screenshots\\10-clinical-evidence.png",
+      "file": "docs/screenshots/10-clinical-evidence.png",
       "width": 1440,
       "height": 900,
-      "bytes": 409985,
-      "sha256": "c6dbdfed994967d4b5f2ee565e3e5fe87594d2add443004bfa7e0febee9e7304",
+      "bytes": 392901,
+      "sha256": "d18da14ada279bc0da08325765883c47ae97188082fd7c9491bdc36edebaf86d",
       "state": {
         "theme": "dark",
         "activeCamera": "phage_portrait",
@@ -272,7 +272,7 @@
     },
     {
       "name": "11-mobile-airway",
-      "file": "<REPO>\\docs\\screenshots\\11-mobile-airway.png",
+      "file": "docs/screenshots/11-mobile-airway.png",
       "width": 390,
       "height": 844,
       "bytes": 237347,
@@ -292,11 +292,11 @@
     },
     {
       "name": "12-mobile-docking",
-      "file": "<REPO>\\docs\\screenshots\\12-mobile-docking.png",
+      "file": "docs/screenshots/12-mobile-docking.png",
       "width": 390,
       "height": 844,
-      "bytes": 185929,
-      "sha256": "062f29688cad4ac11281933a732803754e5ef88226e3ee987c8486e59beacb05",
+      "bytes": 199041,
+      "sha256": "4e3644f2cdecdbb2a24b615cfe7925a62bb4fea0d9d2f8fae9298cf2326569bb",
       "state": {
         "theme": "dark",
         "activeCamera": "receptor_docking",
@@ -312,11 +312,11 @@
     },
     {
       "name": "13-light-phage-portrait",
-      "file": "<REPO>\\docs\\screenshots\\13-light-phage-portrait.png",
+      "file": "docs/screenshots/13-light-phage-portrait.png",
       "width": 1440,
       "height": 900,
-      "bytes": 674859,
-      "sha256": "7a0cc8acebc2d1a3d1bf9c2d4266e8c7d67487771a41556b1dbd97c626ab6043",
+      "bytes": 677691,
+      "sha256": "17dc83d4ed87da34cb46b1ec024146ce63222aa3353dfb0bff153e46b30e1f2c",
       "state": {
         "theme": "light",
         "activeCamera": "phage_portrait",
@@ -332,11 +332,11 @@
     },
     {
       "name": "14-light-clinical-evidence",
-      "file": "<REPO>\\docs\\screenshots\\14-light-clinical-evidence.png",
+      "file": "docs/screenshots/14-light-clinical-evidence.png",
       "width": 1440,
       "height": 900,
-      "bytes": 472099,
-      "sha256": "5480eeec39d8ab93d10114864dd97aa85b95df6904925dd3ef3cb13c51e74434",
+      "bytes": 460108,
+      "sha256": "98c09818b73c7a125da1f49198b4f3c16e40a37155081abeb3ae1e2c8ef43cff",
       "state": {
         "theme": "light",
         "activeCamera": "phage_portrait",
@@ -352,7 +352,7 @@
     },
     {
       "name": "15-mobile-light-airway",
-      "file": "<REPO>\\docs\\screenshots\\15-mobile-light-airway.png",
+      "file": "docs/screenshots/15-mobile-light-airway.png",
       "width": 390,
       "height": 844,
       "bytes": 210605,
