@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-26T16:37:00+05:30",
-  "checkedBy": "DeepSeek Harness (SubQ Savant) read-only re-check after QwenWork / ZCode closeout",
+  "checkedBy": "DeepSeek Harness (SubQ Savant) read-only re-check after QwenWork closeout",
   "git": {
     "branch": "main",
     "head": "555c69980ef0e5bc314b66880658683df00e51c4",

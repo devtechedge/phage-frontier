@@ -151,7 +151,7 @@ designed conceptual network, not a simulated diffusion model.
 small green plaque; cilia were nearly invisible; the tube ended near the
 camera; the top-left was dominated by a dark void.
 
-**Change made (biofilm-airway sub-agent, then rebuilt in the final lead/GLM
+**Change made (biofilm-airway sub-agent, then rebuilt in the final lead
 pass after the independent review rejected the intermediate close-up):**
 
 - Extended the cutaway from x=-19 to x=-52 units (X_MIN..X_MAX = -52..19, a

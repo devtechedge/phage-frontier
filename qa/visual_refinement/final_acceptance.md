@@ -20,7 +20,7 @@
    inspected the intermediate refinement (blend `114ab2fc...`, 48.8 MB of GLBs)
    and returned **REJECT - 5.6/10** in `independent_qa_review.md`. That file is
    kept unchanged as the record of the gate it performed.
-2. **Final pass.** The lead (with the GLM 5.4 Max session on ZCode) rebuilt the
+2. **Final pass.** The lead (in a later session) rebuilt the
    scene (`57ae597c`), re-rendered all 16 plates and the mucosa close-up from
    that build, recaptured all 15 browser screenshots and the 20-frame film,
    relaid out the therapeutic-pathway exhibit, tightened the cameras and web
