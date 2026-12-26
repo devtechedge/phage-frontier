@@ -1,4 +1,4 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\blender\build.py" --
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup -noaudio --python-exit-code 1 -P "<REPO>\blender\build.py" --
 STARTED: 2026-12-26T02:07:53Z
 00:01.938  cycles           | WARNING CUEW initialization failed: Error opening the library
 [build] controller + materials done (0.1s)

@@ -1,21 +1,21 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --profile hero --views airway_overview,biofilm_surface,phage_portrait,exploded_molecular
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --profile hero --views airway_overview,biofilm_surface,phage_portrait,exploded_molecular
 STARTED: 2026-12-26T02:46:21Z
-00:01.750  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:01.750  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
-[render] --- airway_overview [hero] 1920x1080 64 spp state={} zone=airway -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\airway_overview.png
+[render] --- airway_overview [hero] 1920x1080 64 spp state={} zone=airway -> <REPO>\renders\hero\airway_overview.png
 00:03.453  cycles           | WARNING CUEW initialization failed: Error opening the library
-08:03.860  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\airway_overview.tmp_render.png'
+08:03.860  render           | Saved: '<REPO>\renders\hero\airway_overview.tmp_render.png'
 [render] airway_overview: ok=True seconds=480.417 peakMb=2020.7 mean=0.3838 std=0.2003 bytes=2203063 exposure=0.0
-[render] --- biofilm_surface [hero] 1920x1080 64 spp state={} zone=biofilm -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\biofilm_surface.png
-10:33.360  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\biofilm_surface.tmp_render.png'
+[render] --- biofilm_surface [hero] 1920x1080 64 spp state={} zone=biofilm -> <REPO>\renders\hero\biofilm_surface.png
+10:33.360  render           | Saved: '<REPO>\renders\hero\biofilm_surface.tmp_render.png'
 [render] biofilm_surface: ok=True seconds=148.794 peakMb=2260.5 mean=0.2797 std=0.1507 bytes=2262053 exposure=0.0
-[render] --- phage_portrait [hero] 1920x1080 64 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\phage_portrait.png
-11:49.047  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\phage_portrait.tmp_render.png'
+[render] --- phage_portrait [hero] 1920x1080 64 spp state={'dock_u': 0.56, 'cutaway_luz19': 0, 'envelope_cutaway': 0} zone=molecular -> <REPO>\renders\hero\phage_portrait.png
+11:49.047  render           | Saved: '<REPO>\renders\hero\phage_portrait.tmp_render.png'
 [render] phage_portrait: ok=True seconds=75.004 peakMb=2344.9 mean=0.4035 std=0.3119 bytes=1889721 exposure=0.0
-[render] --- exploded_molecular [hero] 1920x1080 64 spp state={'explode_luz19': 1.0, 'dock_u': 1.0, 'cutaway_luz19': 1, 'envelope_cutaway': 1} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\exploded_molecular.png
-12:09.688  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\hero\exploded_molecular.tmp_render.png'
+[render] --- exploded_molecular [hero] 1920x1080 64 spp state={'explode_luz19': 1.0, 'dock_u': 1.0, 'cutaway_luz19': 1, 'envelope_cutaway': 1} zone=molecular -> <REPO>\renders\hero\exploded_molecular.png
+12:09.688  render           | Saved: '<REPO>\renders\hero\exploded_molecular.tmp_render.png'
 [render] exploded_molecular: ok=True seconds=20.001 peakMb=2344.9 mean=0.1072 std=0.1047 bytes=1774995 exposure=0.35
-[render] DONE views=4 failed=0 manifest=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\render_manifest.json
+[render] DONE views=4 failed=0 manifest=<REPO>\qa\render_manifest.json
 PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 728.02}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon unregistered

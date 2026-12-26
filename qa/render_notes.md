@@ -423,3 +423,13 @@ molecular 16,861,996 B / 927 nodes / 57 meshes / 2,018,056 tris / 24 materials /
 pathway 8,496,932 B / 35 nodes / 34 meshes / 348,768 tris / 8 materials;
 teaching 208,056 B / 55 nodes / 7 meshes / 18,080 tris / 4 materials;
 total 36,465,996 B; `extensionsUsed: []` for every zone.
+
+
+## Post-merge closeout renders (2026-12-26, main)
+
+- Canonical `.blend`: `project/phage_frontier.blend`, 53,124,583 bytes, SHA-256 `f05ba4b4d767120af41a266936ec64078cc7c87c7f1fbffb0ca74cbc35e36bc0`.
+- GLB export: 5/5 zones, 49,976,608 bytes, 4,389,484 triangles; molecular GLB 17,271,500 B / 2,740,684 tris; `MANIFEST VALID (5 zones, 49,976,608 bytes)`.
+- Blender validation: `qa/scene_validation.json` 52/52 checks passed (`ok: true`) with 20 lights (17 base + 3 `explode_luz19`-gated exploded lights whose energy drivers are verified at `explode=0` and `explode=1`).
+- All 16 plates (8 hero 1920x1080 64 spp, 8 standard 1280x720 36 spp, Cycles CPU + OIDN) carry `blendSha256 = f05ba4b4...` and `ok: true` in `qa/render_manifest.json`. Sum of final hero per-view times: 951.4 s; standard: 347.5 s.
+- Airway mucosa close-up (`renders/closeups/airway_mucosa.png`) re-rendered from the same blend: 127.153 s, peak 1764.2 MB, pixel mean 0.359, std 0.178.
+- Render-session lessons recorded: (1) `_merge_render_manifest` previously checked `outputPath` first, so once `privacy_scan.py` replaced `outputPath` with `<REPO>` placeholders a subsequent partial render dropped all previously sanitised entries; it now prefers repo-relative `output` (verified by merge test keeping all 16 entries). (2) Never run Playwright or full-repo byte scans concurrently with Cycles CPU renders on this 8-core laptop; contended views were re-rendered on an idle machine. (3) PNG metadata stripped with `scripts/strip_png_metadata.py` (pixel-identical), `bytes` reconciled from disk and `capture-report.json` SHA-256 recomputed; second strip pass reported `stripped: 0` (idempotent).

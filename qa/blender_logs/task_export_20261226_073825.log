@@ -1,6 +1,6 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- export
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- export
 STARTED: 2026-12-26T02:08:25Z
-00:01.968  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:01.968  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
 [export] teaching cell posed at {'lytic_mode': 1, 'lytic_u': 0.95}
 [export] flattened 59 materials (vertex_color=ACTIVE)
@@ -282,7 +282,7 @@ INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundat
 07:38:36 | INFO: Finished glTF 2.0 export in 0.09248876571655273 s
 
 [export] teaching: ok=True 212728 bytes nodes=61 meshes=7 tris=19232 mats=4 ext=[] hidden=0 morph=0 t=0.1s problems=[]
-[export] wrote C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\public\assets\manifest.json and C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\export_manifest.json; total 49976608 bytes, 6.9s, peak 777.7 MB
+[export] wrote <REPO>\public\assets\manifest.json and <REPO>\qa\export_manifest.json; total 49976608 bytes, 6.9s, peak 777.7 MB
 PF_TASK_RESULT {"command": "export", "ok": true, "exitCode": 0, "seconds": 8.101}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon unregistered

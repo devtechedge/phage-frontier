@@ -1,12 +1,12 @@
-COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\scripts\blender_task.py" -- render --profile standard --views exploded_molecular
+COMMAND: "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b "<REPO>\project\phage_frontier.blend" -noaudio --python-exit-code 1 -P "<REPO>\scripts\blender_task.py" -- render --profile standard --views exploded_molecular
 STARTED: 2026-12-26T02:58:32Z
-00:01.890  blend            | Read blend: "C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\project\phage_frontier.blend"
+00:01.890  blend            | Read blend: "<REPO>\project\phage_frontier.blend"
 BlenderMCP addon registered
-[render] --- exploded_molecular [standard] 1280x720 36 spp state={'explode_luz19': 1.0, 'dock_u': 1.0, 'cutaway_luz19': 1, 'envelope_cutaway': 1} zone=molecular -> C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\exploded_molecular.png
+[render] --- exploded_molecular [standard] 1280x720 36 spp state={'explode_luz19': 1.0, 'dock_u': 1.0, 'cutaway_luz19': 1, 'envelope_cutaway': 1} zone=molecular -> <REPO>\renders\standard\exploded_molecular.png
 00:03.578  cycles           | WARNING CUEW initialization failed: Error opening the library
-00:10.953  render           | Saved: 'C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\renders\standard\exploded_molecular.tmp_render.png'
+00:10.953  render           | Saved: '<REPO>\renders\standard\exploded_molecular.tmp_render.png'
 [render] exploded_molecular: ok=True seconds=7.385 peakMb=1452.8 mean=0.1075 std=0.1046 bytes=798396 exposure=0.35
-[render] DONE views=1 failed=0 manifest=C:\Users\Devayan Mandal\WorkBuddy AI\2026-12-24-22-41-09\phage-frontier\qa\render_manifest.json
+[render] DONE views=1 failed=0 manifest=<REPO>\qa\render_manifest.json
 PF_TASK_RESULT {"command": "render", "ok": true, "exitCode": 0, "seconds": 8.841}
 Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:32:59)
 BlenderMCP addon unregistered
