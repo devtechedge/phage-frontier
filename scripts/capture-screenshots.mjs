@@ -143,7 +143,7 @@ await shot("04-receptor-docking", async () => {
 await shot("05-envelope-cross-section", async () => {
   await page.evaluate(async () => {
     await window.__PHAGE_FRONTIER__.actions.selectCamera("envelope_cross_section");
-    window.__PHAGE_FRONTIER__.actions.setDockU(0.86);
+    window.__PHAGE_FRONTIER__.actions.setDockU(1.0);
   });
 });
 await shot("06-exploded-molecular", async () => {
